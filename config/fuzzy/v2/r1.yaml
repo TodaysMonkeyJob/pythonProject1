@@ -1,0 +1,17 @@
+# V2 (TOD-56 / TOD-58) upper level of the air-pollution subsystem: R1 from the three substance-type risks.
+# Supervisor's spec (1 Dec 2026): IF (R_AS OR R_IR) is … AND R_PM2.5 is … THEN R1 is … — 16 rules. The table raises
+# the level when particles and gases are dangerous at the same time (adds the levels L 0 … HH 3, capped at HH).
+name: r1
+description: "Забруднення повітря R1: задушливі АБО подразнювальні гази × тверді частинки PM2.5"
+inputs:
+  - {name: r_as_or_ir, or_of: [r_as, r_ir], terms: risk, label: "R_AS АБО R_IR"}   # = max(R_AS, R_IR), see table.py
+  - {name: r_pm25, terms: risk, label: "R_PM2.5"}
+output: {name: r1, terms: risk}
+table:
+  rows: r_pm25
+  cols: r_as_or_ir
+  cells:            # columns: (R_AS OR R_IR) L, M, H, HH
+    - [L, M, H, HH]     # R_PM2.5 L
+    - [M, H, HH, HH]    # R_PM2.5 M
+    - [H, HH, HH, HH]   # R_PM2.5 H
+    - [HH, HH, HH, HH]  # R_PM2.5 HH

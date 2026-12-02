@@ -422,6 +422,15 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   calibration, latest article1 / article2 reports, worked examples through the real HFS); `FORMULAS` = formula index
   with sources. `--check` (and tests/test_logic_docs.py): no code / hand-typed tables in the parts, every placeholder,
   formula and citation resolves. Edit the templates, never docs/logic/*.md; rebuild after config changes.
+- V2 (TOD-56, supervisor's spec of 1 Dec 2026) is built step by step (TOD-57 … TOD-62) next to V1. V2-1 (TOD-57):
+  `core/fuzzy/table.py` `TableFIS` = a fuzzy system declared as a rule table (rows × cols → output term) in
+  `config/fuzzy/v2/<name>.yaml` (+ `common.yaml` term sets: risk L / M / H / HH on [0, 1], evenly spaced, read from the
+  spec figure), OR input = crisp max of its variables (the per-term max diluted a critical gas with a clean one),
+  crisp `switch` between two tables, Mamdani min / min / max + centroid; `infer` → value, dominant term, fired rules,
+  partial. `modules/hfs/v2/hierarchy.py` wires nodes from `config/fuzzy/v2/hierarchy.yaml` (`node:` / `input:`,
+  missing → partial, `corridor: off` until V2-6, `pass_up: centroid | rescaled` — centroid never reaches 1, so HH
+  reads as H one level up). `python -m tools.print_rules [--if-then]` prints every system for the article. Golden:
+  R_AS 0.1, R_IR 0.05, R_PM2.5 0.25 → R1 0.4344 (spec ≈ 0.4).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

@@ -1,0 +1,19 @@
+# V2 (TOD-56 / TOD-57) hierarchy of the autonomous Article 1 system: crisp outputs of lower systems feed upper ones.
+#
+#                          R_total
+#           ┌────────────────┼────────────────┐
+#      R1 (air pollution)   R2 (video)     R3 (acoustic)
+#    ┌───────┼────────┐
+#  R_AS     R_IR     R_PM2.5
+#
+# A node lists the system that computes it and where each of its variables comes from: another node's output
+# (``node:<name>``) or a measured value (``input:<name>``). Nodes appear here as their systems are built (V2-2 … V2-5);
+# a node whose system file does not exist yet is skipped.
+corridor: "off"           # type-1 Mamdani per the spec; "it2" (the TOD-45 corridor) is re-applied in V2-6
+pass_up: centroid         # centroid (spec): the crisp value goes up as it is — a lower system fully at HH (0.889)
+                          # reads as H / HH above; rescaled: [centroid of L, centroid of HH] → [0, 1] first, so HH
+                          # stays HH (modules/hfs/v2/hierarchy.py) — to confirm with the supervisor
+nodes:
+  r1:
+    system: r1.yaml
+    inputs: {r_as: input:r_as, r_ir: input:r_ir, r_pm25: input:r_pm25}   # → node:r_as / r_ir / r_pm25 in V2-2
