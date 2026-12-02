@@ -521,6 +521,61 @@ class Figures:
         ax.set_title("Мінус — усередині робочих годин, плюс — поза ними", loc="left")
         return self.save(fig, "activity_time")
 
+    def v2_hierarchy(self) -> str:
+        """V2 (TOD-56): the hierarchy of the specification of 1 December 2026."""
+        fig, ax = plt.subplots(figsize=(11, 4.6))
+        light = {"s": "#e7f5ff", "low": "#fff4e6", "mid": "#ffe8cc", "top": "#f3d9fa", "out": "#ebfbee"}
+        r = self.f.values["v2.rules"]
+        boxes = {
+            "gas_s": (0.0, 0.70, 0.15, 0.22, "Газові сенсори\nі пил (PM2.5)", light["s"]),
+            "cam_s": (0.0, 0.39, 0.15, 0.18, "Камери", light["s"]),
+            "mic_s": (0.0, 0.10, 0.15, 0.18, "Мікрофони", light["s"]),
+            "as": (0.22, 0.86, 0.17, 0.11, f"R_AS задушливі\n{r['air_lower']} правил", light["low"]),
+            "ir": (0.22, 0.73, 0.17, 0.11, f"R_IR подразнювальні\n{r['air_lower']} правил", light["low"]),
+            "pm": (0.22, 0.60, 0.17, 0.11, f"R_PM2.5 частинки\n{r['air_lower']} правил", light["low"]),
+            "r1": (0.46, 0.68, 0.17, 0.2, f"R1 забруднення\nповітря\n{r['r1']} правил", light["mid"]),
+            "r2": (0.46, 0.39, 0.17, 0.18, f"R2 відео\n{r['video']} правил, ACTIV", light["mid"]),
+            "r3": (0.46, 0.10, 0.17, 0.18, f"R3 звук\n{r['acoustic']} правил", light["mid"]),
+            "top": (0.70, 0.36, 0.15, 0.26, f"Загальна загроза R\nR12 = T(R1, R2)\nR = T(R12, R3)\n"
+                                             f"{r['top']} правил", light["top"]),
+            "out": (0.89, 0.40, 0.11, 0.18, "Рівень\nL / M / H / HH", light["out"]),
+        }
+        self._boxes(ax, boxes, [("gas_s", "as"), ("gas_s", "ir"), ("gas_s", "pm"), ("as", "r1"), ("ir", "r1"),
+                                ("pm", "r1"), ("cam_s", "r2"), ("mic_s", "r3"), ("r1", "top"), ("r2", "top"),
+                                ("r3", "top"), ("top", "out")])
+        ax.set_xlim(-0.01, 1.01)
+        ax.set_ylim(0.05, 1.0)
+        ax.axis("off")
+        return self.save(fig, "v2_hierarchy")
+
+
+    def v2_surfaces(self) -> List[str]:
+        from tools.plot_surfaces_v2 import surface
+
+        names = []
+        systems = self.f.v2_systems
+        for name, key, title in (("air_lower", None, "Ризик одного типу речовин: частка × зміна"),
+                                 ("r1", None, "R1: (R_AS або R_IR) × R_PM2.5"),
+                                 ("video", True, "R2 відео, ACTIV = true (людей очікують)"),
+                                 ("video", False, "R2 відео, ACTIV = false (нікого не має бути)"),
+                                 ("acoustic", None, "R3 звук: загроза слів × гучність"),
+                                 ("top", "additive", "Верхній рівень (адитивна таблиця)")):
+            fis = systems[name]
+            table, xs, ys, z = surface(fis, 41, key)
+            gx, gy = np.meshgrid(xs, ys)
+            fig = plt.figure(figsize=(5.6, 4.2))
+            ax = fig.add_subplot(projection="3d")
+            ax.plot_surface(gx, gy, z, cmap="viridis", vmin=0, vmax=1, linewidth=0, antialiased=True)
+            ax.set_xlabel(fis.inputs[table.cols].label or table.cols, fontsize=8)
+            ax.set_ylabel(fis.inputs[table.rows].label or table.rows, fontsize=8)
+            ax.set_zlabel("ризик")
+            ax.set_zlim(0, 1)
+            ax.set_title(title, fontsize=9)
+            ax.view_init(elev=28, azim=-130)
+            suffix = "" if key is None else f"_{str(key).lower()}"
+            names.append(self.save(fig, f"v2_surface_{name}{suffix}"))
+        return names
+
 
 def build_all(facts: Facts, out_dir: str) -> List[str]:
     fig = Figures(facts, out_dir)
@@ -649,4 +704,6 @@ def build_all(facts: Facts, out_dir: str) -> List[str]:
     fig.calibration_states()
     fig.agents_flow()
     fig.modes()
+    fig.v2_hierarchy()
+    fig.v2_surfaces()
     return fig.made

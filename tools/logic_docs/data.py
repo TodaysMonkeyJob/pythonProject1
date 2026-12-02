@@ -139,6 +139,7 @@ class Facts:
         self._agents()
         self._results()
         self._examples()
+        self._v2()
 
     # --- gases ----------------------------------------------------------------------------------------------------
 
@@ -623,6 +624,128 @@ class Facts:
                     ]
                 )
             self.tables["article2"] = md_table(["Конфігурація", "Macro-F1", "Успішні атаки", "Запити оператору"], rows)
+
+
+    # --- V2 (TOD-56 … TOD-62): the system of the specification of 1 December 2026 -------------------------------------
+
+    def _v2(self) -> None:
+        from core.fuzzy.table import load_all
+        from modules.hfs.gas_normalize import GasTable
+        from tools.v2_report import golden
+
+        directory = os.path.join(self.root, "config", "fuzzy", "v2")
+        systems = load_all(directory)
+        self.v2_systems = systems
+        hierarchy = yaml.safe_load(open(os.path.join(directory, "hierarchy.yaml"), encoding="utf-8"))
+        top = yaml.safe_load(open(os.path.join(directory, "top.yaml"), encoding="utf-8"))
+        acoustic = yaml.safe_load(open(os.path.join(directory, "acoustic.yaml"), encoding="utf-8"))
+        self.values["v2.rules"] = {name: fmt(len(fis.rules())) for name, fis in systems.items()}
+        self.values["v2.rules"]["top"] = fmt(len(systems["top"].rules(top.get("top_table", "additive"))))
+        self.values["v2.top_table"] = TOP_TABLE_UK[top.get("top_table", "additive")]
+        self.values["v2.window"] = fmt(float((hierarchy.get("air") or {}).get("window_sec", 60)))
+        self.values["v2.threat_mode"] = THREAT_MODE_UK[acoustic.get("threat_mode", "count")]
+        self.values["v2.acoustic_window"] = fmt(float(acoustic.get("window_sec", 30)))
+
+        def term_rows(names):
+            rows = []
+            for set_name in names:
+                spec = self.v2_common[set_name]
+                for term, parts in spec["terms"].items():
+                    rows.append([V2_SET_UK[set_name], V2_TERM_UK.get(term, term), term_text(parts)])
+            return rows
+
+        self.v2_common = yaml.safe_load(open(os.path.join(directory, "common.yaml"), encoding="utf-8"))
+        header = ["Величина", "Слово (терм)", "Форма"]
+        self.tables["v2_terms_risk"] = md_table(header, term_rows(["risk"]))
+        self.tables["v2_terms_air"] = md_table(header, term_rows(["concentration", "dynamics"]))
+        self.tables["v2_terms_video"] = md_table(header, term_rows(["unknown_share", "motion"]))
+        self.tables["v2_terms_acoustic"] = md_table(header, term_rows(["threat", "loudness"]))
+        for name, key, table_name in (("air_lower", None, "v2_air_lower"), ("r1", None, "v2_r1"),
+                                      ("video", "true", "v2_video_true"), ("video", "false", "v2_video_false"),
+                                      ("acoustic", None, "v2_acoustic"), ("top", "additive", "v2_top_additive"),
+                                      ("top", "conservative", "v2_top_conservative")):
+            self.tables[table_name] = v2_table(systems[name], key, bold_common=name == "video")
+
+        default = GasTable.load(os.path.join(self.root, "config", "gases.yaml"))
+        spec_set = GasTable.load(os.path.join(self.root, "config", "gases.yaml"), "spec")
+        rows = []
+        for gas in ("ammonia", "nitrogen_dioxide", "carbon_monoxide", "carbon_dioxide", "pm2_5"):
+            a, b = default.substances[gas], spec_set.substances[gas]
+            unit = UNIT_TEXT[a.unit]
+            rows.append([a.name_uk, f"{fmt(a.c_crit)} {unit}", f"{fmt(b.c_crit)} {UNIT_TEXT[b.unit]}"])
+        self.tables["v2_critical_sets"] = md_table(
+            ["Речовина", "Набір за замовчуванням (NIOSH IDLH, EPA)", "Набір зі специфікації"], rows)
+        self.values["v2.critical_set"] = {"niosh_idlh": "NIOSH IDLH / EPA", "spec": "зі специфікації"}[
+            default.critical_set]
+        groups = self.gases_raw.get("groups") or {}
+        self.tables["v2_groups"] = md_table(
+            ["Група речовин", "Система V2", "Речовини"],
+            [[g.get("name_uk", name), V2_SYSTEM_UK[g["v2"]],
+              ", ".join(s.name_uk for s in default.substances.values() if s.group == name)]
+             for name, g in groups.items() if g.get("v2")])
+
+        examples = golden(directory, os.path.join(self.root, "config", "gases.yaml"),
+                          os.path.join(self.root, "config", "danger_words.yaml"))
+        spec_r1 = examples["spec_r1"]["result"]
+        self.values["v2.golden"] = {"r1": fmt(round(spec_r1["value"], 3)), "term": TERM_UK_V2[spec_r1["term"]]}
+        self.tables["v2_golden_r1"] = md_table(
+            ["Правило", "Сила"], [[f["text"], fmt(round(f["strength"], 2))] for f in spec_r1["fired"]])
+        top = examples["top"]["result"]
+        self.values["v2.top_example"] = {
+            "chain": top["chain_text"], "r": fmt(round(top["overall"], 2)), "term": TERM_UK_V2[top["term"]]}
+
+        report = os.path.join(self.root, "reports", "v2", "metrics.json")
+        if os.path.isfile(report):
+            data = json.load(open(report, encoding="utf-8"))
+            rows = []
+            for name, label in V2_METRIC_ROWS.items():
+                m = data["summary"].get(name)
+                if m:
+                    rows.append([label, fmt(round(m["accuracy"], 2)), fmt(round(m["macro_f1"], 2)),
+                                 fmt(m["false_alarms"]), fmt(m["missed"]), fmt(m["missed_critical"])])
+            self.tables["v2_metrics"] = md_table(
+                ["Система", "Точність", "Macro-F1", "Хибні тривоги", "Пропущені", "Пропущені критичні"], rows)
+            self.values["v2.scenarios"] = fmt(data["manifest"]["scenarios"])
+            self.tables["v2_relabel"] = md_table(
+                ["Сценарій", "Було", "Стало", "Чого вже немає", "Чому"],
+                [[sid, LEVEL_UK[r["from"]], LEVEL_UK[r["to"]], REMOVED_UK[r["removed"]], r["why"]]
+                 for sid, r in data["relabel"].items()])
+
+
+def v2_table(fis, key=None, bold_common: bool = False) -> str:
+    """A V2 rule table with Ukrainian term names (rows × columns → output term; ``bold_common``: cells equal in both
+    tables of a switch in bold — the video's common rules; the two top tables are alternatives, not a switch)"""
+    table = fis.table_for(key)
+    rows = list(fis.inputs[table.rows].terms.terms)
+    cols = list(fis.inputs[table.cols].terms.terms)
+    label = {name: (fis.inputs[name].label or name) for name in (table.rows, table.cols)}
+    out = []
+    for r, rt in enumerate(rows):
+        cells = []
+        for c in range(len(cols)):
+            term = table.cells[r][c]
+            common = bold_common and len({t.cells[r][c] for t in fis.tables.values()}) == 1
+            cells.append(f"**{term}**" if common else term)
+        out.append([V2_TERM_UK.get(rt, rt)] + cells)
+    return md_table([f"{label[table.rows]} \\ {label[table.cols]}"] + [V2_TERM_UK.get(c, c) for c in cols], out)
+
+
+V2_TERM_UK = {"safe": "безпечна", "moderate": "помірна", "dangerous": "небезпечна", "critical": "критична",
+              "decreasing": "зменшується", "stable": "не змінюється", "increasing": "збільшується",
+              "none": "немає", "somewhat": "частково", "many": "багато", "all": "всі"}
+V2_SET_UK = {"risk": "ризик (усі виходи)", "concentration": "частка критичного рівня",
+             "dynamics": "зміна за вікно", "unknown_share": "частка незнайомих", "motion": "інтенсивність руху",
+             "threat": "рівень загрози слів", "loudness": "гучність над фоном, дБ"}
+V2_SYSTEM_UK = {"as": "задушливі гази (R_AS)", "ir": "подразнювальні гази (R_IR)", "pm25": "тверді частинки (R_PM2.5)"}
+TERM_UK_V2 = {"L": "низький", "M": "помірний", "H": "високий", "HH": "критичний"}
+TOP_TABLE_UK = {"additive": "адитивна", "conservative": "обережна"}
+THREAT_MODE_UK = {"count": "частка небезпечних слів", "weighted": "середній ступінь небезпеки слів"}
+REMOVED_UK = {"noise type": "тип фонового звуку", "speaker identity": "чий голос"}
+V2_METRIC_ROWS = {"v1_tri_it2": "V1 (робоча версія)", "v2": "V2 (за замовчуванням)",
+                  "v2_conservative": "V2, обережна таблиця верхнього рівня",
+                  "v2_joint": "V2, спільна система 64 правил",
+                  "v2_peaks": "V2, передавання центрів термів", "v2_centroid": "V2, передавання центру мас як є",
+                  "v2 (original labels)": "V2 на старих мітках"}
 
 
 EXAMPLES = {  # worked examples, run through the real HFS (experiments.hfs.run.run_scenario, seed 42)

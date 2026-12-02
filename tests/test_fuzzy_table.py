@@ -127,8 +127,12 @@ def test_hierarchy_feeds_lower_outputs_upward_and_marks_partial(tmp_path):
     assert h.evaluate({})["r1"] is None                                 # nothing known anywhere
     with pytest.raises(ValueError, match="cycle"):
         Hierarchy(str(tmp_path), {"nodes": {"r1": {"system": "r1.yaml", "inputs": {"r_as": "node:r1"}}}})
-    with pytest.raises(NotImplementedError):
-        Hierarchy(str(tmp_path), {**hierarchy, "corridor": "it2"}).evaluate({})
+    it2 = Hierarchy(str(tmp_path), {**hierarchy, "corridor": "it2"}).evaluate(
+        {"r_as_c": 0.5, "r_as_d": 0.0, "r_ir_c": 0.0, "r_ir_d": 0.0, "r_pm25_c": 0.0, "r_pm25_d": 0.0},
+        deltas={"r_as_c": 0.1})
+    assert it2["r_as"]["width"] > 0 and it2["r1"]["width"] > 0                  # the corridor goes up
+    lo, hi = it2["r1"]["interval"]
+    assert lo <= it2["r1"]["value"] <= hi
 
 
 def test_shipped_v2_config_loads_and_prints():

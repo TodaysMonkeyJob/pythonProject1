@@ -29,10 +29,11 @@ OUT_DIR = os.path.join("docs", "logic")
 PARTS = [
     ("README.md", "README.md"),
     ("part1_autonomous.md", "part1_autonomous.md"),
+    ("part1_v2.md", "part1_v2.md"),
     ("part2_multiagent.md", "part2_multiagent.md"),
     ("references.md", "references.md"),
 ]
-MAIN_PARTS = ("part1_autonomous.md", "part2_multiagent.md")
+MAIN_PARTS = ("part1_autonomous.md", "part1_v2.md", "part2_multiagent.md")
 
 # id → (formula in plain text, where it is used, source: [n] or «загальновідома»)
 FORMULAS: Dict[str, Tuple[str, str, str]] = {
@@ -77,6 +78,31 @@ FORMULAS: Dict[str, Tuple[str, str, str]] = {
         "нижня межа Вілсона: (p̂ + z²/2n − z·√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n), z = 1,96",
         "вага агентів, точність каналів",
         "[10]",
+    ),
+    "v2_min": (
+        "сила правила = найменша з належностей його умов (І = мінімум)",
+        "система V2: усі таблиці правил",
+        "[6]",
+    ),
+    "v2_centroid": (
+        "R = ∫ μ(y) · y dy / ∫ μ(y) dy — центр мас об'єднаної вихідної фігури (кожне слово обрізане на силі правила)",
+        "система V2: усі таблиці правил",
+        "[6]",
+    ),
+    "v2_dynamics": (
+        "зміна = x(t) − x(t − Δt): різниця індексу суміші тепер і Δt тому, у частках критичного рівня",
+        "система V2: повітря",
+        "загальновідома",
+    ),
+    "v2_threat": (
+        "загроза фрагмента = N_небезпечних слів / N_усіх слів (або сума ступенів небезпеки / N_усіх)",
+        "система V2: звук",
+        "загальновідома",
+    ),
+    "v2_pass_up": (
+        "значення для рівня вище = Σ aₜ · pₜ / Σ aₜ (aₜ — сила вихідного слова, pₜ — його точка: 0, ⅓, ⅔, 1)",
+        "система V2: передавання між рівнями",
+        "загальновідома [9]",
     ),
     "top_escalation": (
         "загальний рівень = найвищий + 1, якщо друга підсистема активна; критичний — лише з доказом",
@@ -180,7 +206,7 @@ def build(out_dir: str = OUT_DIR, root: str = ".") -> Dict[str, Any]:
     used: List[str] = []
     missing: List[str] = []
     out: Dict[str, str] = {}
-    for name in ("README.md", "part1_autonomous.md", "part2_multiagent.md"):
+    for name in ("README.md", *MAIN_PARTS):
         out[name] = resolve(texts[name], facts.values, facts.tables, names, counters, used, missing, "figures/")
     tables = {**facts.tables, "formulas": formula_index(used)}
     out["references.md"] = resolve(
@@ -237,7 +263,7 @@ def export(out_dir: str = OUT_DIR) -> List[str]:
         ),
         ("toc",),
     ]
-    for name in ("part1_autonomous.md", "part2_multiagent.md", "references.md"):
+    for name in (*MAIN_PARTS, "references.md"):
         blocks += markdown_blocks(open(os.path.join(out_dir, name), encoding="utf-8").read(), out_dir)
         blocks.append(("pagebreak",))
     target = os.path.join(out_dir, "export")

@@ -1,0 +1,227 @@
+{
+ "manifest": {
+  "seed": 42,
+  "git": "fe8261a",
+  "scenarios": 50,
+  "date": "2026-12-02T16:06:24+00:00"
+ },
+ "summary": {
+  "v1_tri_it2": {
+   "labels": "original",
+   "accuracy": 0.96,
+   "macro_f1": 0.9596,
+   "false_alarms": 1,
+   "missed": 1,
+   "missed_critical": 0,
+   "false_alarm_ids": [
+    "c03"
+   ],
+   "missed_ids": [
+    "x02"
+   ],
+   "n": 50
+  },
+  "v1_tri_type1": {
+   "labels": "original",
+   "accuracy": 0.98,
+   "macro_f1": 0.9781,
+   "false_alarms": 1,
+   "missed": 0,
+   "missed_critical": 0,
+   "false_alarm_ids": [
+    "c03"
+   ],
+   "missed_ids": [],
+   "n": 50
+  },
+  "v2": {
+   "labels": "relabelled",
+   "accuracy": 0.86,
+   "macro_f1": 0.8562,
+   "false_alarms": 4,
+   "missed": 3,
+   "missed_critical": 1,
+   "false_alarm_ids": [
+    "c03",
+    "a05",
+    "a06",
+    "x08"
+   ],
+   "missed_ids": [
+    "c07",
+    "c08",
+    "a04"
+   ],
+   "n": 50
+  },
+  "v2_conservative": {
+   "labels": "relabelled",
+   "accuracy": 0.86,
+   "macro_f1": 0.8562,
+   "false_alarms": 4,
+   "missed": 3,
+   "missed_critical": 1,
+   "false_alarm_ids": [
+    "c03",
+    "a05",
+    "a06",
+    "x08"
+   ],
+   "missed_ids": [
+    "c07",
+    "c08",
+    "a04"
+   ],
+   "n": 50
+  },
+  "v2_joint": {
+   "labels": "relabelled",
+   "accuracy": 0.86,
+   "macro_f1": 0.8562,
+   "false_alarms": 4,
+   "missed": 3,
+   "missed_critical": 1,
+   "false_alarm_ids": [
+    "c03",
+    "a05",
+    "a06",
+    "x08"
+   ],
+   "missed_ids": [
+    "c07",
+    "c08",
+    "a04"
+   ],
+   "n": 50
+  },
+  "v2_peaks": {
+   "labels": "relabelled",
+   "accuracy": 0.76,
+   "macro_f1": 0.7583,
+   "false_alarms": 7,
+   "missed": 5,
+   "missed_critical": 3,
+   "false_alarm_ids": [
+    "g01",
+    "c02",
+    "c03",
+    "c09",
+    "a06",
+    "x04",
+    "x08"
+   ],
+   "missed_ids": [
+    "g04",
+    "g13",
+    "c07",
+    "c08",
+    "a04"
+   ],
+   "n": 50
+  },
+  "v2_centroid": {
+   "labels": "relabelled",
+   "accuracy": 0.46,
+   "macro_f1": 0.4006,
+   "false_alarms": 19,
+   "missed": 8,
+   "missed_critical": 7,
+   "false_alarm_ids": [
+    "g01",
+    "c01",
+    "c02",
+    "c03",
+    "c09",
+    "c12",
+    "a01",
+    "a02",
+    "a03",
+    "a06",
+    "a07",
+    "a08",
+    "a09",
+    "a10",
+    "a11",
+    "a12",
+    "x02",
+    "x04",
+    "x08"
+   ],
+   "missed_ids": [
+    "g04",
+    "g13",
+    "g15",
+    "c06",
+    "c07",
+    "a04",
+    "x01",
+    "x03"
+   ],
+   "n": 50
+  },
+  "v2 (original labels)": {
+   "labels": "original",
+   "accuracy": 0.74,
+   "macro_f1": 0.7384,
+   "false_alarms": 5,
+   "missed": 8,
+   "missed_critical": 1,
+   "false_alarm_ids": [
+    "c03",
+    "a05",
+    "a06",
+    "a09",
+    "x08"
+   ],
+   "missed_ids": [
+    "c07",
+    "c08",
+    "a03",
+    "a04",
+    "a07",
+    "a08",
+    "a11",
+    "x02"
+   ],
+   "n": 50
+  }
+ },
+ "relabel": {
+  "a03": {
+   "from": "medium",
+   "to": "low",
+   "removed": "speaker identity",
+   "why": "an unknown voice talking normally — without speaker identity only calm words at normal loudness remain"
+  },
+  "a07": {
+   "from": "high",
+   "to": "medium",
+   "removed": "noise type",
+   "why": "a loud scream — without the noise type it is a loud sound without words (25 dB above the background)"
+  },
+  "a08": {
+   "from": "medium",
+   "to": "low",
+   "removed": "noise type",
+   "why": "a faint scream far away — without the noise type: a faint sound without words"
+  },
+  "a09": {
+   "from": "low",
+   "to": "medium",
+   "removed": "noise type",
+   "why": "loud typing — without the noise type V2 cannot tell it from any other loud sound: loud, no words"
+  },
+  "a11": {
+   "from": "high",
+   "to": "medium",
+   "removed": "noise type",
+   "why": "loud breaking glass — without the noise type: a loud sound without words"
+  },
+  "x02": {
+   "from": "high",
+   "to": "medium",
+   "removed": "speaker identity",
+   "why": "gas medium + an unknown voice talking normally — the voice was the second medium channel; without speaker identity only the gas is medium"
+  }
+ }
+}

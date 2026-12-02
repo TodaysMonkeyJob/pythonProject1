@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 import yaml
 
-from core.fuzzy.table import V2_DIR, TableFIS
+from core.fuzzy.table import V2_DIR, TableFIS, infer_interval
 from modules.hfs.v2.hierarchy import Hierarchy
 
 TABLES = ("additive", "conservative")
@@ -83,6 +83,16 @@ class TopLevelV2:
         return {"value": round(value, 4), "term": self.fis.output.dominant(value), "fired": fired,
                 "partial": len(known) < 3, "missing": [k for k in ("r1", "r2", "r3") if k not in known]}
 
+    def _half(self, node: Optional[Dict[str, Any]], name: str) -> float:
+        """:return: half the corridor of a subsystem on the passed-up scale (0 without a corridor)"""
+        if not node or not node.get("interval"):
+            return 0.0
+        system = self.hierarchy.systems.get(name)
+        if system is None:
+            return 0.0
+        low, high = (self.hierarchy.pass_value(system, v) for v in node["interval"])
+        return (high - low) / 2
+
     def rules_count(self) -> int:
         return 16 if self.composition == "chain" else 64
 
@@ -99,19 +109,32 @@ class TopLevelV2:
         if all(v is None for v in up.values()):
             return None
         r12 = self.pair(up["r1"], up["r2"])
-        r12_up = None if r12 is None else self.hierarchy.pass_value(self.fis, r12["value"])
+        r12_up = None if r12 is None else self.hierarchy.pass_value(self.fis, r12["value"], r12)
         if self.composition == "chain":
             r = self.pair(r12_up, up["r3"])
             fired = {"r12": r12["fired"] if r12 else [], "r": r["fired"]}
         else:
             r = self.joint(up)
             fired = {"r": r["fired"]}
+        if self.hierarchy.corridor == "it2" and self.composition == "chain":           # V2-6 (TOD-62) extension
+            half = {k: self._half(nodes.get(k), k) for k in ("r1", "r2", "r3")}
+            c12 = None if r12 is None else infer_interval(
+                self.fis, {"a": up["r1"], "b": up["r2"], "top_table": self.table_name},
+                {"a": half["r1"], "b": half["r2"]}, r12)
+            if c12:
+                r12.update(c12)
+            half12 = 0.0 if not c12 else (self.hierarchy.pass_value(self.fis, c12["interval"][1])
+                                          - self.hierarchy.pass_value(self.fis, c12["interval"][0])) / 2
+            r.update(infer_interval(self.fis, {"a": r12_up, "b": up["r3"], "top_table": self.table_name},
+                                    {"a": half12, "b": half["r3"]}, r) or {})
         value, term = r["value"], r["term"]
         missing = [k for k in ("r1", "r2", "r3") if nodes.get(k) is None]
         out = {k: (None if nodes.get(k) is None else {"value": nodes[k]["value"], "term": nodes[k]["term"],
                                                       "value_up": nodes[k]["value_up"]}) for k in ("r1", "r2", "r3")}
-        out.update(r12=None if r12 is None else {"value": r12["value"], "term": r12["term"], "value_up": r12_up},
-                   r={"value": value, "term": term}, overall=value, term=term,
+        out.update(r12=None if r12 is None else {"value": r12["value"], "term": r12["term"], "value_up": r12_up,
+                                                 **({"interval": r12["interval"]} if "interval" in r12 else {})},
+                   r={"value": value, "term": term, **({"interval": r["interval"]} if "interval" in r else {})},
+                   overall=value, term=term, interval=r.get("interval"),
                    partial=bool(missing) or any(bool((nodes.get(k) or {}).get("partial")) for k in ("r1", "r2", "r3")),
                    missing=missing, fired=fired, top_table=self.table_name, composition=self.composition,
                    safety=safety, explosive=bool(safety and safety.get("explosive")), safety_applied=False)

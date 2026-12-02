@@ -10,11 +10,15 @@
 # (``node:<name>``) or a measured value (``input:<name>``). Nodes appear here as their systems are built (V2-2 … V2-5);
 # a node whose system file does not exist yet is skipped. Several nodes may share one system file (the three
 # air-pollution systems are one table): the node name becomes the output name.
-corridor: "off"           # type-1 Mamdani per the spec; "it2" (the TOD-45 corridor) is re-applied in V2-6
-pass_up: peaks            # how a lower system's crisp output goes up (modules/hfs/v2/hierarchy.py): centroid = as it is
-                          # (the spec; never reaches 0 / 1: HH = 0.889 reads as H / HH above), rescaled = [0.111,
-                          # 0.889] → [0, 1], peaks = each term's centroid → its point (L 0, M 0.333, H 0.667, HH 1):
-                          # a level stays the same level upward — needed by the V2-5 checks; to confirm (TOD-61)
+corridor: "off"           # type-1 Mamdani per the spec (the article's result); "it2" (V2-6 / TOD-62, an extension):
+                          # [y_l, y_r] for every node from the δ of the measured inputs (core/fuzzy/table.py)
+pass_up: activations      # how a lower system's output goes up (modules/hfs/v2/hierarchy.py): centroid = the crisp
+                          # value as it is (the spec; HH = 0.889 reads as H / HH above), rescaled = [0.111, 0.889] →
+                          # [0, 1], peaks = each term's centroid → its point (TOD-61), activations (V2-6 / TOD-62) =
+                          # Σ activation · point / Σ activation of the output terms (L 0, M ⅓, H ⅔, HH 1): on the
+                          # Ruspini terms an upper system reads exactly the lower one's term activations — no
+                          # defuzzify-and-reread drift (a centroid of "L 0.8 + M 0.2" is 0.22 = M one level up).
+                          # Scenarios (reports/v2): accuracy 0.86 vs 0.76 (peaks), 0.46 (centroid). To confirm.
 nodes:
   # V2-2 (TOD-58) air pollution: x_<g> = mixture index of the type, d_<g> = its change over Δt (modules/hfs/v2/air.py)
   r_as: {system: air_lower.yaml, inputs: {concentration: input:x_as, dynamics: input:d_as}}
