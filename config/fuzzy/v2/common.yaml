@@ -45,3 +45,18 @@ motion:           # m = share of the frame moving after background removal (moti
     M: [tri, 0, 0.1, 0.2]
     H: [tri, 0.1, 0.2, 0.5]
     HH: [trap, 0.3, 0.5, 1, 1]
+
+# TOD-60 inputs of the acoustic system R3 — a proposal, to confirm with the supervisor (the spec names the inputs, not
+# their terms).
+loudness:         # dB above this microphone's background (audio_level; background seeded from the TOD-54 calibration)
+  universe: [0, 40]
+  terms:
+    L: [trap, 0, 0, 5, 15]        # < 10 dB above the background: below a perceived doubling of loudness (+10 dB)
+    M: [tri, 5, 15, 25]           # a voice or a noise clearly above the room
+    H: [trap, 15, 25, 40, 40]     # ≥ 25 dB: a shout / a bang in an ordinary room (raised voice ≈ +20 dB over speech)
+threat:           # t = N_dangerous / N_total (or Σ degree / N_total) of one VAD speech fragment
+  universe: [0, 1]
+  terms:
+    L: [trap, 0, 0, 0.1, 0.3]     # one danger word in a sentence of ~10 words or more
+    M: [tri, 0.1, 0.3, 0.6]       # a danger word every few words (2 of 8 = 0.25)
+    H: [trap, 0.3, 0.6, 1, 1]     # mostly danger words: «Пожежа!», «Допоможіть, поліція!»

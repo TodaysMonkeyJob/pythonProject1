@@ -451,6 +451,8 @@ class MicController(BaseModule):
                                   "background_spread_db": self.background.spread(), "rms_db": round(db, 1)})
 
     def _submit_sound(self, audio: np.ndarray, source: str, relative_db: float) -> None:
+        if not self.cfg.get("sound_type_classifier", True):      # TOD-60: off in V2 autonomous mode
+            return
         if self.sound_executor is not None:
             self.sound_executor.submit(self._classify_sound, np.array(audio, copy=True), source, relative_db)
         else:

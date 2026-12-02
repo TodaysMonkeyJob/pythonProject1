@@ -24,6 +24,7 @@ APOSTROPHES = "ʼ’`´‘"
 ENDINGS = ("", "а", "я", "о", "е", "и", "і", "у", "ю", "ь", "й", "ам", "ям", "ах", "ях", "ою", "ею", "ом", "ем",
            "ів", "ей", "ами", "ями", "ові", "еві", "ого", "ому", "их", "ими", "іть", "ить", "те", "ть")
 STEM_DROP = "аяоеиіуюьй"
+THREAT_MODES = ("count", "weighted")
 TOKEN = re.compile(r"[\w'\-]+", re.UNICODE)
 
 
@@ -101,7 +102,10 @@ class DangerWords:
             for item in items or []:
                 word, forms = (item, []) if isinstance(item, str) else (item["word"], item.get("forms") or [])
                 normal = [" ".join(normalise(w)) for w in [word, *forms]]
-                entries.append(Entry(normal[0], grades[level], level, list(dict.fromkeys(normal))))
+                degree = grades[level] if isinstance(item, str) or item.get("degree") is None else float(item["degree"])
+                if not 0.0 <= degree <= 1.0:
+                    raise ValueError(f"danger_words.yaml: {word!r} degree {degree} not in [0, 1]")
+                entries.append(Entry(normal[0], degree, level, list(dict.fromkeys(normal))))
         return cls(entries, data.get("common_words") or [])
 
     def _match_token(self, heard: str, entry: Entry) -> Optional[Match]:
@@ -131,17 +135,20 @@ class DangerWords:
             return Match(heard, entry.word, entry.grade, entry.level, "fuzzy", best[0])
         return None
 
-    def find(self, text: str) -> List[Match]:
-        """:return: every danger word / phrase in the text, strongest first"""
-        tokens = normalise(text)
-        matches: List[Match] = []
+    def _scan(self, tokens: List[str]) -> List[Tuple[int, int, Match]]:
+        """:return: (first token, number of tokens, match) of every danger word / phrase"""
+        out = []
         for entry in self.entries:
             for size in sorted({len(f.split()) for f in entry.forms}, reverse=True):
                 for i in range(len(tokens) - size + 1):
-                    heard = " ".join(tokens[i:i + size])
-                    found = self._match_token(heard, entry)
+                    found = self._match_token(" ".join(tokens[i:i + size]), entry)
                     if found is not None:
-                        matches.append(found)
+                        out.append((i, size, found))
+        return out
+
+    def find(self, text: str) -> List[Match]:
+        """:return: every danger word / phrase in the text, strongest first"""
+        matches = [m for _, _, m in self._scan(normalise(text))]
         matches.sort(key=lambda m: (-m.grade, m.kind != "exact", m.distance))
         unique, seen = [], set()
         for match in matches:
@@ -149,6 +156,34 @@ class DangerWords:
                 seen.add((match.word, match.entry))
                 unique.append(match)
         return unique
+
+    def token_grades(self, text: str) -> Tuple[List[str], List[float]]:
+        """:return: (tokens, danger degree of every token: the strongest match covering it, 0 for a calm word); a
+        phrase («викличте поліцію») marks each of its tokens"""
+        tokens = normalise(text)
+        grades = [0.0] * len(tokens)
+        for i, size, match in self._scan(tokens):
+            for k in range(i, i + size):
+                grades[k] = max(grades[k], match.grade)
+        return tokens, grades
+
+    def threat(self, text: str, mode: str = "count") -> Dict[str, Any]:
+        """
+        V2-4 (TOD-60) threat level of one speech fragment (one VAD segment):
+
+        * ``count`` — t = N_dangerous / N_total (2 dangerous of 8 words → 0.25; «Пожежа!» → 1.0);
+        * ``weighted`` — t = Σ danger_degree_i / N_total (the degree of every word of the dictionary in [0, 1]).
+
+        :return: {threat, words, dangerous, degree_sum, matches}; an empty fragment → threat 0
+        """
+        if mode not in THREAT_MODES:
+            raise ValueError(f"threat mode must be one of {THREAT_MODES}, got {mode!r}")
+        tokens, grades = self.token_grades(text)
+        dangerous = sum(g > 0 for g in grades)
+        total = sum(grades)
+        value = 0.0 if not tokens else (dangerous if mode == "count" else total) / len(tokens)
+        return {"threat": round(min(1.0, value), 4), "words": len(tokens), "dangerous": dangerous,
+                "degree_sum": round(total, 4), "matches": [m.payload() for m in self.find(text)[:3]]}
 
     def grade(self, text: str) -> Tuple[float, List[Match]]:
         """:return: (keyword_danger 0..1, matches)"""

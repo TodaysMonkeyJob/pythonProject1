@@ -1,0 +1,21 @@
+# V2 (TOD-56 / TOD-60) acoustic subsystem R3, simplified: two inputs — the loudness above the microphone's background
+# and the threat level of the speech fragment (share of danger words, config/danger_words.yaml). In V2 autonomous
+# mode the background-noise classifier and speaker identification are not used (they stay for the multiagent mode).
+# 9 rules — a proposal, to confirm with the supervisor; replace the table here, no code change.
+name: acoustic
+description: "Акустика R3: гучність над фоном мікрофона × рівень загрози фрагмента мовлення"
+# threat_mode: count (t = N_dangerous / N_total, the spec's basic variant) | weighted (t = Σ danger degree / N_total:
+# «Пожежа!» outweighs «пожежа» inside a long calm sentence, and «ой» counts less than «вибух»)
+threat_mode: count
+window_sec: 30          # speech fragments of the last 30 s count (= hfs.audio.window_sec): the riskiest one
+inputs:
+  - {name: threat, terms: threat, label: "Рівень загрози фрагмента"}
+  - {name: loudness, terms: loudness, label: "Гучність над фоном, дБ"}
+output: {name: r3, terms: risk}
+table:
+  rows: threat
+  cols: loudness
+  cells:          # columns: loudness L, M, H
+    - [L, L, M]       # threat L
+    - [M, M, H]       # threat M
+    - [H, HH, HH]     # threat H
