@@ -260,6 +260,7 @@ audio:
     whisper_cpu_threads: 4  # Raspberry Pi 5: 4 cores
     whisper_max_backlog: 2  # skip a segment when 2 newer ones already wait: stays near real time on a slow device
     speaker_id: true        # F9/F10: who said what — diarization + SpeechBrain ECAPA voices in the identity registry
+                            # (off in autonomous mode with hfs.version v2, TOD-60)
     speaker_model_dir: model/speechbrain
     speaker_device: auto    # auto = MPS on a Mac if it works, else CPU (Pi) | cpu | mps
     speaker_batch_size: 8   # windows per ECAPA pass (big CPU batches are much slower)
@@ -285,6 +286,8 @@ audio:
     burst_min_db: 10        # a non-speech sound this far above the background, 0.3–3 s long → classified too
     burst_min_sec: 0.3
     burst_max_sec: 3
+    sound_type_classifier: true                 # TOD-60: false = no sound_type events (off in autonomous mode with
+                                                # hfs.version v2; the multiagent audio agent can still use them)
     sound_types: config/audio_types.yaml        # types and their danger
     sound_type_model: models/sound_types.joblib # python -m tools.train_sound_types --data <dir>/<type>/*.wav;
                             # absent → every sound is "unknown" with danger null (not evidence)
@@ -345,6 +348,9 @@ aggregator:                 # F5: JSON snapshots for GPT + CSV of all events
 
 hfs:                        # A1 (TOD-41): hierarchical fuzzy system — rule bases config/fuzzy/{gas,camera,audio,top}.yaml
   enabled: true             # one hfs_risk event per location on change (python -m modules.hfs --check / explain)
+  version: v1               # v1 | v2 (TOD-56, supervisor's spec of 2026-12-01, built in config/fuzzy/v2). v2 in
+                            # autonomous mode turns off the noise-type classifier and speaker identification of the
+                            # microphones (TOD-60, core/mode.py); the V2 hierarchy replaces the decision in V2-5
   it2: true                 # A5 (TOD-45): corridor [y_l, y_r] from measured input errors (false = type-1 only)
   uncertainty: config/uncertainty.yaml   # python -m tools.fit_uncertainty (sources + dates of every δ)
   health:                   # device_health checks that exclude a device (offline is always excluded)

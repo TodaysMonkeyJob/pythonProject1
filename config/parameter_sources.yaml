@@ -8,6 +8,7 @@
 parameters:
   # --- HFS module (config.yaml hfs) ---------------------------------------------------------------------------------
   hfs.enabled: {kind: design, text: "the module runs in both modes (forced on in autonomous mode)"}
+  hfs.version: {kind: requirement, text: "v1 = the A1–A9 system; v2 = the supervisor's spec of 2026-12-01 (TOD-56): rule-table subsystems air / video / acoustic; v2 autonomous drops the noise-type classifier and speaker identity (TOD-60)"}
   hfs.it2: {kind: design, text: "corridor on / off; off = the type-1 system (the A6 type-1 configuration)"}
   hfs.uncertainty: {kind: design, text: "path of the measured input errors (config/uncertainty.yaml)"}
   hfs.health.exclude: {kind: design, text: "device_health checks meaning the data is unusable (no frames, frozen, covered, stuck, wrong rate, sensor error, flat, out of range); softer checks do not exclude — docs/uncertainty.md"}

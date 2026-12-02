@@ -446,6 +446,11 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   evidence (p_unknown, m_motion = motion_level after background removal); ACTIV = location rule `activ` (true / false)
   else the activity schedule; `activ_meaning: people_expected | armed` in video.yaml flips the assignment. No camera
   data or no switch → R2 None. Surfaces `video_activ_true.png` / `video_activ_false.png`.
+  V2-4 (TOD-60) acoustic R3 (`acoustic.yaml`, 9 rules, terms = proposal): loudness (dB above the microphone's
+  background, `audio_level`, seeded from the TOD-54 calibration) × threat of the riskiest speech fragment of
+  `window_sec` (`DangerWords.threat`: `threat_mode` count = N_dangerous / N_total | weighted = Σ degree / N_total;
+  entries may carry `degree`). `modules/hfs/v2/acoustic.py`. `config.yaml` `hfs.version: v1 | v2`; v2 + autonomous →
+  `apply_mode` sets `audio.mic.sound_type_classifier` and `speaker_id` false (kept for multiagent).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

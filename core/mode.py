@@ -181,4 +181,9 @@ def apply_mode(config: Dict[str, Any]) -> Dict[str, Any]:
             logger.warning("mode autonomous: audio.mic.whisper_backend azure_only → local (no cloud calls)")
         mic["whisper_backend"] = "local"
     config.setdefault("hfs", {})["enabled"] = True
+    if str(config["hfs"].get("version", "v1")) == "v2":
+        # V2-4 (TOD-60): the acoustic subsystem has two inputs (loudness, threat of the words) — the noise-type
+        # classifier and speaker identification are not run (kept for the multiagent mode)
+        mic["sound_type_classifier"] = False
+        mic["speaker_id"] = False
     return config

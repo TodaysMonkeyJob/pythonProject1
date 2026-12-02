@@ -3,8 +3,12 @@
 # exact form → listed form → stem + Ukrainian ending → edit distance (≤ 1 for 5–7 letters, ≤ 2 for 8+; words of
 # up to 4 letters exact only). A fuzzy hit that is itself a common word (common_words) is rejected.
 #
-# An entry is a word or {word, forms}: forms = inflections / spellings Whisper writes that the stem rule misses.
-# Phrases (several words) are matched as consecutive tokens.
+# An entry is a word or {word, forms, degree}: forms = inflections / spellings Whisper writes that the stem rule
+# misses; degree = this word's danger degree in [0, 1] (default: the grade of its level). Phrases (several words) are
+# matched as consecutive tokens.
+#
+# V2-4 (TOD-60): the threat level of a speech fragment is t = N_dangerous / N_total (count) or Σ degree / N_total
+# (weighted, config/fuzzy/v2/acoustic.yaml threat_mode) — the grades below are the danger degrees.
 grades:
   alarming: 0.4       # тривожні
   dangerous: 0.7      # небезпечні
