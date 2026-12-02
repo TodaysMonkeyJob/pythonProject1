@@ -8,12 +8,24 @@
 #
 # A node lists the system that computes it and where each of its variables comes from: another node's output
 # (``node:<name>``) or a measured value (``input:<name>``). Nodes appear here as their systems are built (V2-2 … V2-5);
-# a node whose system file does not exist yet is skipped.
+# a node whose system file does not exist yet is skipped. Several nodes may share one system file (the three
+# air-pollution systems are one table): the node name becomes the output name.
 corridor: "off"           # type-1 Mamdani per the spec; "it2" (the TOD-45 corridor) is re-applied in V2-6
 pass_up: centroid         # centroid (spec): the crisp value goes up as it is — a lower system fully at HH (0.889)
                           # reads as H / HH above; rescaled: [centroid of L, centroid of HH] → [0, 1] first, so HH
                           # stays HH (modules/hfs/v2/hierarchy.py) — to confirm with the supervisor
 nodes:
+  # V2-2 (TOD-58) air pollution: x_<g> = mixture index of the type, d_<g> = its change over Δt (modules/hfs/v2/air.py)
+  r_as: {system: air_lower.yaml, inputs: {concentration: input:x_as, dynamics: input:d_as}}
+  r_ir: {system: air_lower.yaml, inputs: {concentration: input:x_ir, dynamics: input:d_ir}}
+  r_pm25: {system: air_lower.yaml, inputs: {concentration: input:x_pm25, dynamics: input:d_pm25}}
   r1:
     system: r1.yaml
-    inputs: {r_as: input:r_as, r_ir: input:r_ir, r_pm25: input:r_pm25}   # → node:r_as / r_ir / r_pm25 in V2-2
+    inputs: {r_as: node:r_as, r_ir: node:r_ir, r_pm25: node:r_pm25}
+air:                      # V2-2 (TOD-58) inputs of the air-pollution systems
+  window_sec: 60          # Δt of the dynamics: d = x(t) − x(t − Δt). = the V1 gas window (hfs.gas.window_sec,
+                          # docs/sensors.md): longer than T90 of the CO sensor (30 s), so a step change has mostly
+                          # reached the reading, and short enough to react within a minute (NH3 T90 ≤ 150 s: its rise
+                          # is spread over ~2 windows); d = 0.5 (fully "increasing") = half the critical level a minute
+  sample_sec: 1.0         # sensor sampling period (gas.gas_poll_sec): ≥ 60 samples inside Δt
+  stale_sec: 30           # a sensor without a reading for this long no longer counts (= hfs.gas.stale_sec)

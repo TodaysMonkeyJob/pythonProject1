@@ -431,6 +431,15 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   missing → partial, `corridor: off` until V2-6, `pass_up: centroid | rescaled` — centroid never reaches 1, so HH
   reads as H one level up). `python -m tools.print_rules [--if-then]` prints every system for the article. Golden:
   R_AS 0.1, R_IR 0.05, R_PM2.5 0.25 → R1 0.4344 (spec ≈ 0.4).
+  V2-2 (TOD-58) air pollution: `config/gases.yaml` groups carry `v2: as | ir | pm25` (solvents → ir, to confirm) and
+  `critical_set: niosh_idlh | spec` (`critical_sets`, every value with a source; `GasTable.load(path, critical_set)`,
+  used by every gas component incl. the safety invariant). `modules/hfs/v2/air.py`: `AirInputs` (mixture index x_g =
+  Σ c / c_crit per system, clipped 1.2; dynamics d_g = x_g(t) − x_g(t − Δt) of the index itself; a sensor covers the
+  systems of the gases it ever reported, so its clean air = 0; uncovered → unknown → R1 partial) + `AirPollution`
+  (hierarchy + TOD-53 safety after R1 → HH, `safety_applied`, not a violation; TOD-50 escalation not used).
+  `air_lower.yaml` = one 12-rule table instantiated as nodes r_as / r_ir / r_pm25 (`TableFIS.instance`); `air:`
+  window_sec / sample_sec / stale_sec in `hierarchy.yaml`. `python -m tools.plot_surfaces_v2` → `reports/surfaces/v2/`
+  (min / max Mamdani dips ≈ 0.03 where equal rows cross — documented). Not wired into the running HFS yet.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

@@ -136,4 +136,5 @@ def test_shipped_v2_config_loads_and_prints():
     assert "r1" in systems and "16 rules:" in render(systems["r1"])
     assert main(["r1", "--if-then"]) == 0
     h = Hierarchy(V2)
-    assert h.evaluate({"r_as": 0.1, "r_ir": 0.05, "r_pm25": 0.25})["r1"]["value"] == pytest.approx(0.4344, abs=1e-3)
+    assert h.order[-1] == "r1" and h.systems["r_ir"].output_name == "r_ir"     # one table, three named nodes
+    assert h.systems["r_as"].rules()[0]["text"].endswith("THEN r_as IS L")
