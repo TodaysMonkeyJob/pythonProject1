@@ -25,6 +25,7 @@ reading μ_X = max(μ_X(R_AS), μ_X(R_IR)) was rejected: a clean second gas type
 L column at full strength and drags R1 down — R_AS fully critical with clean irritants gave R1 = 0.5 (M) instead of
 0.89 (HH). The supervisor's worked example is ≈ 0.43 either way (0.4344 crisp max, 0.4322 per term).
 """
+import copy
 import os
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence
@@ -130,6 +131,15 @@ class TableFIS:
             with open(common_path, encoding="utf-8") as f:
                 common = yaml.safe_load(f) or {}
         return cls(spec, common, path)
+
+    def instance(self, name: str) -> "TableFIS":
+        """:return: the same system under another name (its output named ``name``): one table, several nodes — the
+        three air-pollution systems R_AS, R_IR, R_PM2.5 share ``air_lower.yaml``"""
+        if name == self.name:
+            return self
+        other = copy.copy(self)
+        other.name = other.output_name = name
+        return other
 
     def _table(self, spec: Dict[str, Any]) -> Table:
         table = Table(spec["rows"], spec["cols"], [[str(c) for c in row] for row in spec["cells"]])

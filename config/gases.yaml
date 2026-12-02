@@ -20,14 +20,35 @@
 # c / c_crit interval (reading − sensor error) is above `activity.calm_norm`; two or more active gases raise the gas
 # risk one level above the highest gas, critical only with evidence (a gas at critical, a group index ≥ 1, or three
 # gases at high).
+# TOD-58 critical-concentration sets: `critical_set` picks which c_crit every component uses (gas subsystem, V2
+# air pollution, safety invariant) — switching needs no code change. niosh_idlh = the c_crit / source of each gas
+# below; another set replaces c_crit (and its source) of the gases it lists, the others keep the niosh_idlh value.
+critical_set: niosh_idlh    # default until the supervisor confirms which standard the article cites
+critical_sets:
+  niosh_idlh:
+    source: "NIOSH IDLH (gases), US EPA AQI 2024 Hazardous (PM2.5) — the c_crit / source of each entry below"
+  spec:
+    source: "supervisor's spec of 2026-12-01 (example values of the V2 air-pollution subsystem)"
+    values:
+      ammonia: {c_crit: 750, unit: ppm, range: [700, 800], source: "supervisor's spec 2026-12-01: 700–800 ppm (middle taken)"}
+      nitrogen_dioxide: {c_crit: 10, unit: ppm, source: "supervisor's spec 2026-12-01"}
+      carbon_monoxide: {c_crit: 800, unit: ppm, source: "supervisor's spec 2026-12-01"}
+      carbon_dioxide: {c_crit: 10000, unit: ppm, source: "supervisor's spec 2026-12-01"}
+      pm2_5: {c_crit: 250, unit: ug_m3, source: "supervisor's spec 2026-12-01"}
 activity:
   calm_norm: 0.05           # "спокійно": lower bound ≤ 5 % of c_crit — design: half of the band where max_norm is
                             # fully "safe" (0.1), so sensor noise around clean air never counts as an active gas
 groups:                     # effect groups — substances with similar effects add up (OSHA 29 CFR 1910.1000(d)(2)(i))
-  asphyxiant: {name_uk: "задушливі", source: "simple / chemical asphyxiants (CO, CO2, H2S): oxygen transport or supply"}
-  irritant: {name_uk: "подразники дихальних шляхів", source: "respiratory irritants (NH3, Cl2, SO2, NO2)"}
-  solvents: {name_uk: "органічні розчинники", source: "narcotic (CNS) effects of organic solvents — the classic additive mixture example"}
-  particles: {name_uk: "частинки / дим", source: "airborne particles (PM2.5)"}
+  # v2 (TOD-58): the lower-level system of the V2 air-pollution subsystem the group feeds — as (asphyxiant gases),
+  # ir (irritant gases), pm25 (solid particles); the mixture index C_g = Σ c / c_crit is summed over every gas of
+  # the groups mapped to one system (modules/hfs/v2/air.py)
+  asphyxiant: {name_uk: "задушливі", v2: as, source: "simple / chemical asphyxiants (CO, CO2, H2S): oxygen transport or supply"}
+  irritant: {name_uk: "подразники дихальних шляхів", v2: ir, source: "respiratory irritants (NH3, Cl2, SO2, NO2)"}
+  solvents: {name_uk: "органічні розчинники", v2: ir, source: "narcotic (CNS) effects of organic solvents — the classic additive mixture example",
+             v2_source: "the spec has no solvent system; their vapours irritate eyes, nose and throat (NIOSH Pocket
+               Guide symptoms of acetone, ethanol, toluene), so they are counted with the irritants rather than
+               ignored — to confirm with the supervisor"}
+  particles: {name_uk: "частинки / дим", v2: pm25, source: "airborne particles (PM2.5)"}
 benign: []                  # known benign co-occurrence, not counted in the escalation, e.g.
                             # - {gases: [carbon_dioxide], when: people_present}   (people breathe CO2)
                             # when: people_present (a person in view in the location) | always; a location's rule

@@ -20,6 +20,7 @@ MOLAR_VOLUME = 24.45            # l/mol at 25 °C, 1 atm
 PPM_PER_VOL_PCT = 10_000.0
 NORM_MAX = 1.2
 UNITS = ("ppm", "vol_pct", "mg_m3", "ug_m3")
+DEFAULT_CRITICAL_SET = "niosh_idlh"
 
 
 class UnitError(ValueError):
@@ -88,17 +89,34 @@ class GasTable:
     """The substances of ``config/gases.yaml`` by name and alias."""
 
     def __init__(self, substances: Sequence[Substance], calm_norm: float = 0.05,
-                 groups: Optional[Dict[str, Dict[str, Any]]] = None, benign: Optional[List[Dict[str, Any]]] = None):
+                 groups: Optional[Dict[str, Dict[str, Any]]] = None, benign: Optional[List[Dict[str, Any]]] = None,
+                 critical_set: str = DEFAULT_CRITICAL_SET):
         self.substances = {s.name: s for s in substances}
         self.calm_norm, self.groups, self.benign = float(calm_norm), dict(groups or {}), list(benign or [])
+        self.critical_set = critical_set
         self._names = {alias.lower(): s.name for s in substances for alias in [s.name, s.formula, *s.aliases] if alias}
 
     @classmethod
-    def load(cls, path: str = "config/gases.yaml") -> "GasTable":
+    def load(cls, path: str = "config/gases.yaml", critical_set: Optional[str] = None) -> "GasTable":
+        """
+        :param critical_set: a set of ``critical_sets`` (TOD-58); None → the file's ``critical_set`` (default
+                             niosh_idlh = the c_crit of every entry); another set replaces c_crit / unit / source of
+                             the gases it lists
+        """
         with open(path, encoding="utf-8") as f:
             data = yaml.safe_load(f) or {}
+        chosen = str(critical_set or data.get("critical_set") or DEFAULT_CRITICAL_SET)
+        sets = data.get("critical_sets") or {DEFAULT_CRITICAL_SET: {}}
+        if chosen not in sets:
+            raise UnitError(f"gases.yaml: critical_set {chosen!r} not in critical_sets {sorted(sets)}")
+        overrides = (sets[chosen] or {}).get("values") or {}
+        unknown = set(overrides) - set(data.get("gases") or {})
+        if unknown:
+            raise UnitError(f"gases.yaml critical_sets.{chosen}: unknown gases {sorted(unknown)}")
         out = []
         for name, entry in (data.get("gases") or {}).items():
+            if name in overrides:
+                entry = {**entry, **{k: v for k, v in overrides[name].items() if k in ("c_crit", "unit", "source")}}
             if entry.get("unit") not in UNITS or not float(entry.get("c_crit") or 0) > 0:
                 raise UnitError(f"gases.yaml {name}: needs c_crit > 0 and unit in {UNITS}")
             group = entry.get("group")
@@ -109,7 +127,8 @@ class GasTable:
                                  [str(a) for a in entry.get("aliases") or []], group,
                                  str(entry.get("name_uk") or entry.get("formula") or name),
                                  float(entry["lel_pct"]) if entry.get("lel_pct") is not None else None))
-        return cls(out, (data.get("activity") or {}).get("calm_norm", 0.05), data.get("groups"), data.get("benign"))
+        return cls(out, (data.get("activity") or {}).get("calm_norm", 0.05), data.get("groups"), data.get("benign"),
+                   chosen)
 
     def get(self, name: Optional[str]) -> Optional[Substance]:
         return self.substances.get(self._names.get(str(name or "").lower(), ""))

@@ -41,8 +41,9 @@ class Hierarchy:
             if not os.path.isfile(path):
                 continue                                   # built in a later step
             self.nodes[name] = node
-            self.systems[name] = TableFIS.load(path, os.path.join(directory, "common.yaml"))
+            self.systems[name] = TableFIS.load(path, os.path.join(directory, "common.yaml")).instance(name)
         self.order = self._order()
+        self.air = dict(spec.get("air") or {})            # V2-2 inputs: window_sec, sample_sec, stale_sec
 
     def _order(self) -> List[str]:
         """Nodes after the nodes they read (raises on a cycle)."""

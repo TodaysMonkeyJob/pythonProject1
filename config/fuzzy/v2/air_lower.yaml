@@ -1,0 +1,19 @@
+# V2 (TOD-56 / TOD-58) lower level of the air-pollution subsystem. Supervisor's spec (1 Dec 2026): three identical
+# systems, one per type of substance — asphyxiant gases (R_AS), irritant gases (R_IR), solid particles (R_PM2.5);
+# config/fuzzy/v2/hierarchy.yaml instantiates this table three times. 12 rules: a rising concentration adds one level.
+#
+# Inputs: x = C_g / C_g^cr — the mixture index Σ_j C_j / C_j^cr over the gases of the type (one gas: its own share
+# of the critical level), and its change over Δt (modules/hfs/v2/air.py). Terms: config/fuzzy/v2/common.yaml.
+name: air_lower
+description: "Ризик одного типу забруднювачів R_g (g = AS, IR, PM2.5): відносна концентрація × динаміка забруднення"
+inputs:
+  - {name: concentration, terms: concentration, label: "C_g / C_g^cr"}
+  - {name: dynamics, terms: dynamics, label: "ΔC_g / C_g^cr за Δt"}
+output: {name: r_g, terms: risk}
+table:
+  rows: dynamics
+  cols: concentration
+  cells:            # columns: safe, moderate, dangerous, critical
+    - [L, M, H, HH]     # decreasing
+    - [L, M, H, HH]     # stable
+    - [M, H, HH, HH]    # increasing

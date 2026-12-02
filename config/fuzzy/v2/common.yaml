@@ -12,3 +12,20 @@ risk:
     M: [tri, 0, 0.333, 0.667]
     H: [tri, 0.333, 0.667, 1]
     HH: [trap, 0.667, 1, 1, 1]
+
+# TOD-58 inputs of the air-pollution lower-level systems (R_AS, R_IR, R_PM2.5). source: the spec's input figures
+# (approximate reading, "from figure" — replace with the exact breakpoints once the supervisor's source file is in
+# the repository).
+concentration:    # x = C_g / C_g^cr: the group's mixture index Σ c / c_crit (1.0 = the critical level), clipped to 1.2
+  universe: [0, 1.2]
+  terms:
+    safe: [trap, 0, 0, 0, 0.25]           # безпечна
+    moderate: [tri, 0.02, 0.25, 0.5]      # помірна
+    dangerous: [tri, 0.25, 0.55, 1.0]     # небезпечна
+    critical: [trap, 0.5, 1.0, 1.2, 1.2]  # критична: 1 from the critical level up
+dynamics:         # d = x(t) − x(t − Δt): change of the mixture index over Δt, in units of the critical level
+  universe: [-1, 1]
+  terms:
+    decreasing: [trap, -1, -1, -0.5, 0]   # зменшується
+    stable: [tri, -0.5, 0, 0.5]           # не змінюється
+    increasing: [trap, 0, 0.5, 1, 1]      # збільшується
