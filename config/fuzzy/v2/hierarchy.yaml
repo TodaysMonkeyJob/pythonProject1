@@ -11,9 +11,10 @@
 # a node whose system file does not exist yet is skipped. Several nodes may share one system file (the three
 # air-pollution systems are one table): the node name becomes the output name.
 corridor: "off"           # type-1 Mamdani per the spec; "it2" (the TOD-45 corridor) is re-applied in V2-6
-pass_up: centroid         # centroid (spec): the crisp value goes up as it is — a lower system fully at HH (0.889)
-                          # reads as H / HH above; rescaled: [centroid of L, centroid of HH] → [0, 1] first, so HH
-                          # stays HH (modules/hfs/v2/hierarchy.py) — to confirm with the supervisor
+pass_up: peaks            # how a lower system's crisp output goes up (modules/hfs/v2/hierarchy.py): centroid = as it is
+                          # (the spec; never reaches 0 / 1: HH = 0.889 reads as H / HH above), rescaled = [0.111,
+                          # 0.889] → [0, 1], peaks = each term's centroid → its point (L 0, M 0.333, H 0.667, HH 1):
+                          # a level stays the same level upward — needed by the V2-5 checks; to confirm (TOD-61)
 nodes:
   # V2-2 (TOD-58) air pollution: x_<g> = mixture index of the type, d_<g> = its change over Δt (modules/hfs/v2/air.py)
   r_as: {system: air_lower.yaml, inputs: {concentration: input:x_as, dynamics: input:d_as}}

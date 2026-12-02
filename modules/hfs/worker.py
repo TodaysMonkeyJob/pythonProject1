@@ -182,6 +182,8 @@ class HierarchicalFuzzySystem:
 
 def rules_versions(system: HierarchicalFuzzySystem) -> Dict[str, str]:
     """:return: the rule base version (F26 hash of the rules) of every level — carried by every decision (TOD-52)"""
+    if hasattr(system, "rules_versions"):                  # V2 (TOD-61): rule tables, not DSL rule bases
+        return system.rules_versions()
     from core.fuzzy import load_yaml
     from core.fuzzy.governance import short, version_hash
 
@@ -223,9 +225,14 @@ class HFSModule(BaseModule):
             network = self.config.get("network", {})
             self.locations = LocationRegistry(network.get("devices_path", "data/devices.db"))
             ignore = (network.get("hub_location") or "hub", "unknown")
-            self.system = HierarchicalFuzzySystem(self.config, self.locations.rules, self.devices, self.clock,
-                                                  ignore=ignore, names=self.locations.name)
-        logger.info(f"HFS ready (mode {self.config.get('mode') or 'multiagent'}"
+            system_class = HierarchicalFuzzySystem
+            if str((self.config.get("hfs") or {}).get("version", "v1")) == "v2":
+                # TOD-61: the V2 hierarchy decides (TOD-50 / TOD-51 escalations are V1 only)
+                from modules.hfs.v2.system import HierarchicalFuzzySystemV2 as system_class
+            self.system = system_class(self.config, self.locations.rules, self.devices, self.clock,
+                                       ignore=ignore, names=self.locations.name)
+        logger.info(f"HFS ready ({(self.config.get('hfs') or {}).get('version', 'v1')}, "
+                    f"mode {self.config.get('mode') or 'multiagent'}"
                     + (f", per location {self.config['mode_locations']}" if self.config.get("mode_locations") else "")
                     + ")")
 

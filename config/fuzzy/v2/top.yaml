@@ -1,0 +1,37 @@
+# V2 (TOD-56 / TOD-61) top level: the overall threat R from R1 (air), R2 (video), R3 (sound) with the R1-style table
+# applied pairwise: R12 = T(R1, R2), R = T(R12, R3) — 16 rules instead of 64 for three inputs.
+#
+# additive (default): "add the levels and cap at HH" (L 0, M 1, H 2, HH 3) — symmetric and associative on the
+# levels, so the order of the subsystems does not matter for subsystems at a level; M, M, M → HH.
+# conservative: M + M stays M (escalation starts from H), otherwise as additive; M, M, M → M.
+# Which one — the supervisor decides (top_table); both are kept here, no code change to switch.
+name: top
+description: "Загальна загроза R: попарне поєднання рівнів ризику підсистем (R12 = T(R1, R2), R = T(R12, R3))"
+top_table: additive         # additive | conservative
+# top_composition: chain (the proposal: R12 then R; R12 is in the decision log) | joint (one system over R1, R2, R3
+# whose 64 rules are derived from this table — cell = T(T(a, b), c) — exactly symmetric also between the levels,
+# where the chain's defuzzify-and-reread can differ by order; modules/hfs/v2/top.py)
+top_composition: chain
+inputs:
+  - {name: a, terms: risk, label: "A"}
+  - {name: b, terms: risk, label: "B"}
+output: {name: r, terms: risk}
+switch:
+  var: top_table
+  tables:
+    additive:
+      rows: b
+      cols: a
+      cells:            # columns: A L, M, H, HH
+        - [L, M, H, HH]     # B L
+        - [M, H, HH, HH]    # B M
+        - [H, HH, HH, HH]   # B H
+        - [HH, HH, HH, HH]  # B HH
+    conservative:
+      rows: b
+      cols: a
+      cells:
+        - [L, M, H, HH]
+        - [M, M, HH, HH]    # M + M → M
+        - [H, HH, HH, HH]
+        - [HH, HH, HH, HH]

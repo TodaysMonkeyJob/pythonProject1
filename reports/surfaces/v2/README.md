@@ -9,5 +9,7 @@ Mamdani min / max with the spec's tables is not exactly monotonic: where two row
 | acoustic | [acoustic.png](acoustic.png) | 383 / 3660 | 0 / 3660 | 0.0449 | 3 / 0 |
 | air_lower | [air_lower.png](air_lower.png) | 193 / 3660 | 356 / 3660 | 0.0264 | 1 / 0 |
 | r1 | [r1.png](r1.png) | 466 / 3660 | 466 / 3660 | 0.0302 | 3 / 3 |
+| top | [top_top_table_additive.png](top_top_table_additive.png) | 466 / 3660 | 466 / 3660 | 0.0302 | 3 / 3 |
+| top | [top_top_table_conservative.png](top_top_table_conservative.png) | 642 / 3660 | 642 / 3660 | 0.0445 | 4 / 4 |
 | video | [video_activ_true.png](video_activ_true.png) | 220 / 3660 | 278 / 3660 | 0.0366 | 0 / 4 |
 | video | [video_activ_false.png](video_activ_false.png) | 106 / 3660 | 381 / 3660 | 0.0430 | 0 / 4 |
