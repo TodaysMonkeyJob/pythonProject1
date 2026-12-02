@@ -22,6 +22,8 @@ nodes:
   r1:
     system: r1.yaml
     inputs: {r_as: node:r_as, r_ir: node:r_ir, r_pm25: node:r_pm25}
+  # V2-3 (TOD-59) video: p = share of unidentified persons, m = motion intensity; switch activ (modules/hfs/v2/video.py)
+  r2: {system: video.yaml, inputs: {share: input:p_unknown, intensity: input:m_motion}}
 air:                      # V2-2 (TOD-58) inputs of the air-pollution systems
   window_sec: 60          # Δt of the dynamics: d = x(t) − x(t − Δt). = the V1 gas window (hfs.gas.window_sec,
                           # docs/sensors.md): longer than T90 of the CO sensor (30 s), so a step change has mostly

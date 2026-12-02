@@ -1,0 +1,38 @@
+# V2 (TOD-56 / TOD-59) video subsystem R2. Supervisor's spec (1 Dec 2026): share of unidentified persons × motion
+# intensity, two tables chosen by the crisp switch ACTIV (not fuzzified). 24 rules = 8 common (equal in both tables,
+# bold in the printout) + 8 for ACTIV = true + 8 for ACTIV = false.
+#
+# Inputs (modules/hfs/v2/video.py, from the existing pipeline, unchanged): p = N_unknown / N_total (face recognition
+# + the known-persons registry; a face undecided for hfs.camera.unidentified_after_sec counts as unknown), m = the
+# moving share of the frame after background removal (motion_level of the adaptive MOG2 detector, the busiest camera
+# of the location). Terms: config/fuzzy/v2/common.yaml.
+name: video
+description: "Відео R2: частка неідентифікованих осіб × інтенсивність руху, перемикач ACTIV"
+# activ_meaning: what ACTIV = true means. people_expected (the spec's tables: true = working hours, people are
+# expected) — ACTIV = inside the location's activity schedule (core/schedule.py: activity_hours / object_type
+# preset) unless the location rule `activ` (true | false) fixes it. armed: true = nobody should be there, i.e. the
+# opposite — only the table assignment flips, the tables stay as written below.
+activ_meaning: people_expected
+inputs:
+  - {name: share, terms: unknown_share, label: "Частка неідентифікованих N_unk / N"}
+  - {name: intensity, terms: motion, label: "Інтенсивність руху"}
+output: {name: r2, terms: risk}
+switch:
+  var: activ
+  tables:
+    "true":           # people are expected (e.g. working hours)
+      rows: intensity
+      cols: share
+      cells:          # columns: none, somewhat, many, all
+        - [L, L, L, M]      # L
+        - [L, L, M, M]      # M
+        - [L, L, M, H]      # H
+        - [L, M, H, H]      # HH
+    "false":          # nobody should be there
+      rows: intensity
+      cols: share
+      cells:
+        - [L, L, M, H]      # L
+        - [L, L, M, H]      # M
+        - [L, M, H, HH]     # H
+        - [M, M, H, HH]     # HH

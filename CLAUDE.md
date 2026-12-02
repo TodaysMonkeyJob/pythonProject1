@@ -440,6 +440,12 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   `air_lower.yaml` = one 12-rule table instantiated as nodes r_as / r_ir / r_pm25 (`TableFIS.instance`); `air:`
   window_sec / sample_sec / stale_sec in `hierarchy.yaml`. `python -m tools.plot_surfaces_v2` → `reports/surfaces/v2/`
   (min / max Mamdani dips ≈ 0.03 where equal rows cross — documented). Not wired into the running HFS yet.
+  V2-3 (TOD-59) video R2 (`video.yaml`): share of unidentified persons × motion intensity, two tables chosen by the
+  crisp `activ`; `TableFIS.rules()` lists equal cells once as common rules without the switch condition (8 + 8 + 8 =
+  24), `rules(value)` = one whole table. `modules/hfs/v2/video.py` `VideoInputs` reuses the V1 `CameraSubsystem`
+  evidence (p_unknown, m_motion = motion_level after background removal); ACTIV = location rule `activ` (true / false)
+  else the activity schedule; `activ_meaning: people_expected | armed` in video.yaml flips the assignment. No camera
+  data or no switch → R2 None. Surfaces `video_activ_true.png` / `video_activ_false.png`.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

@@ -178,25 +178,42 @@ class TableFIS:
         i = self.inputs[name]
         return f"({' OR '.join(i.or_of)})" if i.or_of else name
 
-    def rules(self, switch: Any = None) -> List[Dict[str, str]]:
-        """:return: the table as IF–THEN rules (row-major), with ``common`` when both switch tables agree"""
-        out = []
-        tables = [(switch, self.table_for(switch))] if self.switch_var is None or switch is not None else \
-            [(k, t) for k, t in self.tables.items()]
-        for key, table in tables:
-            row_terms = list(self.inputs[table.rows].terms.terms)
-            col_terms = list(self.inputs[table.cols].terms.terms)
-            for r, rt in enumerate(row_terms):
-                for c, ct in enumerate(col_terms):
-                    term = table.cells[r][c]
-                    rule = {"id": f"{self.name}:{'' if key in (None, '') else f'{self.switch_var}={key}:'}{rt}/{ct}",
-                            "text": f"IF {self.input_label(table.rows)} IS {rt} AND {self.input_label(table.cols)} "
-                                    f"IS {ct} THEN {self.output_name} IS {term}", "term": term}
-                    if self.switch_var is not None:
-                        rule["switch"] = key
-                        rule["common"] = len({t.cells[r][c] for t in self.tables.values()}) == 1
-                    out.append(rule)
+    def rules(self, switch: Any = None) -> List[Dict[str, Any]]:
+        """
+        :param switch: a switch value → every cell of that table (what ``infer`` evaluates); None → the rule base as
+                       the spec counts it: a cell equal in every table once, as a common rule without the switch
+                       condition (``common: True``), the others once per table (video: 8 + 8 + 8 = 24)
+        :return: IF–THEN rules (row-major)
+        """
+        if self.switch_var is None or switch is not None:
+            key = None if self.switch_var is None else str(switch).lower()
+            return [self._rule(key, r, c, common=self._common(r, c) if key is not None else None)
+                    for r, c in self._cells(self.table_for(switch))]
+        first = next(iter(self.tables.values()))
+        out = [self._rule(None, r, c, common=True) for r, c in self._cells(first) if self._common(r, c)]
+        for key, table in self.tables.items():
+            out += [self._rule(key, r, c, common=False) for r, c in self._cells(table) if not self._common(r, c)]
         return out
+
+    def _cells(self, table: Table):
+        return [(r, c) for r in range(len(table.cells)) for c in range(len(table.cells[0]))]
+
+    def _common(self, r: int, c: int) -> bool:
+        return len({t.cells[r][c] for t in self.tables.values()}) == 1
+
+    def _rule(self, key: Optional[str], r: int, c: int, common: Optional[bool]) -> Dict[str, Any]:
+        table = self.tables[""] if self.switch_var is None else self.tables[key or next(iter(self.tables))]
+        rt = list(self.inputs[table.rows].terms.terms)[r]
+        ct = list(self.inputs[table.cols].terms.terms)[c]
+        term = table.cells[r][c]
+        cond = "" if key is None or self.switch_var is None else f"{self.switch_var} IS {key} AND "
+        rule = {"id": f"{self.name}:{'' if not cond else f'{self.switch_var}={key}:'}{rt}/{ct}",
+                "text": f"IF {cond}{self.input_label(table.rows)} IS {rt} AND {self.input_label(table.cols)} IS {ct} "
+                        f"THEN {self.output_name} IS {term}", "term": term}
+        if self.switch_var is not None:
+            rule["switch"] = key
+            rule["common"] = bool(common)
+        return rule
 
     # --- inference ------------------------------------------------------------------------------------------------
 
