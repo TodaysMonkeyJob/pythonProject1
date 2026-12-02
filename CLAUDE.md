@@ -458,6 +458,15 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   its point (L 0, M ⅓, H ⅔, HH 1), so a level stays that level upward. `modules/hfs/v2/system.py`
   `HierarchicalFuzzySystemV2` (V1 interface + device exclusion / publication policy) makes `hfs_risk` in the V1 shape
   + `hfs_version: v2`, `v2` chain, `explanation` when `hfs.version: v2` (`HFSModule.setup`); no TOD-50 / TOD-51.
+  V2-6 (TOD-62): `pass_up: activations` (shipped) = Σ term activation · term point / Σ activation (`TableFIS.infer`
+  returns `activations`): no defuzzify-and-reread drift (centroid of L 0.8 + M 0.2 = 0.22 = M); scenarios 0.86 vs
+  0.76 (peaks) / 0.46 (centroid). `corridor: it2` works: `core.fuzzy.table.infer_interval` (TOD-45 FOU ±δ, KM spread
+  around the type-1 COS point placed on the Mamdani value; δ = 0 → the value), `Hierarchy.evaluate(deltas=)`, chain
+  top. `python -m tools.v2_report` → `reports/v2/` (rules, surfaces, monotonicity, golden, it2_example, V1 vs V2
+  metrics: `experiments/hfs/v2.py` runs the Article 1 scenarios through `HierarchicalFuzzySystemV2` + variants,
+  `experiments/hfs/relabel_v2.yaml` = labels that rested on noise type / speaker identity). Docs: template
+  `tools/logic_docs/text/part1_v2.md` (Частина 1б) + `Facts._v2`, figures `v2_*`; rebuild without `--export` keeps the
+  hand-edited PDF.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

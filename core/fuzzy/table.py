@@ -271,10 +271,72 @@ class TableFIS:
         else:
             value = float((aggregated * self.grid).sum() / aggregated.sum())             # centroid
         fired.sort(key=lambda f: -f["strength"])
+        activations = {t: 0.0 for t in self.output.terms}
+        for f in fired:
+            activations[f["term"]] = max(activations[f["term"]], f["strength"])
         return {"value": round(value, 4), "term": self.output.dominant(value), "fired": fired,
+                "activations": {t: round(a, 4) for t, a in activations.items()},
                 "degrees": {k: {t: round(v, 4) for t, v in d.items() if v > 0} for k, d in degrees.items()},
                 "partial": bool(missing), "missing": missing,
                 **({"switch": {self.switch_var: values.get(self.switch_var)}} if self.switch_var else {})}
+
+
+def infer_interval(fis: "TableFIS", values: Dict[str, Any], deltas: Dict[str, float],
+                   result: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """
+    V2-6 (TOD-62) interval type-2 corridor of one rule-table system (the TOD-45 construction on a table): every input
+    term becomes an IT2 set whose sloped edges move by ±δ of that input (``core.fuzzy.it2.term_interval``: UMF
+    outwards, LMF inwards, shoulders on the universe edges fixed), a rule fires in [min of the LMFs, min of the UMFs],
+    and Karnik–Mendel centre-of-sets type reduction over the centroids of the cells' output terms gives [c_l, c_r];
+    the corridor is that spread around the type-1 centre-of-sets point c, placed on the Mamdani value y:
+    [y − (c − c_l), y + (c_r − c)]. δ = 0 everywhere → the corridor is exactly the type-1 value.
+
+    :param deltas: {variable: δ in its units}; an OR input takes the δ of its largest member
+    :param result: the type-1 ``fis.infer(values)`` (computed when None)
+    :return: {interval [y_l, y_r], width, widened_by [{variable, delta}]} or None when the system gives no value
+    """
+    from core.fuzzy.it2 import cos_interval, term_interval
+
+    result = result if result is not None else fis.infer(values)
+    if result is None:
+        return None
+    table = fis.table_for(values.get(fis.switch_var) if fis.switch_var else None)
+    centroids = fis.term_centroids()
+    per_input: Dict[str, Dict[str, tuple]] = {}
+    used: Dict[str, float] = {}
+    for name in (table.rows, table.cols):
+        i = fis.inputs[name]
+        members = i.or_of or [name]
+        known = [(float(values[m]), m) for m in members if values.get(m) is not None]
+        x, member = max(known) if known else (0.0, members[0])
+        delta = abs(float(deltas.get(member, deltas.get(name, 0.0)) or 0.0))
+        used[i.label or name] = delta
+        low, high = i.terms.universe
+        x = min(high, max(low, x))
+        per_input[name] = {t: term_interval(p, x, delta, low, high) for t, p in i.terms.terms.items()}
+    ys, lower, upper, point = [], [], [], []
+    rows, cols = list(fis.inputs[table.rows].terms.terms), list(fis.inputs[table.cols].terms.terms)
+    degrees = {name: fis.inputs[name].degrees(values) or {} for name in (table.rows, table.cols)}
+    for r, rt in enumerate(rows):
+        for c, ct in enumerate(cols):
+            lo = min(per_input[table.rows][rt][0], per_input[table.cols][ct][0])
+            hi = min(per_input[table.rows][rt][1], per_input[table.cols][ct][1])
+            if hi <= 0:
+                continue
+            ys.append(centroids[table.cells[r][c]])
+            lower.append(lo)
+            upper.append(hi)
+            point.append(min(degrees[table.rows].get(rt, 0.0), degrees[table.cols].get(ct, 0.0)))
+    cos = cos_interval(ys, lower, upper) if ys else None
+    centre = cos_interval(ys, point, point) if ys and sum(point) > 0 else None
+    value = result["value"]
+    if cos is None or centre is None:
+        y_l = y_r = value
+    else:            # the KM spread around the type-1 centre-of-sets point, placed on the Mamdani value
+        y_l, y_r = value - max(0.0, centre[0] - cos[0]), value + max(0.0, cos[1] - centre[1])
+    widened = sorted(({"variable": k, "delta": round(v, 4)} for k, v in used.items() if v > 0),
+                     key=lambda w: -w["delta"])
+    return {"interval": [round(y_l, 4), round(y_r, 4)], "width": round(y_r - y_l, 4), "widened_by": widened}
 
 
 def load_all(directory: str = V2_DIR) -> Dict[str, TableFIS]:
