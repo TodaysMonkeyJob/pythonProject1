@@ -70,13 +70,13 @@ def test_two_irritants_add_up_to_critical():
     assert result["inputs"]["gases"]["ir"] == {"ammonia": 0.6, "sulfur_dioxide": 0.6}
     assert result["nodes"]["r_ir"]["term"] == "HH" and not result["r1"]["partial"]
     assert result["safety"] is None                                           # no single gas at its C_crit
-    # centroid (spec): R_IR 0.889 reads as H / HH in R1 → H; rescaled keeps HH (open question, TOD-57)
-    assert result["r1"]["term"] == "H"
-    rescaled = air(pass_up="rescaled")
-    for device, items in (("ec", [("ammonia", 0.6), ("sulfur_dioxide", 0.6)]), ("co2", [("carbon_dioxide", 0.0)]),
-                          ("pm", [("pm2_5", 0.0)])):
-        rescaled.observe("loc", device, reading(*items), 0)
-    assert rescaled.evaluate("loc", 0)["r1"]["term"] == "HH"
+    assert result["r1"]["term"] == "HH"                # pass_up peaks (shipped): R_IR fully HH is read as HH
+    for mode, term in (("centroid", "H"), ("rescaled", "HH")):   # centroid: 0.889 reads as H / HH one level up
+        other = air(pass_up=mode)
+        for device, items in (("ec", [("ammonia", 0.6), ("sulfur_dioxide", 0.6)]),
+                              ("co2", [("carbon_dioxide", 0.0)]), ("pm", [("pm2_5", 0.0)])):
+            other.observe("loc", device, reading(*items), 0)
+        assert other.evaluate("loc", 0)["r1"]["term"] == term, mode
 
 
 def test_rising_mixture_is_one_level_higher_than_stable():
@@ -137,8 +137,12 @@ def test_safety_invariant_and_explosion_flag_after_r1():
     a.observe("loc", "nh3", reading(("ammonia", 1.0)), 0)
     result = a.evaluate("loc", 0)
     assert result["nodes"]["r_ir"]["term"] == "HH"
+    assert result["r1"]["term"] == "HH" and not result["safety_applied"]      # peaks: the tables already say HH
+    centroid = air(pass_up="centroid")                                         # the spec's pass-up: R1 = H …
+    centroid.observe("loc", "nh3", reading(("ammonia", 1.0)), 0)
+    result = centroid.evaluate("loc", 0)
     assert result["safety_applied"] and result["r1"]["term"] == "HH" and result["r1"]["value"] >= 0.889
-    assert result["r1"]["safety_overruled"]["before"]["term"] == "H"
+    assert result["r1"]["safety_overruled"]["before"]["term"] == "H"           # … the invariant makes it HH
     boom = air()
     boom.observe("loc", "g", {"gas": "acetone", "concentration": 3.0, "unit": "vol_pct"}, 0)   # ≥ LEL 2.5 %
     result = boom.evaluate("loc", 0)

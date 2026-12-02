@@ -451,6 +451,13 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   `window_sec` (`DangerWords.threat`: `threat_mode` count = N_dangerous / N_total | weighted = Σ degree / N_total;
   entries may carry `degree`). `modules/hfs/v2/acoustic.py`. `config.yaml` `hfs.version: v1 | v2`; v2 + autonomous →
   `apply_mode` sets `audio.mic.sound_type_classifier` and `speaker_id` false (kept for multiagent).
+  V2-5 (TOD-61) top level (`top.yaml`: `top_table` additive (levels add, cap HH) | conservative (M + M → M);
+  `top_composition` chain (R12 = T(R1, R2), R = T(R12, R3)) | joint (64 rules derived from the table, exactly
+  symmetric; chain differs by order ≤ ≈ 0.2 between levels)) in `modules/hfs/v2/top.py` (TOD-53 safety → HH,
+  `chain_text` Ukrainian decision record). `pass_up: peaks` (shipped; `Hierarchy.pass_value`): each term's centroid →
+  its point (L 0, M ⅓, H ⅔, HH 1), so a level stays that level upward. `modules/hfs/v2/system.py`
+  `HierarchicalFuzzySystemV2` (V1 interface + device exclusion / publication policy) makes `hfs_risk` in the V1 shape
+  + `hfs_version: v2`, `v2` chain, `explanation` when `hfs.version: v2` (`HFSModule.setup`); no TOD-50 / TOD-51.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

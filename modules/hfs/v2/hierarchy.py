@@ -12,14 +12,21 @@ Passing a value up (``pass_up``): centroid defuzzification never reaches the end
 gives 0.889 with the common terms, which the upper system reads as H 0.33 / HH 0.67, so a single HH subsystem
 ends as H one level up. ``centroid`` (default, as in the spec) passes the crisp value as it is; ``rescaled`` stretches
 the attainable range [centroid of L, centroid of HH] of the lower system to [0, 1] first (``value_up`` in the result),
-so HH stays HH through the levels. Which one to use is the supervisor's decision.
+so HH stays HH through the levels, but M / H shift (0.333 → 0.286); ``peaks`` (TOD-61, shipped config) maps the
+centroid of every output term fired alone to the point the term stands for — L 0.111 → 0, M 0.333 → 0.333,
+H 0.667 → 0.667, HH 0.889 → 1, linear in between — so a system fully at a level is read as exactly that level one
+level up (the V2-5 checks "HH anywhere → HH", "M, M, M → HH" need it). The supervisor confirms the choice.
 """
 import os
 from typing import Any, Dict, List, Optional
 
 import yaml
 
+import numpy as np
+
 from core.fuzzy.table import V2_DIR, TableFIS
+
+PASS_UP = ("centroid", "rescaled", "peaks")
 
 
 class Hierarchy:
@@ -32,8 +39,8 @@ class Hierarchy:
         if self.corridor not in ("off", "it2"):
             raise ValueError(f"hierarchy corridor must be off | it2, got {self.corridor!r}")
         self.pass_up = str(spec.get("pass_up", "centroid"))
-        if self.pass_up not in ("centroid", "rescaled"):
-            raise ValueError(f"hierarchy pass_up must be centroid | rescaled, got {self.pass_up!r}")
+        if self.pass_up not in PASS_UP:
+            raise ValueError(f"hierarchy pass_up must be one of {' | '.join(PASS_UP)}, got {self.pass_up!r}")
         self.nodes: Dict[str, Dict[str, Any]] = {}
         self.systems: Dict[str, TableFIS] = {}
         for name, node in (spec.get("nodes") or {}).items():
@@ -102,7 +109,15 @@ class Hierarchy:
         return results
 
     def _up(self, name: str, value: float) -> float:
+        return self.pass_value(self.systems[name], value)
+
+    def pass_value(self, system: TableFIS, value: float) -> float:
+        """:return: the value of ``system``'s output an upper system reads (``pass_up``)"""
         if self.pass_up == "centroid":
             return value
-        low, high = self.systems[name].output_range()
-        return round(min(1.0, max(0.0, (value - low) / (high - low))), 4)
+        if self.pass_up == "rescaled":
+            low, high = system.output_range()
+            return round(min(1.0, max(0.0, (value - low) / (high - low))), 4)
+        centroids, points = system.term_centroids(), system.term_points()       # peaks
+        order = sorted(centroids, key=centroids.get)
+        return round(float(np.interp(value, [centroids[t] for t in order], [points[t] for t in order])), 4)

@@ -166,6 +166,24 @@ class TableFIS:
             return float((mf * self.grid).sum() / mf.sum())
         return centroid(self._mf[terms[0]]), centroid(self._mf[terms[-1]])
 
+    def term_centroids(self) -> Dict[str, float]:
+        """:return: the value centroid defuzzification gives when one output term fires alone at full strength"""
+        return {t: float((mf * self.grid).sum() / mf.sum()) for t, mf in self._mf.items()}
+
+    def term_points(self) -> Dict[str, float]:
+        """:return: the point each output term stands for: the universe ends for the first / last term, the middle
+        of the core (μ = 1) for the others — L 0, M 0.333, H 0.667, HH 1 for the common risk terms"""
+        terms, out = list(self._mf), {}
+        for i, t in enumerate(terms):
+            if i == 0:
+                out[t] = float(self.output.universe[0])
+            elif i == len(terms) - 1:
+                out[t] = float(self.output.universe[1])
+            else:
+                core = self.grid[self._mf[t] >= self._mf[t].max() - 1e-9]
+                out[t] = float((core.min() + core.max()) / 2)
+        return out
+
     def table_for(self, switch: Any = None) -> Table:
         if self.switch_var is None:
             return self.tables[""]
