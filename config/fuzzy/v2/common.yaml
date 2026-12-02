@@ -29,3 +29,19 @@ dynamics:         # d = x(t) − x(t − Δt): change of the mixture index over 
     decreasing: [trap, -1, -1, -0.5, 0]   # зменшується
     stable: [tri, -0.5, 0, 0.5]           # не змінюється
     increasing: [trap, 0, 0.5, 1, 1]      # збільшується
+
+# TOD-59 inputs of the video system R2. source: the spec's input figures (approximate reading, "from figure").
+unknown_share:    # p = N_unknown / N_total of the persons in view (0 when nobody is there)
+  universe: [0, 1]
+  terms:
+    none: [trap, 0, 0, 0, 0.35]           # немає
+    somewhat: [tri, 0.05, 0.35, 0.65]     # частково
+    many: [tri, 0.35, 0.65, 0.95]         # багато
+    all: [trap, 0.65, 0.95, 1, 1]         # всі
+motion:           # m = share of the frame moving after background removal (motion_level of the adaptive detector)
+  universe: [0, 1]
+  terms:
+    L: [tri, 0, 0, 0.1]
+    M: [tri, 0, 0.1, 0.2]
+    H: [tri, 0.1, 0.2, 0.5]
+    HH: [trap, 0.3, 0.5, 1, 1]

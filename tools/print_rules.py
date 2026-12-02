@@ -5,7 +5,8 @@ Rule printout of the V2 rule-table systems (TOD-57), for the article::
     python -m tools.print_rules r1 --if-then    # one system, only the IF–THEN list
 
 Tables come out as markdown in the same form as the supervisor's spec (rows × columns → output term); for systems
-with two tables switched by a crisp variable, cells equal in both tables are in bold (the spec's "common" rules).
+with two tables switched by a crisp variable, cells equal in both tables are in bold and listed once as "common"
+rules without the switch condition (the spec's count: video 8 common + 8 + 8 = 24).
 """
 import argparse
 import sys
@@ -27,9 +28,14 @@ def render(fis, if_then_only: bool = False) -> str:
                 out += [f"**{fis.switch_var} = {key}**", ""]
             out += [markdown_table(fis, key), ""]
     rules = fis.rules()
-    out.append(f"{len(rules)} rules:")
-    out += [f"{i}. {r['text']}" + (f"  [{fis.switch_var}={r['switch']}{', common' if r['common'] else ''}]"
-                                   if fis.switch_var else "") for i, r in enumerate(rules, start=1)]
+    if fis.switch_var:
+        common = sum(r["common"] for r in rules)
+        per = {k: sum(r["switch"] == k for r in rules) for k in fis.tables}
+        out.append(f"{len(rules)} rules: {common} common (both tables, no {fis.switch_var} condition) + "
+                   + " + ".join(f"{n} for {fis.switch_var} = {k}" for k, n in per.items()) + ":")
+    else:
+        out.append(f"{len(rules)} rules:")
+    out += [f"{i}. {r['text']}" + ("  [common]" if r.get("common") else "") for i, r in enumerate(rules, start=1)]
     return "\n".join(out) + "\n"
 
 

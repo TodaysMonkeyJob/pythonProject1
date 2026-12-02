@@ -70,7 +70,7 @@ class Hierarchy:
     def evaluate(self, measured: Dict[str, Any], switches: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
         :param measured: {input name: crisp value or None} — the ``input:`` variables
-        :param switches: crisp switch variables (video: activ)
+        :param switches: crisp switch variables (video: activ); a switched node without its switch gives no value
         :return: {node: result or None}; a result carries value, term, fired, partial, missing
         """
         switches = switches or {}
@@ -88,7 +88,11 @@ class Hierarchy:
                     upstream_partial = upstream_partial or result is None or bool(result.get("partial"))
                 else:
                     values[var] = measured.get(ref)
-            result = self.systems[name].infer(values)
+            system = self.systems[name]
+            if system.switch_var is not None and values.get(system.switch_var) is None:
+                results[name] = None                       # the crisp switch is unknown: no table to choose
+                continue
+            result = system.infer(values)
             if result is not None:
                 unknown = [v for v, x in values.items() if x is None and v in node["inputs"]]
                 result["partial"] = bool(result["partial"] or upstream_partial or unknown)

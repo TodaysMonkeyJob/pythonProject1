@@ -75,9 +75,11 @@ def test_crisp_switch_selects_the_table_and_marks_common_rules():
     on = fis.infer({"x": 1.0, "y": 1.0, "activ": True})
     off = fis.infer({"x": 1.0, "y": 1.0, "activ": False})
     assert on["term"] == "H" and off["term"] == "HH" and on["switch"] == {"activ": True}
-    rules = fis.rules()
-    assert len(rules) == 8 and {r["switch"] for r in rules} == {"true", "false"}
-    assert [r["common"] for r in rules if r["switch"] == "true"] == [True, False, False, False]
+    rules = fis.rules()                       # the one equal cell once (no switch condition) + 3 + 3
+    assert len(rules) == 7 and [r["switch"] for r in rules] == [None] + ["true"] * 3 + ["false"] * 3
+    assert rules[0]["common"] and rules[0]["text"] == "IF x IS lo AND y IS lo THEN out IS L"
+    assert rules[1]["text"] == "IF activ IS true AND x IS lo AND y IS hi THEN out IS L"
+    assert [r["common"] for r in fis.rules(True)] == [True, False, False, False]    # one table: every cell
     assert "**L**" in markdown_table(fis, True)
     with pytest.raises(TableError):
         fis.infer({"x": 1.0, "y": 1.0, "activ": "maybe"})
@@ -136,5 +138,5 @@ def test_shipped_v2_config_loads_and_prints():
     assert "r1" in systems and "16 rules:" in render(systems["r1"])
     assert main(["r1", "--if-then"]) == 0
     h = Hierarchy(V2)
-    assert h.order[-1] == "r1" and h.systems["r_ir"].output_name == "r_ir"     # one table, three named nodes
+    assert h.order.index("r1") > h.order.index("r_ir") and h.systems["r_ir"].output_name == "r_ir"   # shared table
     assert h.systems["r_as"].rules()[0]["text"].endswith("THEN r_as IS L")
