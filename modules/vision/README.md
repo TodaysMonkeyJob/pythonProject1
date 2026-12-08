@@ -17,7 +17,6 @@ Camera → motion detection on every frame (MOG2) → YOLO + ByteTrack only on m
 | `eval_actions.py` | F2 acceptance: labelled videos → `reports/actions_eval.json` (`--classifier` / `--cigarette`: + learned layer) |
 | `action_features.py`, `action_classifier.py` | learned layer: pose-window features, the skeleton action classifier, the cigarette detector |
 | `identity.py` | F3: `FaceEngine` (YuNet + SFace), `IdentityEngine` / `IdentityRecognizer` on the F9 registry (`core/identity.py`) |
-| `legacy_faces.py` | One-time import of the pre-registry `faces.npz` + `data/faces/unknown/` (`tools/migrate_faces_npz.py`) |
 | `face_models.py` | `python -m modules.vision.face_models` → YuNet / SFace ONNX into `models/` (SHA-256 checked) |
 | `consumer.py` | `SharedFrameConsumer`: base for F2 / F3 processes reading the shared buffer |
 | `bench.py` | `python -m modules.vision.bench` → `reports/vision_benchmark.json` |

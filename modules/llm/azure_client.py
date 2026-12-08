@@ -4,7 +4,7 @@ One Azure OpenAI client factory for Whisper and GPT (same resource, different de
 * ``AZURE_OPENAI_API_VERSION`` set → ``openai.AzureOpenAI(azure_endpoint=…, api_version=…)``; the endpoint is the
   resource URL, e.g. ``https://<resource>.openai.azure.com/``;
 * not set → ``openai.OpenAI(base_url=…)`` for the v1 endpoint ``https://<resource>.openai.azure.com/openai/v1/``
-  (what ``speech_to_text_whisper`` already uses).
+  (what Whisper on Azure uses too).
 
 In both cases ``model=`` is the deployment name from config.yaml.
 """

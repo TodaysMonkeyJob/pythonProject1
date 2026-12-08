@@ -1,6 +1,6 @@
 """
 Figures of the logic documentation (D1 / TOD-55), computed from the live rule bases and configuration. The style is
-the one of the earlier fuzzy-logic document (tools/fuzzy_docs): the same palette, level colours and font.
+the earlier fuzzy-logic document (removed in TOD-64): the same palette, level colours and font.
 """
 
 import os

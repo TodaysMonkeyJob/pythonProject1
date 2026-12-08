@@ -1,5 +1,4 @@
 """F9 end-to-end pieces: speaker → linker in the audio module, names at snapshot time, overlay, migration, CLI."""
-import json
 import queue
 from datetime import datetime
 from pathlib import Path
@@ -169,33 +168,6 @@ def test_overlay_follows_person_identified_events():
 
 
 # --- migration and CLI ------------------------------------------------------------------------------------------
-
-def legacy_faces(root: Path):
-    root.mkdir(parents=True)
-    np.savez(root / "faces.npz", names=np.array(["Oleh"]), embeddings=OLEH_FACE.reshape(1, -1),
-             counts=np.array([3]))
-    (root / "Oleh").mkdir()
-    (root / "Oleh" / "a.jpg").write_bytes(b"jpeg")
-    folder = root / "unknown" / "unknown_7"
-    folder.mkdir(parents=True)
-    np.save(folder / "embeddings.npy", np.stack([face(70), face(71, face(70))]).astype(np.float32))
-    (folder / "meta.json").write_text("{}")
-    (root / "unknown" / "_counter.json").write_text(json.dumps({"last": 9}))
-
-
-def test_migration_imports_known_and_unknown_people(tmp_path):
-    from modules.vision.legacy_faces import migrate
-
-    legacy_faces(tmp_path / "faces")
-    registry = IdentityRegistry(str(tmp_path / "identity.db"), faces_dir=str(tmp_path / "persons"))
-    report = migrate(registry, str(tmp_path / "faces" / "faces.npz"))
-    assert report == {"known": 1, "unknown": 1, "images": 1, "skipped": 0}
-    oleh, stranger = registry.find("Oleh"), registry.find("unknown_7")              # numbers are kept
-    assert registry.is_known(oleh) and registry.counts[stranger]["face"] == 1     # near-duplicate not stored twice
-    assert registry.match_face(face(5, OLEH_FACE))[0] == oleh and registry.thumbnail(oleh)
-    assert registry.name(registry.create_unknown("face", face(99))) == "unknown_10"   # after _counter.json
-    assert migrate(registry, str(tmp_path / "faces" / "faces.npz"))["skipped"] == 2   # safe to run twice
-
 
 @pytest.fixture
 def cli_config(tmp_path, monkeypatch):
