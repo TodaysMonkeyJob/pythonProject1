@@ -1,13 +1,14 @@
 # CLAUDE.md
 
 ## Purpose
-Local voice speech-to-text: microphone → VAD (WebRTC + Silero) → Whisper transcription
-(local faster-whisper, or Azure OpenAI `whisper-1`) → speaker identification (SpeechBrain ECAPA).
-Plus scripts that compare Whisper models (accuracy / latency / memory).
+IoT security system for Article 1 (autonomous hierarchical fuzzy system) and Article 2 (multi-agent): cameras,
+microphones and gas sensors per location → fuzzy risk, dashboard, optional GPT analysis. It grew out of a local
+speech-to-text recorder; that recorder and the first scaffold scripts were removed in TOD-64
+(`docs/cleanup_2026-12.md`, tag `pre-cleanup-2026-12`).
 
 ## Architecture
 - `main.py` — orchestrator entry point (F4 / TOD-15): `python main.py [--only gas,vision]` runs every enabled module
-  in its own process (`core/orchestrator.py`). The original standalone recorder is `python -m speech_to_text_whisper`.
+  in its own process (`core/orchestrator.py`).
 - `core/orchestrator.py` — `Orchestrator`: `DEFAULT_MODULES` (name → `pkg.mod:run`, config section, forwarded event
   types), spawn processes, router (every event → `logs/<date>/events.jsonl` + fan-out to subscribers' control
   queues), watchdog (dead process or 3 missed heartbeats → restart with backoff, `system` `alert`), graceful
@@ -16,19 +17,6 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   With `network.discovery` (default) vision / audio are not static modules but per-device pipelines
   (`add_module` / `remove_module` at runtime); `device_*` events go to every module. `--only` limits discovery too.
   Module names must equal the `BaseModule.name` (heartbeats are matched by it). `deploy/iot-guard.service` — systemd.
-- `speech_to_text_whisper/` — the package:
-  - `audio_recorder.py` — `AudioToTextRecorder`: orchestrates processes/threads (`torch.multiprocessing`),
-    audio capture (PyAudio), recording state, halo spinner.
-  - `transcription_worker.py` — separate transcription process, talks to the recorder over a `Pipe`.
-    `api_connection=True` → Azure OpenAI, otherwise faster-whisper warmed up on `warmup_audio.wav`.
-    Inside the worker `print` is redirected into the pipe.
-  - `vad_webrtc.py`, `vad_silero.py` — voice activity detectors.
-  - `recognize_speaker.py` — `SpeakerRecognizer`; reference voices in `speech_to_text_whisper/voices/*.wav`
-    (path is relative to cwd → always run from the repo root).
-  - `speech_config.py` — all default constants (model, VAD thresholds, 16 kHz sample rate).
-  - `records.py` — helper script that records a 5 s reference voice sample.
-  - `audio_recorder_testing.py` — old/experimental recorder (wake words, porcupine). Not imported.
-  - `parameters_explanation.txt` — recorder parameter reference (partly outdated).
 - `core/` — IoT security framework (Linear project fixit-mobile, Step 0 / TOD-11):
   - `events.py` — pydantic `Event` (unified schema v2: schema_version, event_id, timestamp UTC ms `Z`, source, type,
     severity, payload, confidence + required `device_id`, `node_id`, `location_id`), `make_event()` (device / node /
@@ -66,7 +54,6 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
     scaled models → `models/*.joblib` (git-ignored) + `reports/gas_metrics.json`. `inference.py` →
     `GasPredictor` (no matplotlib). `worker.py` → `run()`, replay or sensor mode
     (`gas.reader: "pkg.module:function"` returning 16 values), publishes `gas_reading` + `alert`.
-    `legacy/gas_model.py` — original research script, reference only (excluded from ruff).
   - `modules/vision` — camera module (TOD-12), see `modules/vision/README.md`. `detector.py` →
     `VisionDetector`: MOG2 motion every frame, YOLO + ByteTrack (`yolo.py`) only on motion or every
     `yolo_interval_sec`; publishes `motion`, `object_detected` (appeared/disappeared), `scene_active` on
@@ -84,8 +71,7 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
     (`scheduler.FairScheduler`: active cameras at the module fps, idle ones at `idle_fps`, round-robin; per-camera
     engines because track ids are per camera). `tools/eval_faces.py` → accuracy / false accepts on a face folder.
     Identified tracks are re-verified every `verify_sec` (a new person can inherit a track id); `identity_*` events
-    (or `sync_sec` polling) relabel live tracks. `legacy_faces.py` imports the old `faces.npz` / unknown folders
-    into an empty registry. F2/F3 events go to `logs/<date>/actions.jsonl` / `identity.jsonl`.
+    (or `sync_sec` polling) relabel live tracks. F2/F3 events go to `logs/<date>/actions.jsonl` / `identity.jsonl`.
   - Learned action layer (`modules/vision/action_features.py` window features, `action_classifier.py`): an sklearn
     classifier on COCO-17 pose windows (2.5 s at 5 fps) trained by `tools/train_actions.py` on public skeletons
     (HMDB51 + NTU RGB+D 60 from OpenMMLab, git-ignored `data/action_datasets/`, research licences) → 18 actions
@@ -416,7 +402,7 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   `/api/calibration…`, admin). `python -m tools.calibration_restart` → `reports/calibration_restart/` (ready times).
 - D1 (TOD-55) human-readable logic documentation (Ukrainian, plain language, no code): `python -m tools.logic_docs
   [--check] [--export]` → `docs/logic/` (README, part1_autonomous, part2_multiagent, references + figures/, export/
-  DOCX / HTML / PDF via `tools/fuzzy_docs/render.py` + headless Chrome). Text = `tools/logic_docs/text/*.md` templates
+  DOCX / HTML / PDF via `tools/logic_docs/render.py` + headless Chrome). Text = `tools/logic_docs/text/*.md` templates
   with placeholders `{{v:…}}` / `{{t:…}}` / `{{f:…|caption}}` / `{{F:id}}` filled from the live config
   (`tools/logic_docs/data.py` `Facts`: gases, rule bases, uncertainty, drivers + `config/sensor_catalog.yaml`, agents,
   calibration, latest article1 / article2 reports, worked examples through the real HFS); `FORMULAS` = formula index
@@ -563,25 +549,22 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
     aligned / split to turns; `TranscriptLog` → `logs/<date>/transcripts.jsonl` + `.txt`). One `speech` event per
     segment: `person_id`, `speaker_name`, `speaker_score`, `speaker_status`, `text`, `start`/`end`, `location_id`,
     `device_id`. Voice ↔ face linking from forwarded `object_detected` / `person_identified`.
-    `tools/calibrate_voice.py` → EER + suggested `identity.voice_threshold`. `modules/audio:run` is the legacy `AudioToTextRecorder` wrapper.
+    `tools/calibrate_voice.py` → EER + suggested `identity.voice_threshold`.
 - `config.yaml` — non-secret settings per module; `.env.example` — required secret names.
 - `system_setup/logger_setup.py` — shared logger: `init_logger()` + `set_logger_params(logger, log_file,
   log_level, no_log_file)`. Re-created after the original was lost; keep this signature stable.
-- `analyzing_whisper_models.py` — plots from hard-coded experiment data.
-- `results.py` — analysis of `multi_model_sentence_data.xlsx` (pandas/seaborn); writes `test.xlsx` to cwd.
+- `multi_model_sentence_data.xlsx` — Whisper models' transcripts of test sentences (read by `tools/trust_priors.py`
+  `--asr-xlsx`); `speech_to_text_whisper/warmup_audio.wav` — a speech sample (`tools/audio_bench.py`); the folder
+  also holds the git-ignored reference voices `voices/*.wav` (`tools/enroll.py --voice`).
 
 ## Environment
 - Python 3.12, pip + `requirements.txt` (no lock file, no pyproject).
-- System dependency: PortAudio (`brew install portaudio`) for PyAudio. On Apple Silicon build PyAudio with
-  `CFLAGS=-I/opt/homebrew/include LDFLAGS=-L/opt/homebrew/lib pip install -r requirements.txt`.
+- System dependency: PortAudio (`brew install portaudio`) for sounddevice (microphones).
 
 ## Commands
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m speech_to_text_whisper    # standalone recorder (needs a microphone and speech_to_text_whisper/voices/*.wav)
-python analyzing_whisper_models.py  # plots
-python results.py                   # xlsx analysis
 ```
 ```bash
 pip install -r requirements-dev.txt     # pytest, ruff
@@ -600,16 +583,12 @@ python -m tools.enroll --name Oleh --faces data/faces/Oleh/ --voice speech_to_te
 python -m tools.calibrate_voice --audio <dir>/<name>/*.wav   # voice_threshold from EER (≥ 2 people)
 YOLO_POSE_TEST_MODEL=yolo11n-pose.pt python -m pytest -k real_pose
 ```
-- Legacy files have many pre-existing ruff findings (star imports etc.); don't mass-fix them. No CI yet.
+- No CI yet.
 
 ## Gotchas
-- `speech_to_text_whisper/voices/` must exist with at least one `.wav`, or `SpeakerRecognizer` fails.
-- First run downloads models from Hugging Face (`large-v2` ~3 GB; SpeechBrain into `model/`).
-- Defaults are CUDA-oriented; on macOS only CPU works.
-- `os.environ['KMP_DUPLICATE_LIB_OK']='TRUE'` in the recorder is a deliberate OpenMP workaround — keep it.
+- First run downloads models from Hugging Face (local Whisper, SpeechBrain ECAPA into `model/`).
 - `numpy<2.0.0` and `torch~=2.3.0` are pinned on purpose (torch 2.3 is built against numpy 1.x).
   `pandas~=2.3` keeps it that way — pandas 3 pulls numpy 2 and breaks scipy/torch. Run `pip check` after changes.
-- The recorder writes `IoTsecuritySTTx.log` to cwd (git-ignored).
 - Installing ultralytics without constraints upgrades numpy to 2.x and torch: keep `torchvision~=0.18.0`
   in requirements. Ultralytics auto-installs missing extras at runtime (`lap`, `ncnn`) — pin them instead.
 - Shared memory (`SharedFrameBuffer`) is not cleaned up by process exit; stale blocks live until reboot
@@ -622,10 +601,11 @@ YOLO_POSE_TEST_MODEL=yolo11n-pose.pt python -m pytest -k real_pose
 - Never read, print or commit `.env` or any file containing keys.
 
 ## Code conventions
-- PEP 8, 4 spaces, snake_case; classes PascalCase; constants UPPER_CASE in `speech_config.py`.
-- New defaults go into `speech_config.py`, not as literals in code.
+- PEP 8, 4 spaces, snake_case; classes PascalCase; module constants UPPER_CASE.
+- New tunable values go into `config.yaml` (with a source in `config/parameter_sources.yaml` for `hfs.*`), not as
+  literals in code.
 - Log via `logger` from `system_setup.logger_setup`, not `print`.
-- Docstrings in `:param x:` / `:return:` style (see `recognize_speaker.py`).
+- Docstrings in `:param x:` / `:return:` style.
 - Existing comments may be Ukrainian; don't translate them. New docs/comments in English.
 - No mass reformatting or refactoring outside the task scope.
 
@@ -642,6 +622,7 @@ YOLO_POSE_TEST_MODEL=yolo11n-pose.pt python -m pytest -k real_pose
 - `.idea/` (local IDE settings, git-ignored).
 - `multi_model_sentence_data.xlsx`, `speech_to_text_whisper/warmup_audio.wav` — data/binaries.
 - `speech_to_text_whisper/voices/`, `model/` — reference voices and model cache (never commit).
+- Data / lexicon / calibration / models / article data are never removed by a cleanup (TOD-64 kept them).
 - `data/devices.db*` — the user's device registry (locations, enabled, node tokens), never delete.
 - `data/notifications.db*`, `exports/` — the user's notifications / snapshots / outbox (live runs: redirect them).
 - `data/tls/` (hub HTTPS key), `data/node_agent/` (edge token) — secrets, git-ignored, never commit.
@@ -649,4 +630,3 @@ YOLO_POSE_TEST_MODEL=yolo11n-pose.pt python -m pytest -k real_pose
 - `data/faces/`, `data/identity.db*` — face photos, face / voice embeddings (biometric data, git-ignored, never
   commit). Tests must use `tmp_path` registries and log dirs: `tests/conftest.py` fails the run if real
   `data/identity.db*` or `logs/*/*` change. Never delete them without checking — they hold the user's live data.
-- `speech_to_text_whisper/audio_recorder_testing.py` — leave as is.
