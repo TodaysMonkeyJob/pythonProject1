@@ -512,6 +512,15 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   `/api/devices` items carry `calibration` + `trust` (Devices page, tile dot, «Довіра» → «Довіра пристроїв»);
   `/api/calibration` lists the stored state of devices that have not reported yet (restart). The Beta channel
   registry (F23) stays the multiagent "Репутація каналів".
+- D2 (TOD-65) short Ukrainian document of the autonomous system `docs/system_part1_uk.md` (+ `.pdf`; writing rules:
+  only the current logic, no task numbers / versions / "was changed", terms explained, every number with a source
+  or "вибір проєктування") and `python -m tools.make_docs_figures [--pdf]` → `docs/figures/`: hierarchy, membership
+  functions (+ type-1 vs interval type-2), coloured rule matrices, surfaces (copied from reports/v2/surfaces), the
+  threat cube computed by `TopLevelV2.combine` for all 64 level combinations (`threat_cube.png` 300 dpi, `_slices.png`,
+  self-contained `threat_cube.html` with own canvas JS, no plotly), `example.json` = the worked example through the
+  running V2 systems (`tests/test_docs_figures.py` checks the document's numbers against it). Colours L / M / H / HH
+  `#7fcdbb #ffeda0 #e6550d #8b0000` (colour-blind safe, L* ≥ 10 apart). PDF via `tools/logic_docs/render.py`
+  (sections run on, figures 78 %).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

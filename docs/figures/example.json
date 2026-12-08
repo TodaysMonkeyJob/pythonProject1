@@ -1,0 +1,100 @@
+{
+ "inputs": {
+  "x_as": 0.083,
+  "d_as": 0.0,
+  "x_ir": 0.3,
+  "d_ir": 0.0,
+  "x_pm25": 0.089,
+  "d_pm25": 0.0
+ },
+ "air_nodes": {
+  "r_as": {
+   "value": 0.248,
+   "term": "M"
+  },
+  "r_ir": {
+   "value": 0.403,
+   "term": "M"
+  },
+  "r_pm25": {
+   "value": 0.255,
+   "term": "M"
+  },
+  "r1": {
+   "value": 0.456,
+   "term": "M"
+  }
+ },
+ "r1": {
+  "value": 0.456,
+  "term": "M",
+  "fired": [
+   {
+    "rule": "IF r_pm25 IS L AND (r_as OR r_ir) IS M THEN r1 IS M",
+    "strength": 0.68
+   },
+   {
+    "rule": "IF r_pm25 IS M AND (r_as OR r_ir) IS M THEN r1 IS H",
+    "strength": 0.32
+   },
+   {
+    "rule": "IF r_pm25 IS L AND (r_as OR r_ir) IS H THEN r1 IS H",
+    "strength": 0.17
+   }
+  ]
+ },
+ "r2": {
+  "value": 0.673,
+  "term": "H",
+  "fired": [
+   {
+    "rule": "IF intensity IS M AND share IS all THEN r2 IS H",
+    "strength": 0.8
+   },
+   {
+    "rule": "IF intensity IS H AND share IS all THEN r2 IS HH",
+    "strength": 0.2
+   }
+  ]
+ },
+ "threat": 0.3333,
+ "words": 3,
+ "dangerous": 1.0,
+ "r3": {
+  "value": 0.557,
+  "term": "H",
+  "fired": [
+   {
+    "rule": "IF threat IS M AND loudness IS H THEN r3 IS H",
+    "strength": 0.7
+   },
+   {
+    "rule": "IF threat IS M AND loudness IS M THEN r3 IS M",
+    "strength": 0.3
+   },
+   {
+    "rule": "IF threat IS H AND loudness IS M THEN r3 IS HH",
+    "strength": 0.11
+   }
+  ]
+ },
+ "r12": {
+  "value": 0.875,
+  "term": "HH"
+ },
+ "r": {
+  "value": 0.886,
+  "term": "HH",
+  "fired": [
+   {
+    "rule": "IF b IS H AND a IS HH THEN r IS HH",
+    "strength": 0.83
+   },
+   {
+    "rule": "IF b IS M AND a IS HH THEN r IS HH",
+    "strength": 0.17
+   }
+  ]
+ },
+ "chain": "повітря R1 — помірний (0,46); відео R2 — високий (0,67); звук R3 — високий (0,56) → R12 = критичний (0,87) → загальна загроза R = критичний (0,89)"
+}
