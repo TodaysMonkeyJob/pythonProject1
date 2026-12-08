@@ -4,7 +4,6 @@ IoT security system entry point: starts every enabled module in parallel (see co
     python main.py                 # all modules from config.yaml; Ctrl+C / SIGTERM to stop
     python main.py --only gas,vision
     python main.py --mode multiagent   # Article 2 (else IOT_MODE → the dashboard choice → config.yaml; docs/modes.md)
-    python -m speech_to_text_whisper   # the original standalone speech-to-text recorder
 """
 import argparse
 

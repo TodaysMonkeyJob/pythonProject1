@@ -45,7 +45,6 @@ orchestrator:               # main.py (F4)
   stop_timeout_sec: 10      # graceful stop on Ctrl+C / SIGTERM, then terminate
   log_events: true          # every event → logs/YYYY-MM-DD/events.jsonl
   modules: {}               # per module: {enabled: false} / {target: "pkg.mod:run"} / {subscribe: [...]}
-                            # e.g. audio: {target: "modules.audio:run"} for the legacy recorder
 
 logging:
   dir: logs
@@ -160,7 +159,6 @@ identity:                   # F3 faces + F9 unified identity registry (faces and
   registry_path: data/identity.db   # SQLite (WAL): persons, face/voice embeddings, identity_events (audit)
   # Rename / merge / delete people in ONE place: dashboard People page, python -m tools.identity, or
   # python -m tools.enroll --name Oleh --faces <dir> --voice <wav>; every module picks the change up at once.
-  legacy_db_path: data/faces/faces.npz   # imported once into an empty registry (python -m tools.migrate_faces_npz)
   location_id: home         # where this device is (events, embeddings, voice ↔ face linking)
   device_id: null           # null = hostname
   identity_fps: 2           # shared frames per second (per active camera) checked for new / unidentified tracks
@@ -300,11 +298,6 @@ audio:
     debug_keep: 20          # saved there as WAV (as recorded + as sent), at most this many per microphone
     denoise: false          # soft Wiener mask from the noise profile before Whisper
     denoise_min_gain: 0.1
-  recorder:                 # legacy speech_to_text_whisper.AudioToTextRecorder (modules/audio:run)
-    language: en
-    api_connection: true
-    spinner: false
-    log_level: WARNING
 
 lexicon:                    # L1 (TOD-63): danger-word lexicon UK + EN (modules/audio/lexicon.py, docs/lexicon_sources.md)
   db: data/lexicon/danger_words.sqlite   # master copy (dashboard «Словник», versions); absent → the committed seed
