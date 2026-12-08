@@ -158,6 +158,10 @@ function deviceRow(d, root) {
       await patch(d, { enabled: e.target.checked }); await redraw(); }) }), " увімк."),
     h("span", { class: "muted" }, state),
     actions,
+    !d.archived && (d.calibration || d.trust) ? h("span", { class: "devsound small", title: d.trust ? d.trust.text : "" },
+      d.calibration ? `калібрування: ${d.calibration.text}${d.calibration.date ? " " + d.calibration.date.slice(0, 10) : ""}` +
+        (d.calibration.live_text ? ` (${d.calibration.live_text})` : "") : "",
+      d.trust ? ` · довіра ${d.trust.value.toFixed(2).replace(".", ",")}` : " · довіра вимкнена (trust.enabled)") : null,
     d.kind === "mic" && d.status === "online" && !d.archived ? h("span", { class: "devsound" }, micSound(d.sound)) : null);
 }
 

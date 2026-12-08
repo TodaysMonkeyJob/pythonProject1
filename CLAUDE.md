@@ -517,6 +517,15 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   devices / Нерозподілені / Архів / Видалені, rename, assign, archive, delete, replace (`DELETE /api/devices/{id}`,
   `POST /api/devices/{id}/archive`, `POST /api/devices/{id}/replace` — admin); trust and calibration lists show only
   active devices.
+- B3 (TOD-68) device trust + calibration status independent of the mode (`core/device_trust.py`, no modules.trust
+  import): calibration status = the stored record only (calibrated / expired after `max_age_days` / invalid / missing /
+  factory; the worker's live `calibration_status` shown next to it); τ = measured accuracy (camera: LFW Wilson LB +
+  1 − δ motion; mic: keyword accuracy_lower of config/uncertainty.yaml; gas: classifier test accuracy, Wilson LB; not
+  measured 0.5) × calibration (1; 1 / uncertainty_factor while checked; 0.5 expired / missing / calibrating) × health
+  (0 on an excluding device_health check). `trust.enabled` (default true) switches it off, not the mode. Dashboard
+  `/api/devices` items carry `calibration` + `trust` (Devices page, tile dot, «Довіра» → «Довіра пристроїв»);
+  `/api/calibration` lists the stored state of devices that have not reported yet (restart). The Beta channel
+  registry (F23) stays the multiagent "Репутація каналів".
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

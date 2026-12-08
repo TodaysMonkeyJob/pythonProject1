@@ -16,6 +16,28 @@ export const isDegraded = (c) => c.tau < 0.4 || c.h < 0.999 || (c.reasons || [])
 const fmt = (x) => (x ?? 0).toFixed(2).replace(".", ",");
 const level = (tau) => (tau < 0.4 ? "bad" : tau < 0.6 ? "warn" : "ok");
 
+// TOD-68: device trust — measured accuracy × calibration × health; part of the autonomous system, the same in every mode
+function deviceTable() {
+  const devices = (store.devices || []).filter((d) => d.trust || d.calibration);
+  if (!devices.length) return h("p", { class: "muted" }, "пристроїв ще немає");
+  return h("table", { class: "trust-table" },
+    h("thead", {}, h("tr", {}, ["пристрій", "локація", "τ", "точність (на чому ґрунтується)", "калібрування", "стан"]
+      .map((t) => h("th", {}, t)))),
+    h("tbody", {}, devices.map((d) => {
+      const t = d.trust, c = d.calibration || {};
+      const location = locationOf(d.location_id);
+      return h("tr", { class: `trust-row ${t ? level(t.value) : ""}`, title: t ? t.text : "" },
+        h("td", {}, `${KIND[d.kind] || d.kind} ${d.name}`),
+        h("td", {}, location ? location.name : d.location_id),
+        h("td", { class: "mono" }, t ? h("span", { class: `trust-pill ${level(t.value)}` }, fmt(t.value)) : "вимкнено"),
+        h("td", { class: "small" }, t ? `${fmt(t.accuracy.value)} — ${t.accuracy.measured ? t.accuracy.source : "не виміряно (апріорі 0,5)"}` : "—"),
+        h("td", { class: "small" }, `${c.text || "—"}${c.date ? ` ${c.date.slice(0, 10)}` : ""}` +
+          (c.age_days !== null && c.age_days !== undefined ? ` · ${Math.round(c.age_days)} дн.` : "") +
+          (c.live_text ? ` · зараз: ${c.live_text}` : "") + (t ? ` (× ${fmt(t.calibration)})` : "")),
+        h("td", { class: "small" }, t ? (t.health.failing.length ? `${t.health.failing.join(", ")} (× ${fmt(t.health.value)})` : "справний") : "—"));
+    })));
+}
+
 export function renderTrust(view) {
   const channels = store.trust.filter((c) => !onlyDegraded || isDegraded(c));
   const byLocation = new Map();
@@ -28,9 +50,14 @@ export function renderTrust(view) {
   }
   const degraded = store.trust.filter(isDegraded).length;
   clear(view, h("section", { class: "admin trust-page" },
+    h("div", { class: "admin-head" }, h("h2", {}, "Довіра пристроїв")),
+    h("p", { class: "muted small" }, "τ = точність сенсора (виміряна) × калібрування × справність. Працює в обох режимах; " +
+      "статус калібрування береться зі збережених калібровок."),
+    deviceTable(),
     h("div", { class: "admin-head" },
-      h("h2", {}, "Довіра"),
-      h("span", { class: "muted" }, `${store.trust.length} каналів · ${degraded} з проблемами`),
+      h("h2", {}, "Репутація каналів"),
+      h("span", { class: "muted" }, `${store.trust.length} каналів · ${degraded} з проблемами · ` +
+        "оновлюється в мультиагентному режимі (підтвердження агентів і оператора)"),
       h("label", { class: "check" }, h("input", { type: "checkbox", checked: onlyDegraded,
         onchange: (e) => { onlyDegraded = e.target.checked; renderTrust(view); } }), " лише деградовані")),
     store.trustError ? h("p", { class: "muted" }, store.trustError) : null,

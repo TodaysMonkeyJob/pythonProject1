@@ -158,6 +158,7 @@ class DashboardState:
                      "source": config.get("mode_source") or "config"}   # TOD-52: updated by mode_changed
         self.agents: Optional[Dict[str, Any]] = None     # B2: latest agent_status of the agents module
         self.calibration: Dict[str, Dict[str, Any]] = {}  # C1 (TOD-54): device_id → latest calibration_status
+        self.health: Dict[str, Dict[str, Any]] = {}       # TOD-68: device_id → latest device_health
         self.agents_at = 0.0
         self.publish = None        # BaseModule.publish of the dashboard module
         from dashboard.node import NodeHub
@@ -188,6 +189,8 @@ class DashboardState:
             device = event.payload.get("device_id") or event.device_id
             self.calibration[device] = {**event.payload, "device_id": device, "location_id": event.location_id,
                                         "at": event.timestamp}
+        if event.type == "device_health":         # TOD-68: device trust (health factor)
+            self.health[event.payload.get("device_id") or event.device_id] = event.payload
         if event.type == "mic_state":
             self.mic_state = event.payload.get("state")
         elif event.type.startswith("identity_") and self.registry is not None:
@@ -504,6 +507,16 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
             raise HTTPException(503, "device registry not available")
         return state.devices
 
+    trust_state: Dict[str, Any] = {"board": None}
+
+    def trust_board():
+        """TOD-68: calibration status from the store + device trust, the same in every mode"""
+        if trust_state["board"] is None:
+            from core.device_trust import DeviceTrustBoard
+
+            trust_state["board"] = DeviceTrustBoard(config)
+        return trust_state["board"]
+
     def device_json(device: Dict[str, Any]) -> Dict[str, Any]:
         module = f"{'vision' if device['kind'] == 'camera' else 'audio'}@{device['device_id']}"
         heartbeat = state.heartbeats.get(module) or (state.heartbeats.get("gas") if device["kind"] == "gas" else None)
@@ -524,8 +537,13 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
 
         port = config.get("network", {}).get("node_port", 8443)
         out = []
+        board = trust_board()
+        records = board.records_by_device()
         for device in reg.list_devices(include_archived=True):
             item = device_json(device)
+            if device["kind"] in ("camera", "mic", "gas"):
+                item.update(board.device(device, state.calibration.get(device["device_id"]),
+                                         state.health.get(device["device_id"]), records))
             if not device["archived"]:              # TOD-67: an old device this one probably replaced
                 item["replace_candidates"] = [{"device_id": c["device_id"], "name": c["name"],
                                                "location_id": c["location_id"], "last_seen": c["last_seen"],
@@ -783,6 +801,18 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
         if state.devices is not None:
             active = state.devices.active_ids()
             records = [r for r in records if not r.get("device_id") or r["device_id"] in active]
+            board = trust_board()
+            stored = board.records_by_device()
+            for device in state.devices.list_devices():         # TOD-68: known without a live status (restart,
+                if device["device_id"] in state.calibration or device["kind"] not in ("camera", "mic", "gas"):
+                    continue                                    # module not running): the stored state
+                info = board.device(device, None, None, stored)["calibration"]
+                record = stored.get(device["device_id"]) or {}
+                rows.append({"device_id": device["device_id"], "uid": record.get("uid"), "kind": device["kind"],
+                             "name": device["name"], "location_id": device["location_id"], "status": info["status"],
+                             "text": info["text"] + (f" ({info['date'][:10]})" if info["date"] else ""),
+                             "source": "stored" if record else "new", "date": info["date"],
+                             "age_days": info["age_days"], "stored_only": True})
         return {"devices": rows, "records": records, "role": getattr(request.state, "role", None)}
 
     def calibration_targets(body: Dict[str, Any]) -> List[str]:
