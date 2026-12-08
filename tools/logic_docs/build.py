@@ -253,8 +253,8 @@ def check(result: Dict[str, Any]) -> List[str]:
 
 
 def export(out_dir: str = OUT_DIR) -> List[str]:
-    """DOCX (always) + HTML + PDF (headless Chrome, when installed) through the tools/fuzzy_docs renderer"""
-    from tools.fuzzy_docs import render
+    """DOCX (always) + HTML + PDF (headless Chrome, when installed) through tools/logic_docs/render.py"""
+    from tools.logic_docs import render
 
     import datetime as dt
 
@@ -286,7 +286,7 @@ def export(out_dir: str = OUT_DIR) -> List[str]:
 
 
 def markdown_blocks(text: str, base: str) -> List[tuple]:
-    """The subset of Markdown the templates use → blocks of tools/fuzzy_docs/render.py"""
+    """The subset of Markdown the templates use → blocks of tools/logic_docs/render.py"""
     blocks: List[tuple] = []
     lines = [ln for ln in text.splitlines() if not ln.startswith("<!--")]
     i = 0
