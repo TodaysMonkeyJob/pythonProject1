@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import os
 import json
 import queue
 import re
@@ -317,3 +318,28 @@ def test_single_screen_layout_rules(tmp_path):
         assert "scrollIntoView" not in text and "window.scrollTo" not in text, module
     location = http.get("/static/app/views/location.js", auth=AUTH).text
     assert 'PANEL_TABS = ["events", "talk", "gas", "gpt"]' in location and "corridorBand" in location
+
+
+# --- L1 (TOD-63): danger-word lexicon page --------------------------------------------------------------------------
+
+def test_lexicon_view_add_test_and_viewer_cannot_change(tmp_path):
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cfg = config(tmp_path)
+    cfg["lexicon"] = {"db": str(tmp_path / "lexicon.sqlite"), "seed": os.path.join(repo, "data", "lexicon"),
+                      "schema": os.path.join(repo, "data", "lexicon", "schema.sql")}
+    cfg["dashboard"]["viewers"] = "guest:look"
+    http = TestClient(create_app(DashboardState(cfg), cfg))
+    page = http.get("/api/lexicon?q=пожеж&lang=uk", auth=AUTH).json()
+    assert page["total"] >= 1 and page["version"] == 1 and any(c["category"] == "fire" for c in page["categories"])
+    assert http.post("/api/lexicon/test", json={"text": "пожежогасник"}, auth=AUTH).json()["matches"] == []
+    body = {"word": "пожежогасник", "lang": "uk", "category": "fire_sign", "source": "test", "gloss": "extinguisher"}
+    assert http.post("/api/lexicon", json=body, auth=("guest", "look")).status_code == 403
+    entry = http.post("/api/lexicon", json=body, auth=AUTH).json()
+    assert entry["level"] == "H" and entry["sources"] == "test"
+    found = http.post("/api/lexicon/test", json={"text": "де пожежогасники"}, auth=AUTH).json()["matches"]
+    assert found[0]["entry"] == "пожежогасник"                                  # no restart: the new version
+    assert http.post("/api/lexicon", json=body, auth=AUTH).status_code == 400    # already there
+    assert http.patch(f"/api/lexicon/{entry['id']}", json={"level": "HH"}, auth=AUTH).json()["s"] == 1.0
+    assert http.delete(f"/api/lexicon/{entry['id']}", auth=AUTH).status_code == 200
+    assert http.delete(f"/api/lexicon/{entry['id']}", auth=AUTH).status_code == 404
+    assert http.get("/static/app/views/lexicon.js", auth=AUTH).status_code == 200

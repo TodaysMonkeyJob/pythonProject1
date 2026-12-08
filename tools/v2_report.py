@@ -46,8 +46,10 @@ def fired_lines(result: Dict[str, Any], limit: int = 6) -> List[str]:
 # --- golden examples -------------------------------------------------------------------------------------------------
 
 def golden(directory: str = V2_DIR, gases: str = os.path.join("config", "gases.yaml"),
-           words: str = os.path.join("config", "danger_words.yaml")) -> Dict[str, Dict[str, Any]]:
-    """:return: {name: {title, inputs, result(s)}} — the worked examples of the article (deterministic)"""
+           lexicon: Optional[Dict[str, Any]] = None) -> Dict[str, Dict[str, Any]]:
+    """:return: {name: {title, inputs, result(s)}} — the worked examples of the article (deterministic: the
+    committed lexicon seed unless ``lexicon`` says otherwise)"""
+    words = DangerWords.load({"db": None, **(lexicon or {})})
     systems = load_all(directory)
     out: Dict[str, Dict[str, Any]] = {}
     r1 = systems["r1"].infer(SPEC_R1)
@@ -66,7 +68,7 @@ def golden(directory: str = V2_DIR, gases: str = os.path.join("config", "gases.y
                     "inputs": {"share": 1.0, "intensity": 0.25, "activ": False}, "result": video}
 
     text = "Допоможіть, пожежа!"
-    threat = DangerWords.load(words).threat(text)
+    threat = words.threat(text)
     acoustic = systems["acoustic"].infer({"threat": threat["threat"], "loudness": 28.0})
     out["acoustic"] = {"title": f"Звук: «{text}», 28 дБ над фоном",
                        "inputs": {"threat": threat["threat"], "loudness": 28.0, "words": threat["words"],
@@ -80,8 +82,8 @@ def golden(directory: str = V2_DIR, gases: str = os.path.join("config", "gases.y
                                      ("pm", "pm2_5", 0, "ug_m3")):
         calm_air.observe("lab", device, {"gas": gas, "concentration": value, "unit": unit}, 0)
     day = systems["video"].infer({"share": 0.5, "intensity": 0.05, "activ": True})
-    knife = "Обережно, тут ніж"
-    words_threat = DangerWords.load(words).threat(knife)["threat"]
+    quiet = "Здається, там дим"
+    words_threat = words.threat(quiet)["threat"]
     speech = systems["acoustic"].infer({"threat": words_threat, "loudness": 12.0})
 
     def up(name, r):
@@ -89,7 +91,7 @@ def golden(directory: str = V2_DIR, gases: str = os.path.join("config", "gases.y
 
     nodes = {"r1": calm_air.evaluate("lab", 0)["r1"], "r2": up("video", day), "r3": up("acoustic", speech)}
     out["top"] = {"title": f"Верхній рівень: NH₃ 90 ppm (0,3 C_крит); удень відвідувач із працівником (частка 0,5, "
-                           f"рух 0,05); «{knife}» 12 дБ над фоном", "result": top.combine(nodes)}
+                           f"рух 0,05); «{quiet}» 12 дБ над фоном", "result": top.combine(nodes)}
     return out
 
 

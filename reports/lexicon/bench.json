@@ -1,0 +1,18 @@
+{
+  "entries": 1101118,
+  "synthetic_entries": 1000000,
+  "synthetic_phrases": 100000,
+  "real_entries": 1411,
+  "fragments": 5000,
+  "words_per_fragment": "5–30",
+  "build_sec": 3.52,
+  "p50_ms": 0.0297,
+  "p99_ms": 0.0645,
+  "max_ms": 0.1106,
+  "rss_mb_before": 30.8,
+  "rss_mb_peak": 1171.0,
+  "machine": "macOS-15.7.7-arm64-arm-64bit",
+  "processor": "arm64",
+  "python": "3.12.3",
+  "target": "p99 < 1 ms on the Raspberry Pi 5 at 1 M entries"
+}

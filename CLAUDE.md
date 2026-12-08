@@ -297,7 +297,7 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   `modules/audio/intensity.py`, unlogged), `sound_type` per speech segment's background / non-speech burst
   (`noise_stage.py` noise profile + optional Wiener `denoise`; `sound_type.py` features + `models/sound_types.joblib`
   — none trained yet: `unknown`, `danger: null`; `python -m tools.train_sound_types --data <dir>/<type>/*.wav`),
-  `speech.danger_words` (`keywords.py`, `config/danger_words.yaml`, `config/audio_types.yaml`). HFS audio inputs
+  `speech.danger_words` (`keywords.py` over the L1 lexicon, `config/audio_types.yaml`). HFS audio inputs
   intensity / sound_type_danger / keyword_danger / speaker_unknown, 108-rule table. `python -m tools.audio_bench`.
   A5 (TOD-45) corridor (`docs/uncertainty.md`): `config/uncertainty.yaml` (`python -m tools.fit_uncertainty`: δ per
   input with source / date / status; unmeasured = 0) → `modules/hfs/uncertainty.py` → subsystem `features()` return
@@ -467,6 +467,29 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   `experiments/hfs/relabel_v2.yaml` = labels that rested on noise type / speaker identity). Docs: template
   `tools/logic_docs/text/part1_v2.md` (Частина 1б) + `Facts._v2`, figures `v2_*`; rebuild without `--export` keeps the
   hand-edited PDF.
+- L1 (TOD-63) danger-word lexicon UK + EN (`docs/lexicon_sources.md`; replaces `config/danger_words.yaml`):
+  `data/lexicon/taxonomy.yaml` (hand-written categories: axis medical / crime / civil / help / none, official code or
+  КК article, event level, rule 1–6 → level L / M / H / HH, never 0; items "word=english gloss" or {w, gloss, exclude:
+  [forms that are common other words, «ніж» = than]}) → `python -m tools.lexicon_build build` (pymorphy3 + VESUM uk
+  dictionary / lemminflect: lemma + every form; sources NRC-EIL, EmoLex, CrisisLex, Grievance, HurtLex only as a flag,
+  raw files in git-ignored `data/lexicon/raw/`; I = NRC fear / anger of the word or its gloss, else category mean;
+  d = (S + I) / 2) → committed seed `data/lexicon/danger_words.csv` + `danger_forms.csv` (kind 0 entry forms, 1 phrase
+  words, 2 blocked forms) + `reports/lexicon/build.md`. Master copy at run time `lexicon.db` =
+  `data/lexicon/danger_words.sqlite` (git-ignored, guarded; `modules/audio/lexicon_store.py` `LexiconStore`: add /
+  update / delete with version + history; `tools.lexicon_build load` re-seeds). `modules/audio/lexicon.py` `Lexicon`:
+  no lemmatiser at run time (stored forms → lemma, dict for words, pyahocorasick over the lemma sequence for phrases),
+  `lexicon.alpha` / `levels` applied at load, optional `fuzzy` / `negation`, hot reload by the file's version every
+  `reload_sec`; without the DB the seed (tests: `conftest.lexicon_from_seed`). `keywords.DangerWords` keeps the old
+  interface: `grade` = A4 grade of the level (`lexicon.v1_grades` L, M 0.4 / H 0.7 / HH 1.0, V1 terms unchanged),
+  `threat` count / weighted (d). Dashboard `#/lexicon` «Словник» (`/api/lexicon…`, admin changes). `python -m
+  tools.lexicon_eval [--fetch]` (own sentences `data/lexicon/eval_own.csv`, ThreatCore, EmoBench-UA, Ukrainian
+  toxicity; α / spacing sensitivity) and `python -m tools.lexicon_bench` (1 M entries) → `reports/lexicon/`.
+  Every entry = a threat to life or health (no theft without violence, bullying, drugs, minor pain, interjections,
+  bare profession words «поліція» / «кров»; phrases make them threats). Categories carry `contexts` (warehouse,
+  school, hospital, police, fire_station, street, home; object categories road_accident, workplace_accident,
+  life_support, firefighter_distress, attack_on_staff, missing_person, domestic_violence, animal_attack,
+  public_hazard) — metadata + dashboard filter, every word counts everywhere; `data/lexicon/eval_objects.csv` =
+  10 threats per object.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

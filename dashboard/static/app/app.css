@@ -263,6 +263,9 @@ dialog pre, .json { white-space: pre-wrap; overflow-wrap: anywhere; background: 
 .rules-table th, .rules-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .rules-table th { color: var(--muted); font-weight: 500; font-size: 12px; position: sticky; top: 0; background: var(--panel); }
 .changelog { font-size: 12px; padding-left: 18px; }
+.lexicon-page { overflow: auto; }
+.lexicon-add { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.lexicon-add input[name="word"], .lexicon-add input[name="source"] { min-width: 160px; }
 .warn-text { color: var(--danger); font-weight: 700; }
 @media (max-width: 720px) { .rules-table thead { display: none; } .rules-table td { display: block; border: 0; }
   .rules-table tr { display: block; border-bottom: 1px solid var(--line); } }

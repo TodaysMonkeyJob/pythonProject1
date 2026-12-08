@@ -1,0 +1,151 @@
+lang,danger,text
+uk,1,"Мамо, на кухні щось горить!"
+uk,1,"Тату, тут дим іде з розетки"
+uk,1,Пахне газом у під'їзді
+uk,1,"Допоможіть, бабуся впала і не встає"
+uk,1,"Він не дихає, викличте швидку"
+uk,1,"Рятуйте, пожежа на третьому поверсі"
+uk,1,"У дитини судоми, що робити"
+uk,1,"Хтось ламає двері, мені страшно"
+uk,1,"Не підходь, у мене ніж"
+uk,1,"Він мене б'є, допоможіть"
+uk,1,"Я тебе вб'ю, якщо підійдеш"
+uk,1,Кинь зброю на підлогу
+uk,1,Віддай гроші і не рухайся
+uk,1,"Тут кров скрізь, він порізався склом"
+uk,1,Дідусь знепритомнів у ванній
+uk,1,"Прорвало трубу, вода заливає щиток"
+uk,1,Іскрить проводка біля бойлера
+uk,1,"Тікайте, зараз вибухне"
+uk,1,Вибух на сусідньому подвір'ї
+uk,1,"Повітряна тривога, всі в укриття"
+uk,1,"Летить ракета, лягай"
+uk,1,Хтось вліз через вікно на балконі
+uk,1,"Злодій у квартирі, викликай поліцію"
+uk,1,Мене тримають і не відпускають
+uk,1,"Пусти мене, мені боляче"
+uk,1,Він душить її
+uk,1,"Дитина вдавилася, не може дихати"
+uk,1,Сильна кровотеча з руки
+uk,1,У нього серцевий напад
+uk,1,"Мабуть інсульт, обличчя перекосило"
+uk,1,Він наковтався таблеток
+uk,1,Не хочу жити більше
+uk,1,"Обережно, тут оголений провід під напругою"
+uk,1,У підвалі отруйний газ
+uk,1,"Пожежна тривога спрацювала, виходимо"
+uk,1,Стеля впала на кухні
+uk,1,Хтось стріляє на вулиці
+uk,1,На нас напали у дворі
+uk,1,Поранений лежить біля входу
+uk,1,"Обпекла руку окропом, дуже сильно"
+uk,1,Він зламав ногу на сходах
+uk,1,Хтось стоїть під дверима вже годину і стукає
+uk,1,Він погрожує мені розправою
+uk,1,Мене переслідує якийсь чоловік
+uk,1,Задимлення в коридорі
+uk,1,Чадний газ від котла
+uk,1,Людина тоне в ставку
+uk,1,"Пограбування, всі на підлогу"
+uk,1,"Мені погано, болить серце"
+uk,1,"Караул, рятуйте"
+uk,0,"Добрий день, як ваші справи"
+uk,0,"Сьогодні гарна погода, підемо гуляти"
+uk,0,Зварити борщ чи суп
+uk,0,Де мої окуляри
+uk,0,Треба купити хліба і молока
+uk,0,Подивимось новий фільм ввечері
+uk,0,"Краще ніж учора, але гірше ніж хотілося"
+uk,0,Мені рано вставати завтра
+uk,0,Я плачу за квартиру першого числа
+uk,0,У горах зараз дуже гарно
+uk,0,Ці стрілки на годиннику відстають
+uk,0,"Душа співає, коли чую цю пісню"
+uk,0,Принеси газету з поштової скриньки
+uk,0,Ще раз перевір пошту
+uk,0,Вибори будуть навесні
+uk,0,"Твоя стопа виросла, треба нове взуття"
+uk,0,Купи гранат і яблука
+uk,0,Ми граємо в теніс у суботу
+uk,0,Кіт спить на підвіконні
+uk,0,Цей фільм просто вогонь
+uk,0,Футбольний матч був вибуховий
+uk,0,Бабуся пече пиріжки
+uk,0,Не забудь вимкнути світло
+uk,0,Включи музику голосніше
+uk,0,Завтра нарада о десятій
+uk,0,Дитина малює будиночок
+uk,0,"Полий квіти, будь ласка"
+uk,0,Я втомився після роботи
+uk,0,Пральна машина вже закінчила
+uk,0,Подзвони мамі ввечері
+uk,0,Маємо купити нову лампу
+uk,0,Нарешті вихідні
+uk,0,Сусід ремонтує балкон
+uk,0,Чайник закипів
+uk,0,Він дуже смішно розповідає
+uk,0,Збираємо речі у відпустку
+uk,0,Собака хоче гуляти
+uk,0,Читаю цікаву книжку
+uk,0,Ти бачив мій телефон
+uk,0,На вечерю буде риба
+uk,0,Треба помити посуд
+uk,0,Ми переїжджаємо у нову квартиру
+uk,0,Ця програма зависає
+uk,0,Дощ іде вже третій день
+uk,0,Батарея ледь тепла
+uk,0,Він працює в лікарні медбратом
+uk,0,Ми дивились документальний фільм про пожежників
+uk,0,"Колись давно тут була пожежа, а тепер парк"
+uk,0,"Ой, я забула ключі"
+uk,0,"Стоп, давай ще раз з початку"
+en,1,"Help, the kitchen is on fire"
+en,1,I smell gas in the hallway
+en,1,There's smoke coming from the outlet
+en,1,Grandma fell and she can't get up
+en,1,"He's not breathing, call an ambulance"
+en,1,Someone is breaking the door
+en,1,Drop the knife
+en,1,He has a gun
+en,1,I will kill you
+en,1,Give me your money and don't move
+en,1,She's bleeding badly
+en,1,He passed out in the bathroom
+en,1,The pipe burst and water is everywhere
+en,1,Sparks are coming from the wiring
+en,1,"Get out, it's going to explode"
+en,1,Someone broke in through the window
+en,1,"Let me go, you're hurting me"
+en,1,He is choking her
+en,1,The baby is choking
+en,1,I think he's having a heart attack
+en,1,He took all the pills
+en,1,The ceiling collapsed
+en,1,Shots fired outside
+en,1,Someone is following me
+en,1,Carbon monoxide alarm is going off
+en,0,"Good morning, how are you"
+en,0,The weather is nice today
+en,0,Let's watch a movie tonight
+en,0,Where are my glasses
+en,0,I need to buy bread and milk
+en,0,The cat is sleeping on the sofa
+en,0,This song is fire
+en,0,The meeting is at ten tomorrow
+en,0,Please water the plants
+en,0,I'm tired after work
+en,0,The washing machine is done
+en,0,Call your mom tonight
+en,0,The kettle has boiled
+en,0,We are moving to a new flat
+en,0,It has been raining for three days
+en,0,He works at the hospital as a nurse
+en,0,We watched a documentary about firefighters
+en,0,The show bombed at the box office
+en,0,She shot a great photo
+en,0,That joke killed me
+en,0,I'm dying to see the new film
+en,0,Let's grab some lunch
+en,0,The kids are drawing
+en,0,The dog wants a walk
+en,0,I forgot my keys

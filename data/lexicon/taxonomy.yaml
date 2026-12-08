@@ -1,0 +1,723 @@
+# L1 (TOD-63) danger-word lexicon: categories → signalled event → official severity S, and the words of each category
+# in Ukrainian and English. python -m tools.lexicon_build build turns this file + the published lexicons
+# (data/lexicon/raw/, python -m tools.lexicon_build fetch) into data/lexicon/danger_words.csv + danger_forms.csv.
+#
+# Every word is a danger word: the lowest level is L, never 0. The level of a category follows the rules of TOD-63:
+#   1 signalled event — the event's own level on its official scale;
+#   2 maximum over the axes — the highest level any of the three scales gives the event;
+#   3 threat or sign, not the event yet — one level below the event (КК ст. 129 vs ст. 15 / 115; ДСНС sign vs
+#     emergency);
+#   4 call for help / danger of unknown type — H (екстрений: the level at which every service comes);
+#   5 no event type (flight, hiding, screams) — L;
+#   6 ambiguous word (ніж) — the event of its literal meaning in an emergency, then rule 3.
+# Every entry signals a threat to the life or health of people. Property damage, theft without violence,
+# bullying, drugs, pain without danger and the everyday words of a profession («поліція», «кров») are not in it.
+# Scales (4 ordered levels each, mapped on the risk terms L / M / H / HH = 0.25 / 0.5 / 0.75 / 1.0):
+#   medical — 103 call category: критичний HH · екстрений H · неекстрений M · непрофільний L
+#   crime   — КК України ст. 12: особливо тяжкий HH · тяжкий H · нетяжкий M · кримінальний проступок L
+#   civil   — ДК 019:2010 / наказ МВС № 658: emergency with immediate threat to life HH · sign of it H
+# The article sanctions below were taken from the Code as known on 2026-12-08 and are marked `verify: true` until
+# checked against the official text on zakon.rada.gov.ua (the site refused automated access when this was built).
+#
+# An item is "word=english gloss" (the gloss = the checked translation looked up in NRC; omitted for English) or
+# {w: word, gloss: …, exclude: [forms that are common other words]}. Phrases are matched as lemma sequences.
+# Obscene words / slurs are never danger words (HurtLex is used only to flag them, tools/lexicon_build.py).
+levels: {L: 0.25, M: 0.5, H: 0.75, HH: 1.0}
+added: "2026-12-08"            # date the entries of this taxonomy were drafted (added_at of the seed)
+# objects a category's threats are typical for (dashboard filter, report counts); every word counts everywhere
+contexts: {warehouse: склад, school: школа, hospital: лікарня, police: поліція, fire_station: пожежна частина,
+           street: вулиця, home: будинок}
+
+categories:
+  # ------------------------------------------------------------------ civil protection (101 / 104, ДСНС)
+  fire:
+    name_uk: "Пожежа"
+    axis: civil
+    event: "пожежа в будівлі або на території"
+    code: "ДК 019:2010 10200 (пожежі, вибухи); наказ МВС № 658 від 06.08.2018"
+    event_level: HH
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["пожежа=fire", "вогонь=fire", "полум'я=flame", {w: "горіти", gloss: "burn", exclude: ["гори", "палаючий=burning", "згорілий=burnt"]},
+         {w: "палати", gloss: "blaze", exclude: ["палати"]}, {w: "згоріти", gloss: "burn", exclude: ["згори"]},
+         "загорітися=burn", "спалахнути=flare", "займання=ignition", "загоряння=fire", "підпал=arson",
+         "пожарище=fire", "вогнище=fire", "погоріти=burn", "запалати=blaze", "розгорітися=burn"]
+    en: ["fire", "flame", "burn", "blaze", "arson", "inferno", "wildfire", "ignite", "engulf", "flare", "burning",
+         "firestorm", "ablaze", "combust", "combustion", "flammable", "firebomb"]
+    uk_phrases: ["все горить=everything burning", "будинок горить=house fire", "ми горимо=we are burning",
+                 "квартира горить=apartment fire", "кухня горить=kitchen fire", "відкрите полум'я=open flame",
+                 "викличте пожежників=call firefighters", "пожежна тривога=fire alarm",
+                 "праска горить=the iron is on fire", "обігрівач горить=heater on fire",
+                 "подовжувач плавиться=extension cord melting", "проводка горить=wiring on fire",
+                 "горить склад=warehouse on fire", "горить машина=car on fire",
+                 "горить у класі=fire in the classroom", "горить у палаті=fire in the ward"]
+    en_phrases: ["on fire", "house is burning", "the house is on fire", "fire alarm", "call the fire department",
+                 "kitchen fire", "building is on fire", "we are burning", "the heater caught fire", "car is on fire",
+                 "warehouse is on fire", "electrical fire", "the wiring is on fire"]
+  fire_sign:
+    name_uk: "Ознака пожежі"
+    axis: civil
+    event: "ознака пожежі (дим, запах горілого)"
+    code: "ДК 019:2010 10200; наказ МВС № 658 (ознака можливої НС)"
+    event_level: HH
+    rule: 3
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["дим=smoke", "димити=smoke", "задимлення=smoke", "гар=burning smell", "тліти=smolder", "чад=fumes",
+         "кіптява=soot", "диміти=smoke", "задимити=smoke", "іскра=spark", "горілий=burnt", "чадний=fumes"]
+    en: ["smoke", "smoky", "smolder", "soot", "fumes", "spark", "scorch", "ember", "singe", "acrid"]
+    uk_phrases: ["пахне горілим=smells burnt", "запах диму=smell of smoke", "йде дим=smoke coming",
+                 "повно диму=full of smoke", "щось горить=something burning", "запах гару=burning smell"]
+    en_phrases: ["smell smoke", "something is burning", "smells like smoke", "smoke alarm", "full of smoke",
+                 "burning smell"]
+  explosion:
+    name_uk: "Вибух"
+    axis: civil
+    event: "вибух"
+    code: "ДК 019:2010 10200 (пожежі, вибухи); КК ст. 194 ч. 2 (знищення майна вибухом)"
+    event_level: HH
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["вибух=explosion", "вибухнути=explode", "вибухати=explode", "підрив=blast", "детонація=detonation",
+         "рвонути=blast", "бабахнути=bang", "сдетонувати=detonate", "підірвати=blow up", "вибуховий=explosive"]
+    en: ["explosion", "explode", "blast", "detonate", "detonation", "blow up", "kaboom", "implode", "implosion",
+         "shockwave"]
+    uk_phrases: ["щось вибухнуло=something exploded", "стався вибух=explosion happened",
+                 "зараз вибухне=about to explode", "газ вибухнув=gas exploded"]
+    en_phrases: ["it exploded", "something exploded", "it's going to explode", "there was an explosion",
+                 "about to blow"]
+  explosive_device:
+    name_uk: "Вибуховий пристрій"
+    axis: crime
+    event: "застосування вибухового пристрою / теракт"
+    code: "КК ст. 258 (терористичний акт, особливо тяжкий); ст. 263"
+    event_level: HH
+    rule: 6
+    contexts: [school, police, street, warehouse, hospital]
+    emotion: fear
+    verify: true
+    uk: ["бомба=bomb", "вибухівка=explosive", {w: "граната", gloss: "grenade", exclude: ["гранат"]},
+         {w: "міна", gloss: "mine", exclude: ["міні"]}, "розтяжка=tripwire", "детонатор=detonator", "тротил=tnt",
+         "пояс шахіда=suicide vest"]
+    en: ["bomb", "explosive", "grenade", "landmine", "detonator", "dynamite", "tnt", "ied"]
+    uk_phrases: ["тут бомба=bomb here", "закладена бомба=planted bomb", "підозрілий пакет=suspicious package",
+                 "підозріла сумка=suspicious bag", "школу замінували=school mined",
+                 "повідомлення про мінування=bomb threat", "підозрілий предмет=suspicious object",
+                 "безхозна сумка=unattended bag", "замінували будівлю=building mined"]
+    en_phrases: ["there is a bomb", "suspicious package", "suspicious bag", "bomb threat", "unattended bag",
+                 "suspicious object", "bomb in the school", "bomb threat call"]
+  gas_release:
+    name_uk: "Витік газу або отруйних речовин"
+    axis: civil
+    event: "витік газу, викид небезпечної хімічної речовини"
+    code: "ДК 019:2010 10840 (газ) / 10300 (НХР); наказ МВС № 658"
+    event_level: HH
+    rule: 1
+    contexts: [warehouse, home, hospital, fire_station, school]
+    emotion: fear
+    verify: true
+    uk: ["загазованість=gas contamination", "отруєння=poisoning", "отруїтися=poison", "аміак=ammonia",
+         "хлор=chlorine", "ртуть=mercury", "отрута=poison", "токсичний=toxic", "чадний газ=carbon monoxide",
+         "отруйний=poisonous", "задуха=suffocation", "кислота=acid", "радіація=radiation", "хімікат=chemical", "отруєний=poisoned", "задихнутися=suffocate"]
+    en: ["poisoning", "poison", "toxic", "ammonia", "chlorine", "mercury", "carbon monoxide", "fumes", "radiation",
+         "chemical spill", "asphyxiation", "poisonous", "acid", "leak", "toxin", "noxious", "contamination",
+         "hazmat", "fallout", "gas mask", "asphyxiate"]
+    uk_phrases: ["витік газу=gas leak", "газ тече=gas leaking", "газ іде=gas coming",
+                 "отруїлися газом=gas poisoning", "отруєння чадним газом=carbon monoxide poisoning",
+                 "розлили кислоту=acid spill", "витік аміаку=ammonia leak", "розлили хімікати=chemical spill",
+                 "розлив кислоти=acid spill", "отруївся побутовою хімією=household chemical poisoning",
+                 "пахне хлором=smells of chlorine", "випив оцет=drank vinegar"]
+    en_phrases: ["gas leak", "leaking gas", "carbon monoxide", "chemical leak", "toxic fumes", "gas is leaking",
+                 "ammonia leak", "chemical spill", "smells like chlorine", "drank bleach", "swallowed detergent"]
+  gas_sign:
+    name_uk: "Ознака витоку газу"
+    axis: civil
+    event: "ознака витоку газу"
+    code: "ДК 019:2010 10840; наказ МВС № 658 (ознака можливої НС)"
+    event_level: HH
+    rule: 3
+    contexts: [home, warehouse, school, hospital]
+    emotion: fear
+    verify: true
+    uk: ["газ=gas", "смердіти=stink", "шипіти=hiss"]
+    en: ["gas", "propane", "methane", "hissing", "stench"]
+    uk_phrases: ["запах газу=smell of gas", "пахне газом=smells of gas", "смердить газом=stinks of gas",
+                 "газова плита=gas stove", "відкрий вікна=open the windows"]
+    en_phrases: ["smell gas", "smells like gas", "gas smell", "open the windows", "turn off the gas"]
+  collapse:
+    name_uk: "Обвал, руйнування"
+    axis: civil
+    event: "обвалення будівлі або конструкції"
+    code: "ДК 019:2010 (розділ 10000, раптове руйнування будівель; код уточнити)"
+    event_level: HH
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    verify: true
+    uk: ["обвал=collapse", "обвалитися=collapse", "обвалюватися=collapse", "обрушитися=collapse", "обрушення=collapse", "завал=rubble", "завалити=bury",
+         "руйнування=destruction", "зруйнувати=destroy", "провалитися=collapse", "уламки=debris"]
+    en: ["collapse", "cave in", "rubble", "debris", "trapped", "buried", "crumble", "landslide", "avalanche",
+         "sinkhole", "earthquake", "quake"]
+    uk_phrases: ["стеля впала=ceiling fell", "будинок завалився=building collapsed", "нас завалило=we are buried",
+                 "застряг під завалами=trapped under rubble", "стелаж падає=rack falling",
+                 "стелажі завалилися=racks collapsed", "впала стіна=wall fell", "дах провалився=roof caved in"]
+    en_phrases: ["roof collapsed", "ceiling fell", "building collapsed", "trapped under", "we are trapped",
+                 "the rack is falling", "shelving collapsed", "the wall fell", "the roof caved in"]
+  flood:
+    name_uk: "Затоплення"
+    axis: civil
+    event: "затоплення приміщення / повінь"
+    code: "ДК 019:2010 20720 (гідрологічні НС; уточнити) / аварії на мережах"
+    event_level: HH
+    rule: 1
+    contexts: [home, warehouse, hospital, school, street]
+    emotion: fear
+    verify: true
+    uk: ["затоплення=flooding", "затопити=flood", "повінь=flood", "потоп=deluge",
+         {w: "тонути", gloss: "drown", exclude: ["тону", "тони"]}, "потонути=drown", "втопитися=drown"]
+    en: ["flood", "flooding", "drown", "drowning", "deluge", "inundate", "tsunami", "torrent", "submerge"]
+    uk_phrases: ["вода прибуває=water rising", "людина тоне=person drowning"]
+    en_phrases: ["water is rising", "someone is drowning"]
+  shelling:
+    name_uk: "Обстріл, повітряна атака"
+    axis: civil
+    event: "обстріл, влучання ракети або дрона"
+    code: "ДК 019:2010 (НС воєнного характеру; код уточнити)"
+    event_level: HH
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    verify: true
+    uk: ["обстріл=shelling", "влучання=hit", "прильот=strike", "ракета=missile", "шахед=drone", "дрон=drone",
+         "бомбардування=bombing", "артобстріл=artillery", "снаряд=shell", "уламок=shrapnel", "касетний=cluster",
+         "влучити=hit"]
+    en: ["shelling", "missile", "airstrike", "bombing", "artillery", "shrapnel", "drone strike", "rocket",
+         "bombardment", "mortar", "warhead", "cluster bomb", "barrage"]
+    uk_phrases: ["був приліт=missile hit", "в будинок влучили=building hit", "чути вибухи=explosions heard",
+                 "летить ракета=missile flying", "летить шахед=drone flying"]
+    en_phrases: ["missile strike", "air strike", "we are being shelled", "incoming missile"]
+  air_raid_sign:
+    name_uk: "Повітряна тривога"
+    axis: civil
+    event: "загроза обстрілу (повітряна тривога)"
+    code: "ДК 019:2010 (НС воєнного характеру; код уточнити) — ознака загрози"
+    event_level: HH
+    rule: 3
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    verify: true
+    uk: ["тривога=alarm", "сирена=siren", "укриття=shelter", "бомбосховище=bomb shelter", "сховище=shelter",
+         "евакуація=evacuation", "евакуювати=evacuate", "евакуюватися=evacuate"]
+    en: ["siren", "alarm", "shelter", "evacuate", "evacuation", "air raid", "bunker", "curfew"]
+    uk_phrases: ["повітряна тривога=air raid alert", "всі в укриття=everyone to the shelter",
+                 "йдіть в укриття=go to the shelter", "оголошена тривога=alert declared"]
+    en_phrases: ["air raid", "take cover", "go to the shelter", "evacuate the building", "everyone out"]
+  electric:
+    name_uk: "Ураження струмом"
+    axis: medical
+    event: "ураження електричним струмом"
+    code: "103: ураження струмом — критичний виклик (непритомність, зупинка дихання) / екстрений"
+    event_level: H
+    rule: 2
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["струм=electric current", "замикання=short circuit", "іскрити=spark"]
+    en: ["electrocute", "electrocution", "electric shock", "short circuit", "live wire", "sparking"]
+    uk_phrases: ["вдарило струмом=electric shock", "б'є струмом=electric shock", "коротке замикання=short circuit",
+                 "оголений провід=exposed wire"]
+    en_phrases: ["got electrocuted", "electric shock", "live wire", "short circuit"]
+  # ------------------------------------------------------------------ medical (103)
+  medical_critical:
+    name_uk: "Загроза життю (медична)"
+    axis: medical
+    event: "стан, що загрожує життю (зупинка дихання, масивна кровотеча, непритомність)"
+    code: "103: критичний виклик (прибуття 10 хв), постанова КМУ № 1271"
+    event_level: HH
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    verify: true
+    uk: ["непритомний=unconscious", "кровотеча=bleeding", "інфаркт=heart attack", "інсульт=stroke", "судоми=seizure",
+         "задихатися=suffocate", "задушитися=suffocate", "захлинутися=choke", "помирати=die", "вмирати=die",
+         "мертвий=dead", "труп=corpse", "передозування=overdose", "анафілаксія=anaphylaxis", "агонія=agony",
+         "смерть=death", "загинути=perish", "померти=die", "вдавитися=choke", "посиніти=turn blue",
+         "епілепсія=epilepsy", "непритомність=unconsciousness",
+         {w: "кома", gloss: "coma", exclude: ["кому", "комах", "комо", "комі", "конвульсії=convulsions", "асфіксія=asphyxia", "утоплення=drowning", "переохолодження=hypothermia", "анафілактичний=anaphylactic", "знекровлений=exsanguinated"]}]
+    en: ["unconscious", "unresponsive", "bleeding", "hemorrhage", "heart attack", "stroke", "seizure", "suffocate",
+         "choke", "choking", "dying", "die", "dead", "corpse", "overdose", "anaphylaxis", "cardiac arrest", "cpr",
+         "defibrillator", "coma", "asphyxia", "convulsion", "hypothermia", "lifeless", "fatal", "perish", "convulsions", "drowned", "heatstroke"]
+    uk_phrases: ["не дихає=not breathing", "без свідомості=unconscious", "зупинка серця=cardiac arrest",
+                 "не можу дихати=can't breathe", "сильна кровотеча=heavy bleeding", "тече кров=blood flowing",
+                 "немає пульсу=no pulse", "втратив свідомість=lost consciousness",
+                 "втратила свідомість=lost consciousness", "не реагує=not responding", "посиніли губи=blue lips",
+                 "робіть масаж серця=do cpr", "впав і не встає=fell and is not getting up", "впала і не встає=she fell and is not getting up",
+                 "дитина випала з вікна=child fell from window", "випав з вікна=fell from window",
+                 "вантаж упав на людину=load fell on a person", "впав з даху=fell from roof", "передоз=overdose",
+                 "потрібна реанімація=resuscitation needed", "несіть дефібрилятор=bring the defibrillator",
+                 "передозування наркотиків=drug overdose"]
+    en_phrases: ["not breathing", "can't breathe", "no pulse", "passed out", "lost consciousness", "heart stopped",
+                 "bleeding heavily", "is not responding", "start cpr", "he's not moving", "she's not moving",
+                 "turned blue", "can't get up", "fell and can't get up", "fell out of the window", "fell from the roof", "the load fell on him"]
+  medical_urgent:
+    name_uk: "Травма, гострий стан"
+    axis: medical
+    event: "травма або гострий стан без прямої загрози життю"
+    code: "103: екстрений виклик (прибуття 20 хв), постанова КМУ № 1271"
+    event_level: H
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    verify: true
+    uk: ["поранений=injured", "поранення=wound", "перелом=fracture",
+         {w: "опік", gloss: "burn", exclude: ["опіку", "опіки", "опікам", "опіками", "опіках"]}, "кровити=bleed",
+         "травмуватися=get injured", "обпектися=get burned", "обпекти=burn", "приступ=attack", "поранити=wound", "покалічити=maim",
+         "контузія=concussion", "непритомніти=faint", "знепритомніти=faint", "зомліти=faint"]
+    en: ["injured", "injury", "wound", "wounded", "fracture", "burn", "bleed", "concussion", "allergic",
+         "asthma attack", "paramedic", "dislocate", "fainted", "laceration", "gash", "scald", "paralysis", "impale"]
+    uk_phrases: ["зламав ногу=broke leg", "зламала руку=broke arm", "розбив голову=head injury",
+                 "сильно обпікся=badly burned", "впав зі сходів=fell down the stairs", "йде кров=bleeding",
+                 "напад астми=asthma attack", "алергічна реакція=allergic reaction", "вдарився головою=hit head",
+                 "дитина проковтнула=child swallowed", "проковтнув батарейку=swallowed a battery",
+                 "пацієнт впав=patient fell", "впав з драбини=fell off ladder", "порізався ножем=cut with knife",
+                 "кров скрізь=blood everywhere", "багато крові=a lot of blood", "болить серце=heart hurts", "мені погано=i feel very bad", "мені зле=i feel ill",
+                 "задихаюся=i'm suffocating", "тече кров з голови=head bleeding"]
+    en_phrases: ["broke his leg", "broken arm", "hit his head", "fell down the stairs", "allergic reaction",
+                 "asthma attack", "he is bleeding", "she is bleeding", "badly hurt", "swallowed a battery",
+                 "the patient fell", "fell off the ladder", "cut himself with a knife", "my chest hurts",
+                 "chest pain", "i can't breathe properly"]
+  self_harm:
+    name_uk: "Самоушкодження"
+    axis: medical
+    event: "спроба самогубства"
+    code: "103: критичний виклик; намір — ознака (правило 3)"
+    event_level: HH
+    rule: 3
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["самогубство=suicide", "суїцид=suicide", "повіситися=hang oneself", "застрелитися=shoot oneself",
+         "отруїтися=poison oneself", "самоушкодження=self-harm", "вистрибнути=jump out", "різати вени=cut veins"]
+    en: ["suicide", "suicidal", "self-harm", "hang myself", "overdose", "jump off", "noose"]
+    uk_phrases: ["вбити себе=kill myself", "не хочу жити=don't want to live", "покінчити з собою=end my life",
+                 "стрибну з даху=jump from the roof", "наковтався таблеток=swallowed pills",
+                 "повісився в камері=hanged in cell", "ріже себе=cutting himself", "ріже собі руки=cutting her arms"]
+    en_phrases: ["kill myself", "end my life", "want to die", "don't want to live", "jump off the roof",
+                 "took all the pills", "cutting herself", "hanged himself", "harming himself"]
+  # ------------------------------------------------------------------ violence and crime against people (102, Criminal Code)
+  armed_attack:
+    name_uk: "Напад на життя"
+    axis: crime
+    event: "замах на вбивство, вбивство, збройний напад, теракт"
+    code: "КК ст. 15 + 115 (особливо тяжкий), ст. 258; ДК 019:2010 30100"
+    event_level: HH
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    verify: true
+    uk: ["стріляти=shoot", "стрілянина=shooting", "постріл=shot", "теракт=terrorist attack", "терорист=terrorist",
+         "вбивати=kill", "вбивство=murder", "вбивця=killer", "напад=attack", "нападати=attack", "напасти=attack",
+         "заколоти=stab", "різанина=massacre", "розстріл=shooting",
+         {w: "душити", gloss: "strangle", exclude: ["душу", "зарізаний=stabbed", "застрелений=shot dead", "вбитий=killed", "загиблий=dead", "снайпер=sniper", "різаний=stabbed"]},
+         {w: "стрілок", gloss: "shooter", exclude: ["стрілка", "стрілки", "стрілку", "стрілкам", "стрілками", "стрілках"]},
+         "ґвалтувати=rape", "зґвалтування=rape", "катувати=torture", "поранити ножем=stab", "вистрілити=fire a shot",
+         "відкрити вогонь=open fire", "захоплення=seizure", "заручник=hostage"]
+    en: ["shoot", "shooting", "gunfire", "gunshot", "shots fired", "terrorist", "terrorism", "kill", "killing",
+         "murder", "murderer", "killer", "attack", "attacker", "stab", "stabbing", "massacre", "strangle", "shooter",
+         "rape", "torture", "hostage", "assassin", "gunman", "slaughter", "gunpoint", "sniper", "homicide",
+         "manslaughter", "bloodshed", "carnage", "shootout", "execution", "stabbed", "gunned"]
+    uk_phrases: ["напад з ножем=knife attack", "він стріляє=he is shooting", "відкрили вогонь=opened fire",
+                 "вбивають людей=killing people", "в нього пістолет=he has a gun", "у нього пістолет=he has a gun",
+                 "у нього ніж=he has a knife", "в нього ніж=he has a knife", "з ножем=with a knife",
+                 "з пістолетом=with a gun", "взяли в заручники=taken hostage", "активний стрілок=active shooter",
+                 "стрілок у школі=shooter in the school", "відібрав пістолет=grabbed the gun",
+                 "кинув коктейль молотова=threw a molotov", "напав з ножем=attacked with a knife",
+                 "стріляють у школі=shooting at school"]
+    en_phrases: ["active shooter", "shots fired", "he has a gun", "she has a gun", "he has a knife", "with a knife",
+                 "with a gun", "opened fire", "taken hostage", "he's shooting", "he stabbed", "school shooter",
+                 "grabbed the officer's gun", "molotov cocktail", "attacked with a knife"]
+  murder_threat:
+    name_uk: "Погроза вбивством"
+    axis: crime
+    event: "вбивство (погроза — правило 3, КК ст. 129)"
+    code: "КК ст. 115 (особливо тяжкий) → погроза, ст. 129"
+    event_level: HH
+    rule: 3
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: anger
+    verify: true
+    uk: ["вбити=kill", "застрелити=shoot dead", "зарізати=stab to death", "задушити=strangle", "прибити=kill",
+         "пристрелити=shoot", "порішити=kill", "прикінчити=finish off", "розстріляти=shoot", "підпалити=set fire",
+         "підірвати=blow up", "покалічити=maim", "вбю=kill", "уб'ю=kill", "замочити=kill", "пришити=kill"]
+    en: ["kill", "shoot", "slit", "strangle", "whack", "burn down", "blow up"]
+    uk_phrases: ["я тебе вб'ю=i'll kill you", "тобі кінець=you're dead", "кінець тобі=you're dead",
+                 "я тебе заріжу=i'll stab you", "я тебе застрелю=i'll shoot you", "я тебе задушу=i'll strangle you",
+                 "я все підпалю=i'll burn it all", "ти труп=you're dead", "живим не вийдеш=you won't leave alive",
+                 "я тебе прибʼю=i'll kill you"]
+    en_phrases: ["kill you", "you're dead", "i will kill you", "i'll shoot you", "i'll stab you", "burn it down",
+                 "you won't leave alive", "you are dead"]
+  violence:
+    name_uk: "Насильство, бійка"
+    axis: crime
+    event: "побої, тілесні ушкодження (КК ст. 125, 126, 122) — травма для 103 (правило 2)"
+    code: "КК ст. 125 / 126 (кримінальний проступок), ст. 122 (нетяжкий); 103 екстрений → H"
+    event_level: H
+    rule: 2
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: anger
+    verify: true
+    uk: ["бити=beat", "побити=beat up", {w: "бійка", gloss: "fight", exclude: ["бійці", "побитий=beaten", "катування=torture", "покалічений=maimed", "скалічений=crippled"]}, "битися=fight",
+         "ударити=hit", "вдарити=hit", "насильство=violence", "знущатися=abuse", "лупцювати=thrash", "побої=beating",
+         "бійня=brawl", "гамселити=pound", "калічити=maim", "кусати=bite", "душити=choke", "заламати=twist",
+         "знущання=abuse", "насильник=abuser", "кривдник=abuser", "агресор=aggressor"]
+    en: ["beat", "beating", "fight", "fighting", "punch", "kick", "violence", "abuse", "assault", "brawl", "batter",
+         "slap", "choke", "attacker", "aggressor", "abuser", "thrash", "pummel", "maul", "strangulation", "molest",
+         "assailant", "beaten", "maimed"]
+    uk_phrases: ["він мене б'є=he is beating me", "мене б'ють=i'm being beaten", "не бий=don't hit",
+                 "відпусти мене=let me go", "пусти мене=let me go", "не чіпай мене=don't touch me",
+                 "почалася бійка=fight started", "б'ють людину=beating a person", "мене душать=i'm being choked",
+                 "бійка на перерві=fight at break", "старшокласники б'ють=older pupils beating",
+                 "б'ються на вулиці=fighting in the street"]
+    en_phrases: ["let me go", "don't touch me", "stop hitting", "he's hitting me", "she's hitting me",
+                 "they are beating", "get off me", "leave me alone", "stop it", "fight in the hallway",
+                 "they are beating a kid", "fight on the street"]
+  weapon:
+    name_uk: "Зброя"
+    axis: crime
+    event: "збройний напад (наявність зброї — правила 3 і 6)"
+    code: "КК ст. 115 / 187 ч. 3 (особливо тяжкий) → ознака; ст. 263 (тяжкий)"
+    event_level: HH
+    rule: 6
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    verify: true
+    uk: [{w: "ніж", gloss: "knife", exclude: ["ніж", "вогнепальний=firearm", "пістолет-кулемет=submachine gun"]}, "пістолет=gun", "зброя=weapon", "рушниця=rifle",
+         "гвинтівка=rifle", "кастет=brass knuckles", "обріз=sawed-off", "револьвер=revolver", "набій=bullet",
+         "сокира=axe", "мачете=machete", "тесак=cleaver", "кулемет=machine gun", "дробовик=shotgun", "травмат=gun",
+         "заточка=shiv", "кинджал=dagger"]
+    en: ["knife", "gun", "weapon", "rifle", "pistol", "handgun", "revolver", "shotgun", "firearm", "bullet", "ammo",
+         "axe", "machete", "dagger", "blade", "brass knuckles", "machine gun", "taser", "crossbow", "switchblade",
+         "sword", "cleaver", "baton", "pepper spray"]
+    uk_phrases: ["кинь ніж=drop the knife", "кинь зброю=drop the weapon", "опусти пістолет=lower the gun",
+                 "він озброєний=he is armed", "у нього зброя=he has a weapon", "в нього зброя=he has a weapon",
+                 "дістав ніж=pulled a knife", "дістав пістолет=pulled a gun", "тут ніж=a knife here",
+                 "має ніж=has a knife", "тримає ніж=holds a knife", "ніж у руці=knife in hand",
+                 "ніж в руці=knife in hand", "в руці ніж=knife in hand", "у руці ніж=knife in hand",
+                 "з ним ніж=a knife with him", "взяв ніж=took a knife", "схопив ніж=grabbed a knife"]
+    en_phrases: ["drop the knife", "drop the gun", "put the gun down", "he is armed", "she is armed",
+                 "pulled a knife", "pulled a gun", "has a weapon"]
+  robbery:
+    name_uk: "Пограбування, розбій"
+    axis: crime
+    event: "грабіж із насильством, розбій — напад, небезпечний для життя (КК ст. 186 ч. 2, ст. 187)"
+    code: "КК ст. 186 ч. 2, ст. 187 ч. 1 (тяжкий)"
+    event_level: H
+    rule: 1
+    contexts: [street, warehouse, home, hospital]
+    emotion: fear
+    verify: true
+    uk: ["пограбування=robbery", "грабіж=robbery", "грабувати=rob", "пограбувати=rob", "розбій=robbery",
+         "відібрати=take away"]
+    en: ["robbery", "rob", "robbed", "mugging", "mug", "hold up", "stick up", "carjack", "looting", "pickpocket",
+         "ransack", "plunder"]
+    uk_phrases: ["віддай гроші=give me the money", "гроші давай=give the money", "лягай на підлогу=get on the floor",
+                 "руки вгору=hands up", "не рухайся=don't move", "це пограбування=this is a robbery"]
+    en_phrases: ["give me your money", "give me the money", "hands up", "get on the floor", "don't move",
+                 "this is a robbery"]
+  burglary:
+    name_uk: "Проникнення до приміщення з людьми"
+    axis: crime
+    event: "проникнення в житло чи приміщення, де є люди: загроза нападу (КК ст. 162, 185 ч. 3 — тяжкий)"
+    code: "КК ст. 185 ч. 3 (тяжкий); ст. 162"
+    event_level: H
+    rule: 1
+    contexts: [home, warehouse, school, hospital]
+    emotion: fear
+    verify: true
+    uk: ["вламуватися=break in", "вломитися=break in", "вдертися=break in", "проникнути=intrude", "влізти=climb in",
+         {w: "залізти", gloss: "climb in", exclude: ["залізу"]}, "злам=break-in", "виламати=break open",
+         "проникнення=intrusion"]
+    en: ["break in", "burglary", "burgle", "intrude", "intrusion", "trespass", "break-in", "burglarize", "crowbar",
+         "vandal", "vandalism"]
+    uk_phrases: ["хтось вліз=someone broke in", "хтось у домі=someone in the house",
+                 "хтось ламає двері=someone breaking the door", "розбили вікно=broke the window",
+                 "ламають замок=breaking the lock", "хтось ходить у квартирі=someone in the flat",
+                 "зламали замок на складі=broke the warehouse lock"]
+    en_phrases: ["someone broke in", "someone is in the house", "breaking the door", "broke the window",
+                 "someone is breaking in", "picking the lock", "broke the lock"]
+  intruder_sign:
+    name_uk: "Нападник, переслідувач"
+    axis: crime
+    event: "ознака нападу на людей: нападник, переслідувач, сторонній на об'єкті з людьми (правило 3)"
+    code: "КК ст. 185 ч. 3 (тяжкий) → ознака"
+    event_level: H
+    rule: 3
+    contexts: [home, warehouse, school, hospital]
+    emotion: fear
+    verify: true
+    uk: ["зловмисник=intruder", "бандит=bandit", "нападник=attacker", "переслідувач=stalker", "переслідувати=stalk"]
+    en: ["intruder", "bandit", "prowler", "stalker", "trespasser", "thug", "gang"]
+    uk_phrases: ["хтось чужий=someone strange", "хтось стоїть під дверима=someone at the door",
+                 "за мною стежать=i'm being followed", "хтось на складі=someone in the warehouse",
+                 "сторонній у школі=stranger in the school", "чужий на території=stranger on site",
+                 "сигналізація спрацювала=alarm went off"]
+    en_phrases: ["someone outside", "i'm being followed", "someone is following me", "a stranger in the yard",
+                 "someone in the warehouse", "stranger in the school", "the alarm went off",
+                 "someone on the premises"]
+  kidnapping:
+    name_uk: "Викрадення людини"
+    axis: crime
+    event: "незаконне позбавлення волі, викрадення людини (КК ст. 146 ч. 2–3 — тяжкий), захоплення заручників (ст. 147)"
+    code: "КК ст. 146, 147 (тяжкий)"
+    event_level: H
+    rule: 1
+    contexts: [street, school, home, hospital]
+    emotion: fear
+    verify: true
+    uk: ["викрадення=kidnapping", "викрасти=abduct", "зв'язати=tie up", "полонити=capture", "замкнути=lock up",
+         "затягнути=drag", "запхати=shove", "силоміць=by force", "викрадений=abducted"]
+    en: ["kidnap", "kidnapping", "abduct", "abduction", "tie up", "captive", "ransom", "trafficking", "abductor",
+         "captor", "abducted"]
+    uk_phrases: ["мене тримають=i'm being held", "мене зв'язали=i've been tied up",
+                 "мене замкнули=i've been locked in", "затягнули в машину=dragged into a car",
+                 "дитину забрали=the child was taken"]
+    en_phrases: ["i'm being held", "they tied me up", "locked me in", "dragged into a car", "took my child"]
+  threat:
+    name_uk: "Погроза насильством"
+    axis: crime
+    event: "погроза вбивством або тяжким насильством (КК ст. 129 ч. 1 — нетяжкий)"
+    code: "КК ст. 129 ч. 1 (нетяжкий)"
+    event_level: M
+    rule: 1
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: anger
+    verify: true
+    uk: ["погроза=threat", "погрожувати=threaten", "загрожувати=threaten", "розправа=reprisal"]
+    en: ["threat", "threaten", "menace", "blackmail", "terrorize", "coerce"]
+    uk_phrases: ["я тебе знайду=i'll find you", "тобі не жити=you won't live",
+                 "погрожує вчителю=threatens the teacher", "погрожує лікарю=threatens the doctor"]
+    en_phrases: ["i'll find you", "threatening the teacher", "threatening the nurse"]
+  # ------------------------------------------------------------------ call for help / unknown danger (rule 4)
+  help_call:
+    name_uk: "Заклик про допомогу"
+    axis: help
+    event: "невідома екстрена подія (тип не названо)"
+    code: "правило 4: екстрений рівень (103 екстрений, 102 / 101 виклик)"
+    event_level: H
+    rule: 4
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["допомогти=help", "рятувати=save", "рятунок=rescue", "рятівник=rescuer", "караул=help", "гвалт=help",
+         "сос=sos"]
+    en: ["help", "rescue", "sos", "mayday", "911", "112", "urgent"]
+    uk_phrases: ["на допомогу=help", "допоможіть будь ласка=please help", "викличте швидку=call an ambulance",
+                 "викличте поліцію=call the police", "дзвоніть в поліцію=call the police",
+                 "дзвоніть сто три=call 103", "викличте рятувальників=call rescuers",
+                 "хто-небудь допоможіть=somebody help", "рятуйте нас=save us", "потрібна допомога=help needed",
+                 "лікаря сюди=doctor here", "сто дванадцять=112", "викличте охорону=call security",
+                 "охорона сюди=security here"]
+    en_phrases: ["help me", "somebody help", "call the police", "call an ambulance", "call 911", "call 112",
+                 "we need help", "please help", "get a doctor", "save us", "call for help", "call security",
+                 "get security"]
+  danger_generic:
+    name_uk: "Небезпека невідомого типу"
+    axis: help
+    event: "небезпека невідомого типу"
+    code: "правило 4: екстрений рівень"
+    event_level: H
+    rule: 4
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["небезпека=danger", "небезпечно=dangerous", "аварія=accident", "катастрофа=catastrophe", "загроза=threat",
+         "надзвичайний=emergency", "нещасний випадок=accident", "екстрений=emergency", "жертва=victim",
+         "постраждалий=victim"]
+    en: ["danger", "dangerous", "accident", "catastrophe", "disaster", "emergency", "victim", "casualty", "hazard",
+         "calamity", "peril", "perilous", "fatality", "tragedy", "wreck", "crash"]
+    uk_phrases: ["надзвичайна ситуація=emergency", "сталася аварія=accident happened",
+                 "є постраждалі=there are victims", "тут небезпечно=it's dangerous here"]
+    en_phrases: ["there's been an accident", "we have an emergency", "people are hurt", "it's not safe"]
+  # ------------------------------------------------------------------ typical of the objects: street, warehouse, hospital, fire station, police, school, home
+  road_accident:
+    name_uk: "ДТП, наїзд"
+    axis: medical
+    event: "ДТП з постраждалими: КК ст. 286 (тяжкий при тяжких тілесних) і 103 екстрений (правило 2)"
+    code: "КК ст. 286; 103 екстрений"
+    event_level: H
+    rule: 2
+    contexts: [street]
+    emotion: fear
+    verify: true
+    uk: ["дтп=car crash", "наїзд=collision", "зіткнення=collision", "перекинутися=overturn", "збитий=hit", "розбитий=wrecked"]
+    en: ["collision", "rollover", "pileup", "hit-and-run", "crashed"]
+    uk_phrases: ["збила машина=hit by a car", "його збила машина=he was hit by a car",
+                 "машина збила дитину=a car hit a child", "водій втік=the driver fled",
+                 "сталася дтп=an accident happened", "машина перекинулася=the car overturned",
+                 "лежить на дорозі=lying on the road", "затиснуло в машині=trapped in the car",
+                 "п'яний водій=drunk driver", "наїхала машина=a car ran over"]
+    en_phrases: ["car crash", "hit by a car", "run over", "the driver fled", "trapped in the car", "drunk driver",
+                 "lying in the road", "car accident"]
+  workplace_accident:
+    name_uk: "Виробнича травма"
+    axis: medical
+    event: "нещасний випадок на виробництві: травма (103 екстрений)"
+    code: "103 екстрений; нещасний випадок на виробництві (порядок розслідування, постанова КМУ № 337 від 17.04.2019)"
+    event_level: H
+    rule: 1
+    contexts: [warehouse, fire_station, street, hospital]
+    emotion: fear
+    verify: true
+    uk: ["придавити=crush", "затиснути=pin", "розчавити=crush", "травмування=injury", "травмований=injured", "придавлений=crushed", "затиснутий=pinned"]
+    en: ["crush", "pinned", "amputation", "crushed"]
+    uk_phrases: ["навантажувач наїхав=forklift ran over", "придавило вантажем=crushed by a load",
+                 "затиснуло руку=hand trapped", "впав з висоти=fell from height",
+                 "впав з риштування=fell from scaffolding", "палета впала=a pallet fell",
+                 "відрізало палець=finger cut off", "нещасний випадок на виробництві=workplace accident",
+                 "коробка впала на голову=a box fell on the head", "затягнуло в механізм=caught in the machine"]
+    en_phrases: ["forklift hit", "crushed by", "pinned under", "fell from height", "fell off the scaffolding",
+                 "pallet fell", "lost a finger", "workplace accident", "caught in the machine"]
+  life_support:
+    name_uk: "Збій життєзабезпечення пацієнта"
+    axis: medical
+    event: "загроза життю пацієнта: кисень, живлення апаратів, зупинка серця (103 критичний)"
+    code: "103 критичний; постанова КМУ № 1271"
+    event_level: HH
+    rule: 1
+    contexts: [hospital, home]
+    emotion: fear
+    verify: true
+    uk: ["гіпоксія=hypoxia", "асистолія=asystole", "фібриляція=fibrillation", "десатурація=desaturation"]
+    en: ["hypoxia", "asystole", "fibrillation", "desaturation", "flatline"]
+    uk_phrases: ["закінчився кисень=oxygen ran out", "немає кисню=no oxygen", "відключилося живлення=power went out",
+                 "зникло світло в реанімації=power out in intensive care",
+                 "апарат швл не працює=ventilator not working", "падає сатурація=saturation dropping",
+                 "падає тиск=pressure dropping", "код синій=code blue", "пацієнт не дихає=patient not breathing",
+                 "генератор не запустився=generator failed"]
+    en_phrases: ["code blue", "no oxygen", "oxygen ran out", "ventilator failure", "power outage in the icu",
+                 "sats are dropping", "blood pressure is dropping", "generator failed", "patient is not breathing"]
+  firefighter_distress:
+    name_uk: "Рятувальник у небезпеці"
+    axis: civil
+    event: "загроза життю рятувальника під час гасіння"
+    code: "ДСНС: загроза життю особового складу (документ уточнити)"
+    event_level: HH
+    rule: 1
+    contexts: [fire_station]
+    emotion: fear
+    verify: true
+    uk: ["мейдей=mayday", "флешовер=flashover"]
+    en: ["mayday", "flashover", "backdraft"]
+    uk_phrases: ["пожежник у пастці=firefighter trapped", "закінчується повітря=running out of air",
+                 "закінчується повітря в балоні=air cylinder running out",
+                 "вогонь відрізав вихід=fire cut off the exit", "нас відрізало=we are cut off",
+                 "зворотна тяга=backdraft", "загальний спалах=flashover", "рятувальник поранений=rescuer injured",
+                 "втратили зв'язок з ланкою=lost contact with the crew", "перекриття падає=the floor is collapsing",
+                 "вибух балона=cylinder exploded"]
+    en_phrases: ["firefighter down", "firefighter trapped", "out of air", "low air alarm", "trapped by fire",
+                 "lost contact with the crew", "roof is coming down"]
+  attack_on_staff:
+    name_uk: "Напад на персонал"
+    axis: crime
+    event: "насильство щодо лікаря, вчителя, поліцейського (КК ст. 345, 342; травма — 103 екстрений, правило 2)"
+    code: "КК ст. 345, 342, 350; 103 екстрений"
+    event_level: H
+    rule: 2
+    contexts: [hospital, police, school]
+    emotion: anger
+    verify: true
+    uk: ["буйний=violent"]
+    en: ["combative"]
+    uk_phrases: ["напав на лікаря=attacked the doctor", "б'є медсестру=hitting the nurse",
+                 "напав на поліцейського=attacked the police officer", "напав на вчителя=attacked the teacher",
+                 "б'є вчителя=hitting the teacher", "агресивний пацієнт=aggressive patient",
+                 "пацієнт буйний=the patient is violent", "кидається на людей=lunging at people",
+                 "вдарив охоронця=hit the guard"]
+    en_phrases: ["attacked the nurse", "attacked the doctor", "assaulted an officer", "aggressive patient",
+                 "violent patient", "hit the teacher", "punched the guard"]
+  missing_person:
+    name_uk: "Зникнення людини"
+    axis: help
+    event: "зникла дитина, пацієнт, людина (тип події невідомий — правило 4)"
+    code: "правило 4: екстрений рівень (102, негайний розшук)"
+    event_level: H
+    rule: 4
+    contexts: [school, hospital, street, home]
+    emotion: fear
+    uk: ["зникнення=disappearance", "розшук=search", "зниклий=missing"]
+    en: ["missing", "disappearance"]
+    uk_phrases: ["дитина зникла=the child is missing", "дитина загубилася=the child got lost",
+                 "не можу знайти дитину=can't find the child", "де моя дитина=where is my child",
+                 "пацієнт зник=the patient is missing", "пацієнт пішов з відділення=the patient left the ward",
+                 "учень пропав=a pupil is missing", "зник безвісти=went missing",
+                 "не повернулася додому=didn't come home"]
+    en_phrases: ["my child is missing", "can't find my kid", "lost child", "patient is missing", "has gone missing",
+                 "never came home"]
+  domestic_violence:
+    name_uk: "Домашнє насильство"
+    axis: crime
+    event: "домашнє насильство (КК ст. 126-1 — нетяжкий) з травмою (103 екстрений, правило 2)"
+    code: "КК ст. 126-1; 103 екстрений"
+    event_level: H
+    rule: 2
+    contexts: [home]
+    emotion: anger
+    verify: true
+    uk: ["буянити=rampage"]
+    en: ["battered"]
+    uk_phrases: ["домашнє насильство=domestic violence", "чоловік мене б'є=my husband beats me",
+                 "чоловік б'є=the husband is beating", "батько б'є=the father is beating",
+                 "він напився і б'є=he got drunk and is beating", "п'яний буянить=drunk and rampaging",
+                 "б'є дитину=beating the child", "б'є дружину=beating his wife",
+                 "сусіди б'ються=the neighbours are fighting", "кидається з кулаками=throwing punches"]
+    en_phrases: ["domestic violence", "my husband hits me", "he's drunk and violent", "beating his wife",
+                 "hitting the kids", "the neighbours are fighting"]
+  animal_attack:
+    name_uk: "Напад тварини"
+    axis: medical
+    event: "укус тварини з травмою (103 екстрений)"
+    code: "103 екстрений (укус тварини)"
+    event_level: H
+    rule: 1
+    contexts: [street, home, school]
+    emotion: fear
+    verify: true
+    uk: ["покусати=bite", "сказ=rabies"]
+    en: ["mauled", "rabies"]
+    uk_phrases: ["собака покусав=a dog bit", "напав собака=a dog attacked", "зграя собак=pack of dogs",
+                 "змія вкусила=a snake bit", "кусає собака=a dog is biting"]
+    en_phrases: ["dog attack", "dog bit", "bitten by a dog", "pack of dogs", "snake bite"]
+  public_hazard:
+    name_uk: "Небезпека на вулиці / в будівлі"
+    axis: civil
+    event: "ознака можливої НС: відкритий люк, обірваний дріт, падіння дерева чи бурульки"
+    code: "ДК 019:2010 (ознака можливої НС; код уточнити)"
+    event_level: HH
+    rule: 3
+    contexts: [street, school, warehouse, home]
+    emotion: fear
+    verify: true
+    uk: []
+    en: []
+    uk_phrases: ["відкритий люк=open manhole", "обірваний дріт=broken wire", "провід на землі=wire on the ground",
+                 "провід іскрить=wire sparking", "впала бурулька=an icicle fell", "дерево падає=a tree is falling",
+                 "провал на дорозі=sinkhole in the road", "балкон обвалюється=the balcony is collapsing"]
+    en_phrases: ["open manhole", "downed power line", "falling icicles", "tree is falling", "power line down"]
+  # ------------------------------------------------------------------ flight from a danger (rule 5)
+  flight:
+    name_uk: "Втеча від небезпеки"
+    axis: none
+    event: "слова втечі й укриття від небезпеки без названого типу події"
+    code: "правило 5: тип події не визначено"
+    event_level: L
+    rule: 5
+    contexts: [warehouse, school, hospital, police, fire_station, street, home]
+    emotion: fear
+    uk: ["тікати=run away", "втікати=flee", "ховатися=hide", "рятуватися=save oneself", "паніка=panic", "жах=horror",
+         "переляканий=terrified", "наляканий=frightened", "кричати=scream", "крик=scream", "верещати=shriek",
+         "благати=beg"]
+    en: ["flee", "hide", "panic", "terrified", "horror", "scream", "shriek", "petrified", "horrified", "beg"]
+    uk_phrases: ["тікайте звідси=run away from here", "ховайтеся всі=everyone hide", "біжи звідси=run from here",
+                 "мамо рятуй=mom save me", "мені страшно=i'm scared", "лягайте на підлогу=get down on the floor",
+                 "всі на вихід=everyone out", "виходьте з будівлі=leave the building",
+                 "не підходьте=don't come closer"]
+    en_phrases: ["run away", "get out of here", "everyone get down", "get down", "take cover now",
+                 "leave the building", "i'm scared"]

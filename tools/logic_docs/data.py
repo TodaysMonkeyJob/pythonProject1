@@ -5,6 +5,7 @@ Article 1 / Article 2 reports. Nothing here is typed by hand except the Ukrainia
 Ukrainian explanation of each source kind.
 """
 
+import csv
 import glob
 import json
 import os
@@ -440,24 +441,25 @@ class Facts:
     # --- audio / camera -----------------------------------------------------------------------------------------------
 
     def _audio_camera(self) -> None:
-        words = yaml.safe_load(open(os.path.join(self.root, "config/danger_words.yaml"), encoding="utf-8"))
-        grades = words["grades"]
+        # L1 (TOD-63): the danger-word lexicon (committed seed); V1 reads its levels as the A4 grades
+        with open(os.path.join(self.root, "data", "lexicon", "danger_words.csv"), encoding="utf-8") as f:
+            entries = list(csv.DictReader(f))
+        v1 = {"L": 0.4, "M": 0.4, "H": 0.7, "HH": 1.0, **((self.config.get("lexicon") or {}).get("v1_grades") or {})}
         rows = []
-        for grade, value in grades.items():
-            listed = [w if isinstance(w, str) else w["word"] for w in words["words"].get(grade, [])]
-            uk = [w for w in listed if any("а" <= ch <= "я" or ch in "іїєґ" for ch in w.lower())]
-            rows.append(
-                [
-                    GRADE_UK[grade],
-                    fmt(float(value)),
-                    ", ".join(uk[:8]) + (" …" if len(uk) > 8 else ""),
-                    str(len(listed)),
-                ]
-            )
+        for grade, levels in (("alarming", ("L", "M")), ("dangerous", ("H",)), ("critical", ("HH",))):
+            listed = [e for e in entries if e["level"] in levels]
+            uk = [e["written"] for e in listed if e["lang"] == "uk" and e["is_phrase"] == "0"][:8]
+            value = v1[levels[0]]
+            rows.append([GRADE_UK[grade], " / ".join(levels), fmt(float(value)), ", ".join(uk) + " …",
+                         str(len(listed))])
             self.values[f"grade.{grade}"] = fmt(float(value))
         self.tables["danger_words"] = md_table(
-            ["Ступінь", "Значення", "Приклади слів (українською)", "Слів і фраз"], rows
+            ["Ступінь", "Рівень у словнику", "Значення", "Приклади слів (українською)", "Слів і фраз"], rows
         )
+        for lang in ("uk", "en"):
+            mine = [e for e in entries if e["lang"] == lang]
+            self.values[f"lexicon.{lang}"] = {"lemmas": str(sum(e["is_phrase"] == "0" for e in mine)),
+                                              "phrases": str(sum(e["is_phrase"] == "1" for e in mine))}
         types = yaml.safe_load(open(os.path.join(self.root, "config/audio_types.yaml"), encoding="utf-8"))
         self.tables["sound_types"] = md_table(
             ["Тип звуку", "Небезпечність (0–1)"],
@@ -685,7 +687,7 @@ class Facts:
              for name, g in groups.items() if g.get("v2")])
 
         examples = golden(directory, os.path.join(self.root, "config", "gases.yaml"),
-                          os.path.join(self.root, "config", "danger_words.yaml"))
+                          {"seed": os.path.join(self.root, "data", "lexicon")})
         spec_r1 = examples["spec_r1"]["result"]
         self.values["v2.golden"] = {"r1": fmt(round(spec_r1["value"], 3)), "term": TERM_UK_V2[spec_r1["term"]]}
         self.tables["v2_golden_r1"] = md_table(

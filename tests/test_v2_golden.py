@@ -12,7 +12,7 @@ V2 = os.path.join(REPO, "config", "fuzzy", "v2")
 
 @pytest.fixture(scope="module")
 def examples():
-    return golden(V2, os.path.join(REPO, "config", "gases.yaml"), os.path.join(REPO, "config", "danger_words.yaml"))
+    return golden(V2, os.path.join(REPO, "config", "gases.yaml"), {"seed": os.path.join(REPO, "data", "lexicon")})
 
 
 def test_supervisor_r1_example(examples):
@@ -74,7 +74,7 @@ def test_relabel_list_matches_the_scenarios():
                                   encoding="utf-8"))["labels"]
     for sid, r in relabel.items():
         assert scenarios[sid]["label"] == r["from"] and r["to"] != r["from"], sid
-        assert r["removed"] in ("noise type", "speaker identity") and r["why"]
+        assert r["removed"] in ("noise type", "speaker identity", "danger word") and r["why"]
 
 
 def test_v2_scenario_run_and_scores(tmp_path):

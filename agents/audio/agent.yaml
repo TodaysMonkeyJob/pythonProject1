@@ -19,7 +19,6 @@ enabled_default: true
 eval_file: eval.yaml                  # python -m tools.agent_eval (danger-word recognition, TOD-45)
 config:
   interpreter: rules                  # rules | llm (hybrid only; falls back to rules in autonomous mode)
-  danger_words: config/danger_words.yaml
   window_sec: 30                      # speech this recent counts in a decision round
   escalation_risk: 0.7                # an escalation phrase without a dictionary word (= grade dangerous)
   calm_claim_risk: 0.1                # what a "everything is fine" claim asserts (an estimate; never lowers alone)

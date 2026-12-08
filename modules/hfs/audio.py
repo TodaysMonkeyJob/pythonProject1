@@ -9,7 +9,7 @@ Over the last ``window_sec`` of the location:
 * ``sound_type_danger`` — highest danger of the classified sound types (``sound_type`` events: the background of
   every speech segment and every non-speech sound burst, ``config/audio_types.yaml``); unclassified (no model,
   ``danger: null``) is not evidence;
-* ``keyword_danger`` — highest grade of the danger words in the transcripts (``config/danger_words.yaml``,
+* ``keyword_danger`` — highest grade of the danger words in the transcripts (L1 lexicon ``data/lexicon``,
   ``modules/audio/keywords.py``; the controller's ``danger_words`` or matched here), the matched words are kept for
   the explanation;
 * ``speaker_unknown`` — the least known speaker: known 0, uncertain 0.5, unknown 1.
@@ -35,7 +35,7 @@ class AudioSubsystem(FuzzySubsystem):
         super().__init__(config, path, **kwargs)
         self.window_sec = float(self.cfg.get("window_sec", 30))
         self.level_stale = float(self.cfg.get("level_stale_sec", 10))
-        self.words = words or DangerWords.load(self.cfg.get("danger_words", "config/danger_words.yaml"))
+        self.words = words or DangerWords.load(config)
         # location → [(ts, device, …)]
         self.sounds: Dict[str, List[tuple]] = {}          # (ts, device, relative dB)
         self.types: Dict[str, List[tuple]] = {}           # (ts, device, danger, type)

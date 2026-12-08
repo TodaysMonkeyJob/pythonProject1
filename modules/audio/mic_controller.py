@@ -24,7 +24,8 @@ events (dB above the background, not logged) and the noise stage (``noise_stage.
 The background around every speech segment and every non-speech sound burst is classified
 (``sound_type.SoundTypeClassifier``, own thread) → one ``sound_type`` event per segment (type, confidence, danger;
 ``danger: null`` without a trained model). Speech events carry ``danger_words`` (``keywords.DangerWords``: graded
-words of ``config/danger_words.yaml``). ``denoise: true`` applies the noise stage's soft Wiener mask before Whisper.
+words of the L1 danger-word lexicon, ``data/lexicon``). ``denoise: true`` applies the noise stage's soft Wiener mask
+before Whisper.
 """
 import collections
 import math
@@ -481,7 +482,7 @@ class MicController(BaseModule):
         if self.danger_words is None:
             from modules.audio.keywords import DangerWords
 
-            self.danger_words = DangerWords.load(self.cfg.get("danger_words", "config/danger_words.yaml"))
+            self.danger_words = DangerWords.load(self.config)
         grade, matches = self.danger_words.grade(text)
         return {"grade": grade, "matches": [m.payload() for m in matches[:3]]}
 

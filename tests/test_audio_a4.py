@@ -15,39 +15,44 @@ from tests.test_mic_controller import SILENCE, SPEECH, drain, feed, make
 from tools.audio_bench import synthetic_model, synthetic_sounds
 
 
-# --- danger words -----------------------------------------------------------------------------------------------
+# --- danger words (since L1 / TOD-63: the graded lexicon, tests/test_lexicon.py) -----------------------------------
 
 @pytest.fixture(scope="module")
 def words():
-    return DangerWords.load()
+    return DangerWords.load({"db": None})
 
 
 def test_critical_word_gives_critical_risk(words):
     grade, matches = words.grade("Пожежа!")
-    assert grade == 1.0 and matches[0].level == "critical" and matches[0].kind == "exact"
+    assert grade == 1.0 and matches[0].level == "HH" and matches[0].kind == "word"
     audio = AudioSubsystem({}, words=words)
     assert audio.infer({"keyword_danger": grade})["level"] == "critical"
 
 
 @pytest.mark.parametrize("text, entry, kind", [
-    ("тут пожежя", "пожежа", "stem"),                    # Whisper's near miss of «пожежа»
-    ("пожежею", "пожежа", "stem"),
-    ("допоможить", "допоможіть", "stem"),
-    ("допаможіть", "допоможіть", "fuzzy"),
-    ("рятуйтее", "рятуйте", "fuzzy"),
-    ("Небезпека!", "небезпека", "exact"),
-    ("вибухнуло", "вибух", "exact"),
-    ("витік газу", "газ", "exact"),
-    ("Help me, please", "help", "exact"),
-    ("ОЙ", "ой", "exact"),
+    ("пожежею", "пожежа", "word"),                      # every inflected form of the lemma
+    ("Небезпека!", "небезпека", "word"),
+    ("вибухнуло", "вибухнути", "word"),
+    ("витік газу", "витік газ", "phrase"),
+    ("Help me, please", "help me", "phrase"),
+    ("ТІКАЙТЕ", "тікати", "word"),
 ])
-def test_close_forms_match(words, text, entry, kind):
+def test_inflected_forms_and_phrases_match(words, text, entry, kind):
     matches = words.find(text)
     assert matches and matches[0].entry == entry and matches[0].kind == kind, [m.payload() for m in matches]
 
 
+@pytest.mark.parametrize("text, entry", [("тут пожежя", "пожежа"), ("допаможіть", "допомогти"),
+                                         ("рятуйтее", "рятувати")])
+def test_asr_near_misses_match_with_fuzzy_on(text, entry):
+    fuzzy = DangerWords.load({"db": None, "fuzzy": True})
+    matches = fuzzy.find(text)
+    assert matches and matches[0].entry == entry and matches[0].kind == "fuzzy", [m.payload() for m in matches]
+    assert DangerWords.load({"db": None}).find(text) == []                   # off by default
+
+
 @pytest.mark.parametrize("text", ["газета на столі", "ще раз", "the file is fine", "добрий день", "вибори",
-                                  "fire" + "place"])
+                                  "fire" + "place", "краще ніж учора"])
 def test_ordinary_words_do_not_match(words, text):
     assert words.grade(text) == (0.0, [])
 

@@ -9,7 +9,8 @@ GUARDED = ("data/identity.db*", "data/devices.db*", "data/trust_registry.db*", "
            "data/notifications.db*", "data/tls/*", "data/rules/changelog.jsonl", "data/rules/versions/*",
            "data/rules/firing.db*", "data/agents_state.json", "data/mode.json", "data/mode_audit.jsonl",
            "data/gas_sensors.json", "data/calibration/devices/*", "config/sensors.yaml", "config/fuzzy.yaml",
-           "config/fuzzy/*.yaml",
+           "config/fuzzy/*.yaml", "data/lexicon/danger_words.sqlite*", "data/lexicon/danger_words.csv",
+           "data/lexicon/danger_forms.csv",
            "logs/*/*", "reports/identity_metrics.json")
 
 
@@ -33,6 +34,15 @@ def gas_safety_invariant_holds(request):
     new = VIOLATIONS[before:]
     if request.node.get_closest_marker("safety_violation_expected") is None:
         assert not new, f"gas safety invariant violated: {new}"
+
+
+@pytest.fixture(autouse=True)
+def lexicon_from_seed(monkeypatch):
+    """L1 (TOD-63): code that loads the danger-word lexicon with the default path reads the committed seed, never the
+    user's master copy (data/lexicon/danger_words.sqlite, edited on the dashboard)."""
+    import modules.audio.lexicon as lexicon
+
+    monkeypatch.setattr(lexicon, "DEFAULT_DB", None)
 
 
 @pytest.fixture(autouse=True, scope="session")

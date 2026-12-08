@@ -95,7 +95,7 @@ def thresholds_section(config: Dict[str, Any], sources: Dict[str, Any], errors: 
     missing: List[str] = []
     walk(config.get("hfs") or {}, "hfs", sources, found, missing)
     errors += [f"config.yaml {path}: no source in config/parameter_sources.yaml" for path in missing]
-    files = {"audio_types": read("config/audio_types.yaml"), "danger_words": read("config/danger_words.yaml")}
+    files = {"audio_types": read("config/audio_types.yaml")}
     for path in sources:
         if path.startswith("hfs"):
             continue

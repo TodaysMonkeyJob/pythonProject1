@@ -28,7 +28,6 @@ parameters:
   hfs.camera.stale_sec: {kind: expert, text: "camera evidence older than 30 s does not make a camera 'available'"}
   hfs.audio.window_sec: {kind: expert, text: "sound types and speech of the last 30 s count (a short incident is still visible for one decision cycle)"}
   hfs.audio.level_stale_sec: {kind: design, text: "audio_level arrives every 2 s while it changes"}
-  hfs.audio.danger_words: {kind: design, text: "path of the graded dictionary (config/danger_words.yaml)"}
   hfs.audio.stale_sec: {kind: expert, text: "audio evidence older than 30 s does not make a microphone 'available'"}
   hfs.top.calm_risk: {kind: design, text: "0.15 = just above the quiet floor 0.13 (the centroid of a subsystem's 'low' term, what a quiet subsystem outputs), so a subsystem counts as active only when even the lower end of its corridor is above quiet (TOD-51)"}
   hfs.top.co_window_sec: {kind: requirement, text: "TOD-51: signals combine only within one location and a co-occurrence window, 'e.g. 60 s'"}
@@ -48,4 +47,7 @@ parameters:
   vision.motion_persist_frames: {kind: measured, text: "2 of 3 frames: single-frame flicker removed, one frame of latency"}
   audio_types.min_confidence: {kind: expert, text: "a sound type below 0.5 probability is 'unknown' (more likely wrong than right)"}
   audio_types.danger: {kind: requirement, text: "the supervisor's examples (TOD-44): keyboard 0, walking 0.1, fan 0, scream 0.8, unknown 0.3; impact 0.6, glass / alarm 0.9 by analogy (expert)"}
-  danger_words.grades: {kind: requirement, text: "the supervisor's graded dictionary (TOD-44): alarming 0.4, dangerous 0.7, critical 1.0"}
+  lexicon.levels: {kind: normative, text: "order of the levels from the official scales (103 call categories, КК ст. 12, ДСНС / ДК 019:2010); equal spacing = the centres of the risk terms L / M / H / HH (assumption, sensitivity in reports/lexicon/eval.md) — TOD-63"}
+  lexicon.alpha: {kind: design, text: "d = α·S + (1 − α)·I with equal weights: no source gives a reason to weight one part more (TOD-63); α = 0.3 / 0.5 / 0.7 compared in reports/lexicon/eval.md"}
+  lexicon.v1_grades: {kind: requirement, text: "the supervisor's graded dictionary of TOD-44 (alarming 0.4, dangerous 0.7, critical 1.0) — lexicon levels L, M → alarming, H → dangerous, HH → critical, so the V1 keyword_danger terms stay"}
+  lexicon.negation_factor: {kind: requirement, text: "0.3 for a negated danger word (TOD-63), off by default (lexicon.negation)"}

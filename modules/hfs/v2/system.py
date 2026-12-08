@@ -103,9 +103,7 @@ class HierarchicalFuzzySystemV2(HierarchicalFuzzySystem):
                                            cfg.get("uncertainty", "config/uncertainty.yaml") if cfg.get("it2", True)
                                            else None, critical_set=v2.get("critical_set"))
         self.video = VideoSubsystem.from_files(directory, config, rules=rules, clock=clock, **camera_kwargs)
-        audio_cfg = cfg.get("audio") or {}
-        self.acoustic = AcousticSubsystem.from_files(directory, audio_cfg.get("danger_words",
-                                                                              "config/danger_words.yaml"))
+        self.acoustic = AcousticSubsystem.from_files(directory, config)
         self.hierarchy = Hierarchy(directory)
         self.top = TopLevelV2(self.hierarchy, directory, v2.get("top_table"), v2.get("top_composition"))
         self.top.update_sec = float((cfg.get("top") or {}).get("update_sec", 2.0))

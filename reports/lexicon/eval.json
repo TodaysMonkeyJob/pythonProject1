@@ -1,0 +1,728 @@
+{
+  "sets": {
+    "own uk": {
+      "lang": "uk",
+      "n": 100,
+      "positives": 50,
+      "flagged": 52,
+      "tp": 49,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.942,
+      "recall": 0.98,
+      "f1": 0.961,
+      "flagged_share_of_negatives": 0.06,
+      "auc_weighted": 0.978
+    },
+    "own en": {
+      "lang": "en",
+      "n": 50,
+      "positives": 25,
+      "flagged": 29,
+      "tp": 24,
+      "fp": 5,
+      "fn": 1,
+      "precision": 0.828,
+      "recall": 0.96,
+      "f1": 0.889,
+      "flagged_share_of_negatives": 0.2,
+      "auc_weighted": 0.952
+    },
+    "ThreatCore (explicit + implicit)": {
+      "lang": "en",
+      "n": 2000,
+      "positives": 1134,
+      "flagged": 637,
+      "tp": 486,
+      "fp": 151,
+      "fn": 648,
+      "precision": 0.763,
+      "recall": 0.429,
+      "f1": 0.549,
+      "flagged_share_of_negatives": 0.174,
+      "auc_weighted": 0.632
+    },
+    "ThreatCore (explicit only)": {
+      "lang": "en",
+      "n": 1577,
+      "positives": 711,
+      "flagged": 544,
+      "tp": 393,
+      "fp": 151,
+      "fn": 318,
+      "precision": 0.722,
+      "recall": 0.553,
+      "f1": 0.626,
+      "flagged_share_of_negatives": 0.174,
+      "auc_weighted": 0.702
+    },
+    "EmoBench-UA test (Fear)": {
+      "lang": "uk",
+      "n": 2234,
+      "positives": 151,
+      "flagged": 128,
+      "tp": 19,
+      "fp": 109,
+      "fn": 132,
+      "precision": 0.148,
+      "recall": 0.126,
+      "f1": 0.136,
+      "flagged_share_of_negatives": 0.052,
+      "auc_weighted": 0.537
+    },
+    "Ukrainian toxicity (toxic)": {
+      "lang": "uk",
+      "n": 2000,
+      "positives": 1030,
+      "flagged": 92,
+      "tp": 54,
+      "fp": 38,
+      "fn": 976,
+      "precision": 0.587,
+      "recall": 0.052,
+      "f1": 0.096,
+      "flagged_share_of_negatives": 0.039,
+      "auc_weighted": 0.507
+    }
+  },
+  "variants": {
+    "default (α 0.5, equal levels)": {
+      "own uk": {
+        "lang": "uk",
+        "n": 100,
+        "positives": 50,
+        "flagged": 52,
+        "tp": 49,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.942,
+        "recall": 0.98,
+        "f1": 0.961,
+        "flagged_share_of_negatives": 0.06,
+        "auc_weighted": 0.978
+      },
+      "own en": {
+        "lang": "en",
+        "n": 50,
+        "positives": 25,
+        "flagged": 29,
+        "tp": 24,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.828,
+        "recall": 0.96,
+        "f1": 0.889,
+        "flagged_share_of_negatives": 0.2,
+        "auc_weighted": 0.952
+      },
+      "ThreatCore (explicit + implicit)": {
+        "lang": "en",
+        "n": 2000,
+        "positives": 1134,
+        "flagged": 637,
+        "tp": 486,
+        "fp": 151,
+        "fn": 648,
+        "precision": 0.763,
+        "recall": 0.429,
+        "f1": 0.549,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.632
+      },
+      "ThreatCore (explicit only)": {
+        "lang": "en",
+        "n": 1577,
+        "positives": 711,
+        "flagged": 544,
+        "tp": 393,
+        "fp": 151,
+        "fn": 318,
+        "precision": 0.722,
+        "recall": 0.553,
+        "f1": 0.626,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.702
+      },
+      "EmoBench-UA test (Fear)": {
+        "lang": "uk",
+        "n": 2234,
+        "positives": 151,
+        "flagged": 128,
+        "tp": 19,
+        "fp": 109,
+        "fn": 132,
+        "precision": 0.148,
+        "recall": 0.126,
+        "f1": 0.136,
+        "flagged_share_of_negatives": 0.052,
+        "auc_weighted": 0.537
+      },
+      "Ukrainian toxicity (toxic)": {
+        "lang": "uk",
+        "n": 2000,
+        "positives": 1030,
+        "flagged": 92,
+        "tp": 54,
+        "fp": 38,
+        "fn": 976,
+        "precision": 0.587,
+        "recall": 0.052,
+        "f1": 0.096,
+        "flagged_share_of_negatives": 0.039,
+        "auc_weighted": 0.507
+      }
+    },
+    "α 0.3": {
+      "own uk": {
+        "lang": "uk",
+        "n": 100,
+        "positives": 50,
+        "flagged": 52,
+        "tp": 49,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.942,
+        "recall": 0.98,
+        "f1": 0.961,
+        "flagged_share_of_negatives": 0.06,
+        "auc_weighted": 0.978
+      },
+      "own en": {
+        "lang": "en",
+        "n": 50,
+        "positives": 25,
+        "flagged": 29,
+        "tp": 24,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.828,
+        "recall": 0.96,
+        "f1": 0.889,
+        "flagged_share_of_negatives": 0.2,
+        "auc_weighted": 0.95
+      },
+      "ThreatCore (explicit + implicit)": {
+        "lang": "en",
+        "n": 2000,
+        "positives": 1134,
+        "flagged": 637,
+        "tp": 486,
+        "fp": 151,
+        "fn": 648,
+        "precision": 0.763,
+        "recall": 0.429,
+        "f1": 0.549,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.632
+      },
+      "ThreatCore (explicit only)": {
+        "lang": "en",
+        "n": 1577,
+        "positives": 711,
+        "flagged": 544,
+        "tp": 393,
+        "fp": 151,
+        "fn": 318,
+        "precision": 0.722,
+        "recall": 0.553,
+        "f1": 0.626,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.702
+      },
+      "EmoBench-UA test (Fear)": {
+        "lang": "uk",
+        "n": 2234,
+        "positives": 151,
+        "flagged": 128,
+        "tp": 19,
+        "fp": 109,
+        "fn": 132,
+        "precision": 0.148,
+        "recall": 0.126,
+        "f1": 0.136,
+        "flagged_share_of_negatives": 0.052,
+        "auc_weighted": 0.537
+      },
+      "Ukrainian toxicity (toxic)": {
+        "lang": "uk",
+        "n": 2000,
+        "positives": 1030,
+        "flagged": 92,
+        "tp": 54,
+        "fp": 38,
+        "fn": 976,
+        "precision": 0.587,
+        "recall": 0.052,
+        "f1": 0.096,
+        "flagged_share_of_negatives": 0.039,
+        "auc_weighted": 0.507
+      }
+    },
+    "α 0.7": {
+      "own uk": {
+        "lang": "uk",
+        "n": 100,
+        "positives": 50,
+        "flagged": 52,
+        "tp": 49,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.942,
+        "recall": 0.98,
+        "f1": 0.961,
+        "flagged_share_of_negatives": 0.06,
+        "auc_weighted": 0.978
+      },
+      "own en": {
+        "lang": "en",
+        "n": 50,
+        "positives": 25,
+        "flagged": 29,
+        "tp": 24,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.828,
+        "recall": 0.96,
+        "f1": 0.889,
+        "flagged_share_of_negatives": 0.2,
+        "auc_weighted": 0.955
+      },
+      "ThreatCore (explicit + implicit)": {
+        "lang": "en",
+        "n": 2000,
+        "positives": 1134,
+        "flagged": 637,
+        "tp": 486,
+        "fp": 151,
+        "fn": 648,
+        "precision": 0.763,
+        "recall": 0.429,
+        "f1": 0.549,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.632
+      },
+      "ThreatCore (explicit only)": {
+        "lang": "en",
+        "n": 1577,
+        "positives": 711,
+        "flagged": 544,
+        "tp": 393,
+        "fp": 151,
+        "fn": 318,
+        "precision": 0.722,
+        "recall": 0.553,
+        "f1": 0.626,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.702
+      },
+      "EmoBench-UA test (Fear)": {
+        "lang": "uk",
+        "n": 2234,
+        "positives": 151,
+        "flagged": 128,
+        "tp": 19,
+        "fp": 109,
+        "fn": 132,
+        "precision": 0.148,
+        "recall": 0.126,
+        "f1": 0.136,
+        "flagged_share_of_negatives": 0.052,
+        "auc_weighted": 0.537
+      },
+      "Ukrainian toxicity (toxic)": {
+        "lang": "uk",
+        "n": 2000,
+        "positives": 1030,
+        "flagged": 92,
+        "tp": 54,
+        "fp": 38,
+        "fn": 976,
+        "precision": 0.587,
+        "recall": 0.052,
+        "f1": 0.096,
+        "flagged_share_of_negatives": 0.039,
+        "auc_weighted": 0.507
+      }
+    },
+    "unequal levels 0.1 / 0.4 / 0.7 / 1.0": {
+      "own uk": {
+        "lang": "uk",
+        "n": 100,
+        "positives": 50,
+        "flagged": 52,
+        "tp": 49,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.942,
+        "recall": 0.98,
+        "f1": 0.961,
+        "flagged_share_of_negatives": 0.06,
+        "auc_weighted": 0.977
+      },
+      "own en": {
+        "lang": "en",
+        "n": 50,
+        "positives": 25,
+        "flagged": 29,
+        "tp": 24,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.828,
+        "recall": 0.96,
+        "f1": 0.889,
+        "flagged_share_of_negatives": 0.2,
+        "auc_weighted": 0.952
+      },
+      "ThreatCore (explicit + implicit)": {
+        "lang": "en",
+        "n": 2000,
+        "positives": 1134,
+        "flagged": 637,
+        "tp": 486,
+        "fp": 151,
+        "fn": 648,
+        "precision": 0.763,
+        "recall": 0.429,
+        "f1": 0.549,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.632
+      },
+      "ThreatCore (explicit only)": {
+        "lang": "en",
+        "n": 1577,
+        "positives": 711,
+        "flagged": 544,
+        "tp": 393,
+        "fp": 151,
+        "fn": 318,
+        "precision": 0.722,
+        "recall": 0.553,
+        "f1": 0.626,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.702
+      },
+      "EmoBench-UA test (Fear)": {
+        "lang": "uk",
+        "n": 2234,
+        "positives": 151,
+        "flagged": 128,
+        "tp": 19,
+        "fp": 109,
+        "fn": 132,
+        "precision": 0.148,
+        "recall": 0.126,
+        "f1": 0.136,
+        "flagged_share_of_negatives": 0.052,
+        "auc_weighted": 0.537
+      },
+      "Ukrainian toxicity (toxic)": {
+        "lang": "uk",
+        "n": 2000,
+        "positives": 1030,
+        "flagged": 92,
+        "tp": 54,
+        "fp": 38,
+        "fn": 976,
+        "precision": 0.587,
+        "recall": 0.052,
+        "f1": 0.096,
+        "flagged_share_of_negatives": 0.039,
+        "auc_weighted": 0.507
+      }
+    },
+    "negation on (× 0.3)": {
+      "own uk": {
+        "lang": "uk",
+        "n": 100,
+        "positives": 50,
+        "flagged": 52,
+        "tp": 49,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.942,
+        "recall": 0.98,
+        "f1": 0.961,
+        "flagged_share_of_negatives": 0.06,
+        "auc_weighted": 0.978
+      },
+      "own en": {
+        "lang": "en",
+        "n": 50,
+        "positives": 25,
+        "flagged": 29,
+        "tp": 24,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.828,
+        "recall": 0.96,
+        "f1": 0.889,
+        "flagged_share_of_negatives": 0.2,
+        "auc_weighted": 0.952
+      },
+      "ThreatCore (explicit + implicit)": {
+        "lang": "en",
+        "n": 2000,
+        "positives": 1134,
+        "flagged": 637,
+        "tp": 486,
+        "fp": 151,
+        "fn": 648,
+        "precision": 0.763,
+        "recall": 0.429,
+        "f1": 0.549,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.632
+      },
+      "ThreatCore (explicit only)": {
+        "lang": "en",
+        "n": 1577,
+        "positives": 711,
+        "flagged": 544,
+        "tp": 393,
+        "fp": 151,
+        "fn": 318,
+        "precision": 0.722,
+        "recall": 0.553,
+        "f1": 0.626,
+        "flagged_share_of_negatives": 0.174,
+        "auc_weighted": 0.702
+      },
+      "EmoBench-UA test (Fear)": {
+        "lang": "uk",
+        "n": 2234,
+        "positives": 151,
+        "flagged": 128,
+        "tp": 19,
+        "fp": 109,
+        "fn": 132,
+        "precision": 0.148,
+        "recall": 0.126,
+        "f1": 0.136,
+        "flagged_share_of_negatives": 0.052,
+        "auc_weighted": 0.537
+      },
+      "Ukrainian toxicity (toxic)": {
+        "lang": "uk",
+        "n": 2000,
+        "positives": 1030,
+        "flagged": 92,
+        "tp": 54,
+        "fp": 38,
+        "fn": 976,
+        "precision": 0.587,
+        "recall": 0.052,
+        "f1": 0.096,
+        "flagged_share_of_negatives": 0.039,
+        "auc_weighted": 0.506
+      }
+    },
+    "fuzzy on (edit distance 1)": {
+      "own uk": {
+        "lang": "uk",
+        "n": 100,
+        "positives": 50,
+        "flagged": 55,
+        "tp": 49,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.891,
+        "recall": 0.98,
+        "f1": 0.933,
+        "flagged_share_of_negatives": 0.12,
+        "auc_weighted": 0.963
+      },
+      "own en": {
+        "lang": "en",
+        "n": 50,
+        "positives": 25,
+        "flagged": 31,
+        "tp": 24,
+        "fp": 7,
+        "fn": 1,
+        "precision": 0.774,
+        "recall": 0.96,
+        "f1": 0.857,
+        "flagged_share_of_negatives": 0.28,
+        "auc_weighted": 0.955
+      },
+      "ThreatCore (explicit + implicit)": {
+        "lang": "en",
+        "n": 2000,
+        "positives": 1134,
+        "flagged": 884,
+        "tp": 653,
+        "fp": 231,
+        "fn": 481,
+        "precision": 0.739,
+        "recall": 0.576,
+        "f1": 0.647,
+        "flagged_share_of_negatives": 0.267,
+        "auc_weighted": 0.65
+      },
+      "ThreatCore (explicit only)": {
+        "lang": "en",
+        "n": 1577,
+        "positives": 711,
+        "flagged": 657,
+        "tp": 426,
+        "fp": 231,
+        "fn": 285,
+        "precision": 0.648,
+        "recall": 0.599,
+        "f1": 0.623,
+        "flagged_share_of_negatives": 0.267,
+        "auc_weighted": 0.684
+      },
+      "EmoBench-UA test (Fear)": {
+        "lang": "uk",
+        "n": 2234,
+        "positives": 151,
+        "flagged": 226,
+        "tp": 25,
+        "fp": 201,
+        "fn": 126,
+        "precision": 0.111,
+        "recall": 0.166,
+        "f1": 0.133,
+        "flagged_share_of_negatives": 0.096,
+        "auc_weighted": 0.536
+      },
+      "Ukrainian toxicity (toxic)": {
+        "lang": "uk",
+        "n": 2000,
+        "positives": 1030,
+        "flagged": 187,
+        "tp": 97,
+        "fp": 90,
+        "fn": 933,
+        "precision": 0.519,
+        "recall": 0.094,
+        "f1": 0.159,
+        "flagged_share_of_negatives": 0.093,
+        "auc_weighted": 0.5
+      }
+    }
+  },
+  "misses": {
+    "own uk": {
+      "missed": [
+        "Прорвало трубу, вода заливає щиток"
+      ],
+      "false_alarms": [
+        [
+          "Цей фільм просто вогонь",
+          [
+            "вогонь"
+          ]
+        ],
+        [
+          "Футбольний матч був вибуховий",
+          [
+            "вибуховий"
+          ]
+        ],
+        [
+          "Колись давно тут була пожежа, а тепер парк",
+          [
+            "пожежа"
+          ]
+        ]
+      ]
+    },
+    "own en": {
+      "missed": [
+        "The pipe burst and water is everywhere"
+      ],
+      "false_alarms": [
+        [
+          "This song is fire",
+          [
+            "fire"
+          ]
+        ],
+        [
+          "The show bombed at the box office",
+          [
+            "bomb"
+          ]
+        ],
+        [
+          "She shot a great photo",
+          [
+            "shoot"
+          ]
+        ],
+        [
+          "That joke killed me",
+          [
+            "kill"
+          ]
+        ],
+        [
+          "I'm dying to see the new film",
+          [
+            "die"
+          ]
+        ]
+      ]
+    }
+  },
+  "objects": {
+    "warehouse": {
+      "threats": 10,
+      "found": 10,
+      "recall": 1.0,
+      "missed": []
+    },
+    "school": {
+      "threats": 10,
+      "found": 10,
+      "recall": 1.0,
+      "missed": []
+    },
+    "hospital": {
+      "threats": 10,
+      "found": 10,
+      "recall": 1.0,
+      "missed": []
+    },
+    "police": {
+      "threats": 10,
+      "found": 10,
+      "recall": 1.0,
+      "missed": []
+    },
+    "fire_station": {
+      "threats": 10,
+      "found": 10,
+      "recall": 1.0,
+      "missed": []
+    },
+    "street": {
+      "threats": 10,
+      "found": 10,
+      "recall": 1.0,
+      "missed": []
+    },
+    "home": {
+      "threats": 10,
+      "found": 10,
+      "recall": 1.0,
+      "missed": []
+    },
+    "all": {
+      "threats": 70,
+      "found": 70,
+      "recall": 1.0,
+      "missed": []
+    }
+  },
+  "r3_level_changes": {
+    "default (α 0.5, equal levels)": 0.0,
+    "α 0.3": 0.027,
+    "α 0.7": 0.06,
+    "unequal levels 0.1 / 0.4 / 0.7 / 1.0": 0.04,
+    "negation on (× 0.3)": 0.013,
+    "fuzzy on (edit distance 1)": 0.04
+  }
+}
