@@ -1,20 +1,71 @@
-# IoT Guard — fuzzy-bounded LLM security monitoring
+# IoT Guard — fuzzy security system for cameras, microphones and gas sensors
 
-Local security system for a Raspberry Pi hub (a Mac works for development): cameras, microphones and a gas sensor
-feed one event bus; deterministic modules detect people, actions, identities, speech and gas; GPT explains the
-situation, but a **fuzzy risk corridor over trusted physical evidence** decides how low the risk may go.
+A local security system for a Raspberry Pi hub (a Mac works for development). Cameras, microphones and gas sensors
+of every location feed one event bus. It runs in two modes, switched on the dashboard (whole system or per
+location):
+
+* **Autonomous** (Article 1) — a hierarchical fuzzy system decides on the device: air pollution R1, video R2 and
+  sound R3 → the overall threat R. No cloud, no agents.
+* **Multi-agent** (Article 2) — agents (video, audio, fuzzy, validation) and GPT analysis work inside a fuzzy risk
+  corridor over trusted physical evidence; the hierarchical fuzzy system stays the fallback.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python main.py                      # whole system → http://127.0.0.1:8000
-python -m pytest && ruff check core modules tests experiments
-python -m experiments.run --all --seed 42 --scripted --llm sim   # evaluation harness (offline)
+python main.py                          # whole system → http://127.0.0.1:8000 (main.py --mode autonomous|multiagent)
+python -m pytest && ruff check core modules tests tools experiments agents dashboard drivers
+python -m tools.make_docs_figures --pdf # figures + PDF of the short documentation (docs/system_part1_uk.md)
+python -m tools.v2_report               # rule printouts, surfaces, golden examples, metrics → reports/v2/
+python -m experiments.hfs.run --seed 42 # Article 1 scenarios → reports/article1_<date>/
+python -m experiments.agents.run --seed 42   # Article 2 comparison → reports/article2_<date>/
 ```
 
-Details per module: `CLAUDE.md`, `modules/vision/README.md`, `modules/trust/README.md`, `modules/envelope/README.md`,
-`core/fuzzy/README.md`, `dashboard/README.md`, `experiments/README.md`, `deploy/NETWORK.md`.
+## Documentation
 
-## Module dependencies
+| Document | What |
+| -- | -- |
+| [`docs/system_part1_uk.md`](docs/system_part1_uk.md) (+ PDF) | short description of the autonomous system in Ukrainian: structure, rule matrices, threat cube, worked example |
+| [`docs/logic/`](docs/logic/README.md) | full human documentation (Ukrainian): autonomous and multi-agent parts, formulas, sources |
+| [`docs/modes.md`](docs/modes.md), [`docs/agents.md`](docs/agents.md), [`docs/article2_architecture.md`](docs/article2_architecture.md) | modes and the multi-agent system |
+| [`docs/sensors.md`](docs/sensors.md), [`docs/calibration.md`](docs/calibration.md), [`docs/uncertainty.md`](docs/uncertainty.md) | gas sensors and drivers, persistent calibration, measured sensor uncertainty |
+| [`docs/audio.md`](docs/audio.md), [`docs/lexicon_sources.md`](docs/lexicon_sources.md) | sound pipeline and troubleshooting, the danger-word lexicon and its sources |
+| [`docs/parameters.md`](docs/parameters.md) | every fuzzy variable and threshold with its source |
+| [`docs/cleanup_2026-12.md`](docs/cleanup_2026-12.md) | what the December 2026 cleanup removed (tag `pre-cleanup-2026-12`) |
+| `CLAUDE.md`, module READMEs, `deploy/NETWORK.md` | developer reference |
+
+## Autonomous mode (Article 1)
+
+```mermaid
+flowchart BT
+  AS["asphyxiant gases<br/>CO, CO₂, H₂S"] --> RAS["R_AS · 12 rules"]
+  IR["irritant gases, solvents<br/>NH₃, NO₂, SO₂, Cl₂ …"] --> RIR["R_IR · 12 rules"]
+  PM["particles PM2.5"] --> RPM["R_PM2.5 · 12 rules"]
+  RAS & RIR & RPM --> R1["R1 air · 16 rules"]
+  CAMS["camera: unknown share, motion,<br/>ACTIV switch"] --> R2["R2 video · 24 rules"]
+  MICS["microphone: loudness above background,<br/>threat of the words"] --> R3["R3 sound · 9 rules"]
+  R1 & R2 --> R12["R12 = T(R1, R2)"]
+  R12 & R3 --> R["R = T(R12, R3) · 16 rules"]
+```
+
+* The hierarchy above is selected by `hfs.version: v2` in `config.yaml` (`v1` = the earlier three-subsystem rule
+  bases of `config/fuzzy/{gas,camera,audio,top}.yaml`, still the shipped default).
+* Every subsystem is a Mamdani fuzzy system written as a rule table (`config/fuzzy/v2/*.yaml`); every output uses the
+  terms L, M, H, HH on [0, 1].
+* Air: each substance as a share of its critical concentration (NIOSH IDLH, EPA AQI for PM2.5), summed within a
+  group (mixture index), plus its change over 60 s. A gas whose lower bound reaches the critical level makes R
+  critical whatever the tables say; ≥ LEL adds an explosion flag.
+* Sound: the share of danger words in a speech fragment from a graded UK + EN lexicon of threats to life
+  (`data/lexicon`, sources in `docs/lexicon_sources.md`); some words count only when shouted.
+* Calibration is stored per device and survives restarts; device trust = measured accuracy × calibration × health,
+  in both modes.
+
+![Threat cube: overall threat R for all 64 level combinations of R1, R2, R3](docs/figures/threat_cube.png)
+
+The cube is computed by the running top level (`python -m tools.make_docs_figures`); slices:
+`docs/figures/threat_cube_slices.png`, interactive: `docs/figures/threat_cube.html`.
+
+## Multi-agent mode (Article 2)
+
+### Module dependencies
 
 ```mermaid
 flowchart LR
@@ -66,7 +117,7 @@ flowchart LR
 | `modules/locations`, `dashboard` | `core` registries | per-location state, notifications, UI |
 | `experiments` | all of the above | evaluation harness (F20) |
 
-## How a decision is made
+### How a decision is made
 
 ```mermaid
 flowchart TD
