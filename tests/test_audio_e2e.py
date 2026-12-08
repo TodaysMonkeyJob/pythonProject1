@@ -148,6 +148,23 @@ def test_real_whisper_hears_quiet_synthetic_speech(tmp_path):
     assert speech and speech[0].payload["danger_words"]["grade"] == 1.0, [e.payload["text"] for e in speech]
 
 
+def test_rejected_segments_are_kept_for_diagnostics_when_asked(tmp_path):
+    c, mic_source, clock = controller(WhisperLike(""), debug_dir=str(tmp_path), debug_keep=1)
+    for _ in range(2):
+        play(c, mic_source, clock, np.concatenate([room(6), tone(1.0, -40), room(2)]))
+    events(c)
+    files = sorted(p.name for p in (tmp_path / "mic-test").iterdir())
+    assert len(files) == 2 and files[0].endswith("_raw.wav") and files[1].endswith("_sent.wav")
+
+
+def test_speech_event_says_where_the_time_went():
+    c, mic_source, clock = controller(WhisperLike("Пожежа!"))
+    play(c, mic_source, clock, np.concatenate([room(6), tone(1.2, -30), room(2)]))
+    (speech,) = [e for e in events(c) if e.type == "speech"]
+    timing = speech.payload["timing_sec"]
+    assert set(timing) == {"queue", "asr", "speaker", "total"} and timing["asr"] >= 0
+
+
 # --- no silent failure ---------------------------------------------------------------------------------------------
 
 def test_no_audio_frames_marks_the_microphone_no_signal_and_recovers():

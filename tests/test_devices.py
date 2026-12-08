@@ -223,6 +223,10 @@ def test_one_consumer_serves_several_cameras(tmp_path):
         assert sorted(set(module.seen)) == sorted(ids)
         events = [Event.from_json(module.event_queue.get_nowait()) for _ in range(module.event_queue.qsize())]
         assert {(e.device_id, e.location_id) for e in events} == {(ids[0], "room_a"), (ids[1], "room_b")}
+        # TOD-66: a camera's device_health (no device_id in its payload) is no registry event — it crashed the module
+        module.handle_control(make_event("camera", "device_health", {"kind": "camera", "failing": {}},
+                                         device_id=ids[0]).to_json())
+        assert ids[0] in module.scheduler.slots
         offline = devices.offline(ids[1])
         module.handle_control(make_event("system", "device_offline", {**offline}, device_id=ids[1]).to_json())
         assert ids[1] not in module.scheduler.slots

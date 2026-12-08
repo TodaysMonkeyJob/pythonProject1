@@ -247,6 +247,8 @@ audio:
                             # the local model only when offline / no keys (Azure retried after azure_retry_sec)
                             # azure_only: no local fallback | local: only faster-whisper | none: no transcription
     azure_retry_sec: 300
+    azure_timeout_sec: 10   # TOD-66: Azure Whisper not answering within this → the segment is transcribed locally
+                            # (the LLM's 30 s × 2 tries held a phrase up to 1–2 min on the dashboard)
     local_model: base       # Pi fallback: base ≈ 0.5× real time; small is ~2× more accurate but ≈ real time on a Pi 5
     language: null          # a fixed language (e.g. uk) beats detection; null = detect among `languages`
     languages: [uk, en]     # detection restricted to these (auto-detect over ~100 languages gave ru/cs/pl/… for uk)
@@ -294,6 +296,8 @@ audio:
     asr_target_dbfs: -20    # TOD-66: quiet speech is raised to this level before Whisper (a laptop microphone records
     asr_max_gain_db: 40     # speech at −50 … −65 dBFS, local Whisper then hears nothing); never lowered, ≤ this gain
     no_signal_sec: 10       # no audio frames this long → device_health no_signal («звук: немає сигналу»)
+    debug_dir: null         # TOD-66 diagnostics: e.g. data/audio_debug — segments Whisper heard no speech in are
+    debug_keep: 20          # saved there as WAV (as recorded + as sent), at most this many per microphone
     denoise: false          # soft Wiener mask from the noise profile before Whisper
     denoise_min_gain: 0.1
   recorder:                 # legacy speech_to_text_whisper.AudioToTextRecorder (modules/audio:run)

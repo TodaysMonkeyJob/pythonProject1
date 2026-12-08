@@ -55,3 +55,5 @@ data/rules/proposals/
 data/lexicon/raw/
 data/lexicon/danger_words.sqlite*
 reports/lexicon/candidates_*.csv
+# TOD-66: rejected speech segments kept for diagnostics (audio.mic.debug_dir) — recordings of the room
+data/audio_debug/

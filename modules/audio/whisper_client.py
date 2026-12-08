@@ -90,6 +90,7 @@ DEFAULT_HALLUCINATIONS = (
     "дякую за перегляд", "дякуємо за перегляд", "субтитри зроблені", "підписуйтесь на канал",
     "спасибо за просмотр", "продолжение следует", "субтитры сделал", "субтитры создавал", "редактор субтитров",
     "thanks for watching", "thank you for watching", "please subscribe", "subtitles by",
+    "до зустрічі в наступному відео", "до нових зустрічей", "see you in the next video",
 )
 
 
@@ -134,7 +135,10 @@ def azure_transcriber(config: Dict[str, Any], client=None) -> Transcriber:
     from modules.llm.azure_client import create_client
 
     llm = config.get("llm", {})
-    client = client or create_client(llm)
+    mic = config.get("audio", {}).get("mic", {})
+    # TOD-66: speech must not wait for the LLM's 30 s × 2 tries — a slow Azure falls back to the local model
+    client = client or create_client({**llm, "request_timeout": float(mic.get("azure_timeout_sec", 10)),
+                                      "max_retries": 0})
     model = llm.get("whisper_deployment", "whisper-1")
     opts = WhisperOptions.from_mic(config.get("audio", {}).get("mic", {}))
     fixed = opts.language or (opts.languages[0] if len(opts.languages) == 1 else None)

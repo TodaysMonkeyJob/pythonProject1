@@ -635,10 +635,12 @@ class MicController(BaseModule):
         """
         from modules.audio.attribution import Segment, align, iso, whisper_segments
 
+        started = self.wall_clock()
+        queued = max(0.0, started - ended_at) if ended_at is not None else 0.0
         backlog = int(self.cfg.get("whisper_max_backlog", 2))
         if number is not None and backlog > 0 and self.transcriptions - number >= backlog:
-            logger.warning(f"Whisper is {self.transcriptions - number} segments behind: "
-                           f"skipping a {duration} s segment")
+            logger.warning(f"{self.device_id}: Whisper is {self.transcriptions - number} segments behind: "
+                           f"skipping a {duration} s segment (waited {queued:.1f} s)")
             return
         raw = segment                               # TOD-63: loudness of what was said, before any denoising
         if self.cfg.get("denoise"):                 # A4: soft Wiener mask from the noise stage (off by default)
@@ -649,21 +651,33 @@ class MicController(BaseModule):
         segment, gain = normalise_gain(segment, self.asr_target_dbfs, self.asr_max_gain_db)    # TOD-66
         if gain:
             logger.debug(f"{self.device_id}: speech raised by {gain} dB before Whisper")
+        asr_started = time.monotonic()
         try:
             result = self._get_transcriber()(segment, self.sample_rate)
         except Exception as e:
-            logger.error(f"Whisper failed for a {duration} s segment: {e}")
+            logger.error(f"{self.device_id}: Whisper failed for a {duration} s segment: {e}")
             return
+        asr_sec = time.monotonic() - asr_started
         segments = whisper_segments(result, duration)
         if not segments:
-            logger.info(f"{self.device_id}: Whisper heard no speech in a {duration:.1f} s segment "
-                        f"(speech {speech_level_dbfs(raw):.0f} dBFS before the gain)")
+            logger.info(f"{self.device_id}: Whisper ({result.get('backend') or 'local'}, {asr_sec:.1f} s) heard no "
+                        f"speech in a {duration:.1f} s segment (speech {speech_level_dbfs(raw):.0f} dBFS before the "
+                        f"gain of {gain} dB, waited {queued:.1f} s in the queue)")
+            self._save_rejected(raw, segment, duration)
             if self.health_publisher is not None:      # F23: the VAD sent a segment Whisper found no speech in
                 self.emit("trust_evidence", {"channel": "vad", "kind": "mic", "verdict": "refute",
                                              "reason": f"Whisper не почув мови у {duration:.1f} с сегменті"})
             return
         chunk_start = (ended_at or self.wall_clock()) - duration
+        speaker_started = time.monotonic()
         diarization = self._diarize(segment, duration)
+        speaker_sec = time.monotonic() - speaker_started
+        # TOD-66: where the time between the end of speech and its text goes (dashboard «Розмова» delay)
+        timing = {"queue": round(queued, 2), "asr": round(asr_sec, 2), "speaker": round(speaker_sec, 2),
+                  "total": round(self.wall_clock() - (ended_at or started), 2)}
+        logger.info(f"{self.device_id}: {duration:.1f} s of speech → text in {timing['total']:.1f} s (queue "
+                    f"{timing['queue']:.1f} s, Whisper {result.get('backend') or 'local'} {timing['asr']:.1f} s, "
+                    f"speaker {timing['speaker']:.1f} s)")
         if diarization is None:
             attributed = [Segment(s.start, s.end, s.text) for s in segments]
         else:
@@ -673,7 +687,8 @@ class MicController(BaseModule):
                 "device_id": self.device_id, "location_id": self.location_id}
         for piece in attributed:
             payload = {"text": piece.text, **base, "duration_sec": round(piece.end - piece.start, 2),
-                       "start": iso(chunk_start + piece.start), "end": iso(chunk_start + piece.end)}
+                       "start": iso(chunk_start + piece.start), "end": iso(chunk_start + piece.end),
+                       "timing_sec": timing}
             if piece.confidence is not None:
                 payload["asr_confidence"] = piece.confidence
             loudness = self._loudness(raw, piece.start, piece.end)
@@ -689,6 +704,30 @@ class MicController(BaseModule):
             event = self.emit("speech", payload)
             self.last_text, self.last_text_at = piece.text[:120], payload["end"]
             self._log_transcript(event)
+
+    def _save_rejected(self, raw: np.ndarray, sent: np.ndarray, duration: float) -> None:
+        """TOD-66 diagnostics (``audio.mic.debug_dir``, off by default): a segment Whisper heard no speech in is kept
+        as two WAV files — as recorded and as sent to Whisper (after the gain) — to listen to what the microphone
+        delivers. At most ``debug_keep`` pairs per microphone (the oldest are deleted)."""
+        directory = self.cfg.get("debug_dir")
+        if not directory:
+            return
+        try:
+            import glob
+            import os
+
+            import soundfile as sf
+
+            folder = os.path.join(directory, self.device_id)
+            os.makedirs(folder, exist_ok=True)
+            stamp = time.strftime("%Y%m%d-%H%M%S")
+            sf.write(os.path.join(folder, f"{stamp}_{duration:.1f}s_raw.wav"), raw, self.sample_rate)
+            sf.write(os.path.join(folder, f"{stamp}_{duration:.1f}s_sent.wav"), sent, self.sample_rate)
+            files = sorted(glob.glob(os.path.join(folder, "*.wav")))
+            for old in files[:max(0, len(files) - 2 * int(self.cfg.get("debug_keep", 20)))]:
+                os.remove(old)
+        except Exception as e:                      # diagnostics never stop the microphone
+            logger.warning(f"{self.device_id}: rejected segment not saved: {e}")
 
     def _diarize(self, segment: np.ndarray, duration: float):
         """:return: ``speaker.Diarization`` or None (speaker identification off / failed)"""
