@@ -79,6 +79,9 @@ class DeviceManager:
         self.results: "queue.Queue[List]" = queue.Queue(maxsize=1)
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
+        # TOD-67: devices registered twice before (same serial / MAC / URL without credentials) are merged once
+        for removed, kept in self.registry.merge_duplicates():
+            logger.warning(f"device {removed} was a duplicate of {kept}: merged")
         # Devices that were online when the hub stopped are offline until seen again
         for device in self.registry.list_devices(status="online"):
             if device["kind"] != "gas" and (device["node_id"] == self.registry.node_id
@@ -145,6 +148,12 @@ class DeviceManager:
         ``device_online`` and stop on ``device_offline``. Edge nodes (a Pi) process their devices themselves.
         """
         if not event.type.startswith("device_"):
+            return
+        if event.type == "device_removed":          # TOD-67: deleted on the dashboard
+            device_id = event.payload.get("device_id", "")
+            self._stop_pipeline(device_id)
+            for hw_key in [k for k, v in self.devices.items() if v == device_id]:
+                self.devices.pop(hw_key, None)
             return
         device = self.registry.get(event.payload.get("device_id", ""))
         if device is None:

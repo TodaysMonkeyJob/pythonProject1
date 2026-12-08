@@ -107,23 +107,77 @@ function micSound(sound) {
   return h("span", { class: "small" }, `звук: ${loud}${text}`);
 }
 
-export function renderDevices(root) {
-  const options = (d) => [...store.locations.map((l) => h("option", { value: l.location_id, selected: l.location_id === d.location_id }, l.name)),
-                          h("option", { value: "__new" }, "+ нова локація…")];
-  const rows = store.devices.map((d) => h("div", { class: `devrow${d.status === "online" ? "" : " offline"}` },
+// TOD-67: devices are edited, assigned, archived, deleted or replaced here; archived ones are hidden everywhere else
+const dateOf = (ts) => (ts ? new Date(ts * 1000).toLocaleDateString("uk-UA") : "—");
+const patch = (d, body) => api("PATCH", `/api/devices/${encodeURIComponent(d.device_id)}`, body);
+
+async function replaceOld(d, old) {
+  if (!confirm(`«${d.name}» замінює «${old.name}» (востаннє ${dateOf(old.last_seen)})?\n\nНовий пристрій отримає локацію ` +
+               `і ввімкнення старого.`)) return;
+  const calibration = confirm("Перенести калібрування старого пристрою на новий? (Скасувати — новий відкалібрується сам)");
+  const action = confirm("Видалити старий пристрій? (Скасувати — лише заархівувати, його можна повернути)") ? "delete" : "archive";
+  const r = await api("POST", `/api/devices/${encodeURIComponent(d.device_id)}/replace`, { old_id: old.device_id, calibration, old: action });
+  toast("Замінено", `${d.name} → ${r.device.location_id}; старий ${action === "delete" ? "видалено" : "в архіві"}` +
+        (r.calibration ? ", калібрування перенесено" : ""), "info");
+}
+
+function deviceRow(d, root) {
+  const redraw = async () => { await loadDevices(); renderDevices(root); };
+  const options = [...store.locations.map((l) => h("option", { value: l.location_id, selected: l.location_id === d.location_id }, l.name)),
+                   h("option", { value: "__new" }, "+ нова локація…")];
+  const state = d.archived ? "в архіві" : d.status !== "online" ? `${d.status}${d.last_seen ? " · " + hms(d.last_seen) : ""}`
+    : d.kind === "camera" ? (d.fps ? `${d.fps} FPS` : "старт…") : d.kind === "mic" ? (d.mic_state || "старт…") : "online";
+  const actions = h("span", { class: "devactions" },
+    h("button", { class: "ghost", title: "перейменувати", onclick: guard(async () => {
+      const name = prompt("Нова назва пристрою", d.name); if (!name || name === d.name) return;
+      await patch(d, { name }); await redraw(); }) }, "✎"),
+    d.archived
+      ? h("button", { class: "ghost", onclick: guard(async () => {
+          await api("POST", `/api/devices/${encodeURIComponent(d.device_id)}/archive`, { archived: false }); await redraw(); }) }, "повернути")
+      : h("button", { class: "ghost", title: "приховати й вимкнути, зберігши пристрій", onclick: guard(async () => {
+          if (!confirm(`Заархівувати «${d.name}»? Він зникне з живого перегляду, підсистеми його не враховуватимуть.`)) return;
+          await api("POST", `/api/devices/${encodeURIComponent(d.device_id)}/archive`, { archived: true }); await redraw(); }) }, "в архів"),
+    h("button", { class: "ghost danger", disabled: d.status === "online", title: d.status === "online"
+                  ? "пристрій підключений — від'єднайте його або заархівуйте" : "видалити (історія збереже назву)",
+                  onclick: guard(async () => {
+      if (!confirm(`Видалити «${d.name}»? Він зникне зі списків, локацій і перевірок; історія подій збереже його назву.`)) return;
+      await api("DELETE", `/api/devices/${encodeURIComponent(d.device_id)}`); toast("Видалено", d.name, "info"); await redraw(); }) }, "видалити"),
+    ...(d.replace_candidates || []).map((old) => h("button", { title: `ймовірно, новий пристрій замість «${old.name}»`,
+      onclick: guard(async () => { await replaceOld(d, old); await redraw(); }) }, `замінити старий (${dateOf(old.last_seen)})`)));
+  return h("div", { class: `devrow${d.status === "online" && !d.archived ? "" : " offline"}` },
     h("span", { class: `dot ${d.running ? "on" : ""}`, title: d.running ? "працює" : d.status }),
-    h("span", { title: d.device_id }, d.name), h("span", { class: "muted" }, KIND[d.kind] || d.kind), h("span", { class: "muted" }, d.transport),
-    h("select", { onchange: guard(async (e) => {
+    h("span", { title: d.device_id }, d.name, d.replaces ? h("span", { class: "muted small" }, " (заміна)") : null),
+    h("span", { class: "muted" }, KIND[d.kind] || d.kind), h("span", { class: "muted" }, d.transport),
+    d.archived ? h("span", { class: "muted" }, "—") : h("select", { "aria-label": "локація", onchange: guard(async (e) => {
       let id = e.target.value;
       if (id === "__new") { const n = prompt("Назва локації"); if (!n) { e.target.value = d.location_id; return; }
         id = (await api("POST", "/api/locations", { name: n })).location_id; await loadLocations(); }
-      await api("PATCH", `/api/devices/${encodeURIComponent(d.device_id)}`, { location_id: id }); await loadDevices(); renderDevices(root);
-    }) }, options(d)),
-    h("label", { class: "muted" }, h("input", { type: "checkbox", checked: d.enabled, onchange: guard(async (e) => {
-      await api("PATCH", `/api/devices/${encodeURIComponent(d.device_id)}`, { enabled: e.target.checked }); await loadDevices(); renderDevices(root); }) }), " увімк."),
-    h("span", { class: "muted" }, d.status !== "online" ? `${d.status}${d.last_seen ? " · " + hms(d.last_seen) : ""}`
-                                  : d.kind === "camera" ? (d.fps ? `${d.fps} FPS` : "старт…") : d.kind === "mic" ? (d.mic_state || "старт…") : "online"),
-    d.kind === "mic" && d.status === "online" ? micSound(d.sound) : null));
+      await patch(d, { location_id: id }); await redraw();
+    }) }, options),
+    d.archived ? h("span") : h("label", { class: "muted" }, h("input", { type: "checkbox", checked: d.enabled, onchange: guard(async (e) => {
+      await patch(d, { enabled: e.target.checked }); await redraw(); }) }), " увімк."),
+    h("span", { class: "muted" }, state),
+    actions,
+    d.kind === "mic" && d.status === "online" && !d.archived ? h("span", { class: "devsound" }, micSound(d.sound)) : null);
+}
+
+export function renderDevices(root) {
+  const all = store.allDevices || store.devices;
+  const active = all.filter((d) => !d.archived && d.location_id !== "unassigned");
+  const unassigned = all.filter((d) => !d.archived && d.location_id === "unassigned");
+  const archived = all.filter((d) => d.archived);
+  const removed = store.removedDevices || [];
+  const list = (items, empty) => h("div", { class: "devlist" }, items.length ? items.map((d) => deviceRow(d, root)) : h("div", { class: "muted" }, empty));
+  const rows = [
+    list(active, "пристроїв у локаціях ще немає"),
+    h("h2", {}, `Нерозподілені (${unassigned.length})`),
+    h("p", { class: "muted small" }, "Призначте локацію, замініть ними старий пристрій або видаліть."),
+    list(unassigned, "немає"),
+    archived.length ? h("details", {}, h("summary", {}, `Архів (${archived.length})`), list(archived, "")) : null,
+    removed.length ? h("details", {}, h("summary", {}, `Видалені (${removed.length})`),
+      h("ul", { class: "small muted" }, removed.map((r) => h("li", {},
+        `${r.name} (${KIND[r.kind] || r.kind}, ${r.device_id}) — ${r.reason === "replaced" ? "замінено" : r.reason === "duplicate" ? "дублікат" : "видалено"} ` +
+        `${dateOf(r.removed_at)}${r.replaced_by ? ` → ${r.replaced_by}` : ""}, ${r.removed_by}`)))) : null];
   const st = store.status || {}, fmt = (v, unit = "") => (v === null || v === undefined ? "—" : v + unit);
   const system = h("div", { class: "status-kv" }, [
     ["CPU", fmt(st.cpu_percent, "%")], ["температура CPU", fmt(st.cpu_temp_c, " °C")],
@@ -143,7 +197,7 @@ export function renderDevices(root) {
         await api("POST", "/api/devices/rtsp", { name: prompt("Назва камери", "IP камера") || "IP камера", url }); await loadDevices(); renderDevices(root);
       }) }, "IP-камера (RTSP)"),
       h("button", { onclick: guard(onvif) }, "Пошук ONVIF")),
-    h("div", { class: "devlist" }, rows.length ? rows : h("div", { class: "muted" }, "пристроїв ще немає")),
+    ...rows,
     h("h2", {}, "Газові сенсори"), gasSensors(),
     h("h2", {}, "Калібрування"), calibrationSection(),
     h("h2", {}, "Система"), system, h("h2", {}, "Модулі"), modules));

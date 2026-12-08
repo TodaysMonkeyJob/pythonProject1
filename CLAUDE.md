@@ -506,6 +506,17 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   its own `audio.mic.azure_timeout_sec` (10, no retry → local). `audio.mic.debug_dir` (off) keeps segments Whisper
   heard nothing in as WAV. The vision consumer handles only device_online / offline / updated (a camera's
   device_health crashed actions / identity with KeyError).
+- B2 (TOD-67) device management (`core/devices.py`, schema `core/sql/devices.sql`, migration adds `archived` to an old
+  file): `archive` (kept, `enabled` off, hidden — `list_devices()` skips archived unless `include_archived=True`, so
+  every subsystem ignores them), `delete` (refused while online; row → `removed_devices` so history keeps the name;
+  `device_removed` event → device manager stops the pipeline, vision consumer / HFS forget it), `replace(new, old)`
+  (location + enabled; old archived or deleted; the dashboard copies the calibration record), `replacement_candidates`
+  (same node / kind / name, silent since before the new one appeared — the dashboard offers «замінити старий»).
+  One physical device = one record: `identity_key` (serial / MAC in info, else stream URL without credentials /
+  default port) is looked up before inserting; `merge_duplicates()` at hub start. Dashboard Devices page: sections
+  devices / Нерозподілені / Архів / Видалені, rename, assign, archive, delete, replace (`DELETE /api/devices/{id}`,
+  `POST /api/devices/{id}/archive`, `POST /api/devices/{id}/replace` — admin); trust and calibration lists show only
+  active devices.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

@@ -7,6 +7,13 @@ dashboard Devices page changes locations / names / ``enabled``, modules read it.
 re-plugs and restarts. New devices are registered as ``unassigned`` and ``enabled``.
 
 Changes are published as ``device_online`` / ``device_offline`` / ``device_updated`` events (source ``system``).
+
+TOD-67 device management: a device can be **archived** (kept, ``enabled`` off, hidden from the live view, ignored by
+every subsystem), **deleted** (its row goes to ``removed_devices``, so history still names it, ``device_removed``
+event) or **replaced** by a new one (the new device takes the old one's location and ``enabled``; the old one is
+archived or deleted). The same physical device is never registered twice: a new hardware key whose identity — serial
+number / MAC in its info, or an RTSP URL without credentials — matches a known device updates that device instead.
+Schema: ``core/sql/devices.sql``.
 """
 import hashlib
 import json
@@ -18,24 +25,39 @@ import threading
 import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from urllib.parse import urlsplit
+
 from core.events import UNASSIGNED, Event, make_event
 
 KINDS = ("camera", "mic", "gas")
 TRANSPORTS = ("local", "continuity", "browser", "rtsp", "edge", "picamera")
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS devices (
-    device_id TEXT PRIMARY KEY, node_id TEXT NOT NULL, kind TEXT NOT NULL, transport TEXT NOT NULL,
-    name TEXT NOT NULL, hw_key TEXT NOT NULL, location_id TEXT NOT NULL DEFAULT 'unassigned',
-    enabled INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'offline', fps REAL, last_seen REAL,
-    created_at REAL NOT NULL, info_json TEXT);
-CREATE TABLE IF NOT EXISTS locations (location_id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at REAL NOT NULL);
-CREATE TABLE IF NOT EXISTS nodes (
-    node_id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL, token_sha256 TEXT NOT NULL UNIQUE,
-    created_at REAL NOT NULL, last_seen REAL);
-CREATE TABLE IF NOT EXISTS pairing_codes (code TEXT PRIMARY KEY, expires_at REAL NOT NULL);
-"""
+SCHEMA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sql", "devices.sql")
 COLUMNS = ("device_id", "node_id", "kind", "transport", "name", "hw_key", "location_id", "enabled", "status", "fps",
-           "last_seen", "created_at", "info_json")
+           "last_seen", "created_at", "info_json", "archived")
+REMOVED_COLUMNS = ("device_id", "node_id", "kind", "transport", "name", "hw_key", "location_id", "removed_at",
+                   "removed_by", "replaced_by", "reason")
+IDENTITY_FIELDS = ("serial", "serial_number", "mac", "mac_address")
+DEFAULT_PORTS = {"rtsp": 554, "rtsps": 322, "http": 80, "https": 443}
+
+
+def identity_key(kind: str, info: Optional[Dict[str, Any]]) -> Optional[str]:
+    """
+    TOD-67: what makes two hardware keys the same physical device — its serial number or MAC (from the device
+    info), else a stream URL without credentials, default port and trailing slash. None = no such identity.
+    """
+    info = info or {}
+    for field in IDENTITY_FIELDS:
+        value = str(info.get(field) or "").strip().lower().replace("-", ":")
+        if value:
+            return f"{kind}|{field.split('_')[0]}|{value}"
+    source = info.get("source")
+    if isinstance(source, str) and "://" in source:
+        url = urlsplit(source.strip())
+        scheme, host = url.scheme.lower(), (url.hostname or "").lower()
+        port = url.port if url.port and url.port != DEFAULT_PORTS.get(scheme) else None
+        path = url.path.rstrip("/") + (f"?{url.query}" if url.query else "")
+        return f"{kind}|url|{scheme}://{host}{f':{port}' if port else ''}{path}"
+    return None
 
 
 def make_device_id(kind: str, node_id: str, hw_key: str) -> str:
@@ -68,9 +90,18 @@ class DeviceRegistry:
         self.db = sqlite3.connect(path, timeout=10, isolation_level=None, check_same_thread=False)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA busy_timeout=10000")
-        self.db.executescript(SCHEMA)
+        self.migrate()
         self.db.execute("INSERT OR IGNORE INTO locations (location_id, name, created_at) VALUES (?, ?, ?)",
                         (UNASSIGNED, "Unassigned", self.clock()))
+
+    def migrate(self) -> None:
+        """Creates the tables (``core/sql/devices.sql``) and adds TOD-67's ``archived`` to an older file."""
+        with self._lock:
+            columns = {row[1] for row in self.db.execute("PRAGMA table_info(devices)")}
+            if columns and "archived" not in columns:
+                self.db.execute("ALTER TABLE devices ADD COLUMN archived INTEGER NOT NULL DEFAULT 0")
+            with open(SCHEMA_FILE, encoding="utf-8") as f:
+                self.db.executescript(f.read())
 
     def close(self) -> None:
         with self._lock:
@@ -81,6 +112,7 @@ class DeviceRegistry:
     def _row(self, row) -> Dict[str, Any]:
         device = dict(zip(COLUMNS, row, strict=True))
         device["enabled"] = bool(device["enabled"])
+        device["archived"] = bool(device["archived"])
         device["info"] = json.loads(device.pop("info_json") or "{}")
         return device
 
@@ -91,8 +123,12 @@ class DeviceRegistry:
         return self._row(row) if row else None
 
     def list_devices(self, kind: Optional[str] = None, status: Optional[str] = None,
-                     node_id: Optional[str] = None) -> List[Dict[str, Any]]:
+                     node_id: Optional[str] = None, include_archived: bool = False) -> List[Dict[str, Any]]:
+        """:param include_archived: TOD-67 — archived devices only for the Devices page and the registry itself;
+        every subsystem reads the active ones"""
         query, args = f"SELECT {', '.join(COLUMNS)} FROM devices WHERE 1=1", []
+        if not include_archived:
+            query += " AND archived = 0"
         for column, value in (("kind", kind), ("status", status), ("node_id", node_id)):
             if value is not None:
                 query += f" AND {column} = ?"
@@ -100,6 +136,36 @@ class DeviceRegistry:
         with self._lock:
             rows = self.db.execute(query + " ORDER BY kind, created_at", args).fetchall()
         return [self._row(r) for r in rows]
+
+    def active_ids(self) -> set:
+        """:return: ids of the devices that feed the system (not archived; deleted ones are gone)"""
+        with self._lock:
+            return {r[0] for r in self.db.execute("SELECT device_id FROM devices WHERE archived = 0")}
+
+    def removed(self) -> List[Dict[str, Any]]:
+        """:return: deleted devices (newest first) — history keeps their names"""
+        with self._lock:
+            rows = self.db.execute(f"SELECT {', '.join(REMOVED_COLUMNS)} FROM removed_devices "
+                                   "ORDER BY removed_at DESC").fetchall()
+        return [dict(zip(REMOVED_COLUMNS, r, strict=True)) for r in rows]
+
+    def replacement_candidates(self, device_id: str) -> List[Dict[str, Any]]:
+        """
+        :return: devices the given one probably replaced: same node, kind and name, and silent since before this one
+                 first appeared (a camera swapped for a new one of the same model) — the dashboard offers «Replace»
+        """
+        device = self.get(device_id)
+        if device is None:
+            return []
+        out = []
+        for other in self.list_devices(kind=device["kind"], node_id=device["node_id"]):
+            if other["device_id"] == device_id or other["status"] == "online":
+                continue
+            if other["name"].strip().lower() != device["name"].strip().lower():
+                continue
+            if (other["last_seen"] or other["created_at"]) <= device["created_at"]:
+                out.append(other)
+        return out
 
     def list_locations(self) -> List[Dict[str, Any]]:
         with self._lock:
@@ -126,13 +192,19 @@ class DeviceRegistry:
         device_id = make_device_id(kind, node_id, hw_key)
         now, info_json = self.clock(), json.dumps(info or {}, sort_keys=True)
         with self._lock:
-            old = self.get(device_id)
+            old = self.get(device_id) or self._by_hw_key(kind, node_id, hw_key)
+            if old is None:                         # TOD-67: the same physical device under a new hardware key
+                old = self._by_identity(kind, node_id, identity_key(kind, info))
+                if old is not None:
+                    self.db.execute("UPDATE devices SET hw_key = ? WHERE device_id = ?", (hw_key, old["device_id"]))
+            if old is not None:
+                device_id = old["device_id"]
             if old is None:
                 location = location_id or UNASSIGNED
                 self._ensure_location(location)
                 self.db.execute(f"INSERT INTO devices ({', '.join(COLUMNS)}) VALUES ({', '.join('?' * len(COLUMNS))})",
                                 (device_id, node_id, kind, transport, name, hw_key, location,
-                                 1 if enabled is None else int(enabled), "online", None, now, now, info_json))
+                                 1 if enabled is None else int(enabled), "online", None, now, now, info_json, 0))
             else:
                 self.db.execute("UPDATE devices SET status = 'online', last_seen = ?, transport = ?, info_json = ? "
                                 "WHERE device_id = ?", (now, transport, info_json, device_id))
@@ -141,6 +213,19 @@ class DeviceRegistry:
         if old is None or old["status"] != "online":
             self._emit("device_online", device, new=old is None)
         return device, changed
+
+    def _by_hw_key(self, kind: str, node_id: str, hw_key: str) -> Optional[Dict[str, Any]]:
+        row = self.db.execute(f"SELECT {', '.join(COLUMNS)} FROM devices WHERE kind = ? AND node_id = ? AND "
+                              "hw_key = ?", (kind, node_id, hw_key)).fetchone()
+        return self._row(row) if row else None
+
+    def _by_identity(self, kind: str, node_id: str, key: Optional[str]) -> Optional[Dict[str, Any]]:
+        if key is None:
+            return None
+        for device in self.list_devices(kind=kind, node_id=node_id, include_archived=True):
+            if identity_key(kind, device["info"]) == key:
+                return device
+        return None
 
     def offline(self, device_id: str, status: str = "offline") -> Optional[Dict[str, Any]]:
         """Marks a device offline (unplugged) or ``error`` (its pipeline keeps failing)."""
@@ -186,6 +271,102 @@ class DeviceRegistry:
         if location_id is not None or name is not None or enabled is not None:
             self._emit("device_updated", device)
         return device
+
+    # --- TOD-67: archive, delete, replace, duplicates -------------------------------------------------------------
+
+    def archive(self, device_id: str, archived: bool = True) -> Dict[str, Any]:
+        """Archive (kept, switched off, hidden from the live view, ignored by the subsystems) or bring back."""
+        old = self.get(device_id)
+        if old is None:
+            raise KeyError(f"Unknown device {device_id!r}")
+        if old["archived"] == bool(archived):
+            return old
+        with self._lock:
+            self.db.execute("UPDATE devices SET archived = ?, enabled = ? WHERE device_id = ?",
+                            (int(archived), 0 if archived else 1, device_id))
+        device = self.get(device_id)
+        self._emit("device_updated", device)        # enabled off → its pipeline stops, modules drop it
+        return device
+
+    def delete(self, device_id: str, by: str = "dashboard", replaced_by: Optional[str] = None,
+               reason: str = "deleted", force: bool = False) -> Dict[str, Any]:
+        """
+        Removes a device; its name stays in ``removed_devices`` for the history. A connected device would be found
+        again by the next scan, so it is refused unless ``force`` — archive it instead.
+
+        :raise KeyError: unknown device. :raise ValueError: the device is online
+        """
+        device = self.get(device_id)
+        if device is None:
+            raise KeyError(f"Unknown device {device_id!r}")
+        if device["status"] == "online" and not force:
+            raise ValueError("пристрій підключений: від'єднайте його або заархівуйте")
+        if device["enabled"]:
+            device = self.update(device_id, enabled=False)          # stop pipelines / readers first
+        with self._lock:
+            self.db.execute(f"INSERT INTO removed_devices ({', '.join(REMOVED_COLUMNS)}) VALUES "
+                            f"({', '.join('?' * len(REMOVED_COLUMNS))})",
+                            (device_id, device["node_id"], device["kind"], device["transport"], device["name"],
+                             device["hw_key"], device["location_id"], self.clock(), by, replaced_by, reason))
+            self.db.execute("DELETE FROM devices WHERE device_id = ?", (device_id,))
+        self._emit("device_removed", device, reason=reason, replaced_by=replaced_by)
+        return device
+
+    def replace(self, new_id: str, old_id: str, by: str = "dashboard", old_action: str = "archive"
+                ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        """
+        The new device takes the old one's place: its location (so the microphone of that location wakes for it and
+        it joins the same fuzzy inputs) and ``enabled``; the old one is archived or deleted. The calibration is
+        copied by the caller (``core.sensor_calibration``), it lives outside this registry.
+
+        :return: (new device, old device as it was)
+        """
+        new, old = self.get(new_id), self.get(old_id)
+        if new is None or old is None:
+            raise KeyError(f"Unknown device {new_id if new is None else old_id!r}")
+        if new_id == old_id or new["kind"] != old["kind"]:
+            raise ValueError("a device is replaced by another device of the same kind")
+        if old_action not in ("archive", "delete"):
+            raise ValueError("old_action: archive | delete")
+        with self._lock:
+            info = {**new["info"], "replaces": old_id}
+            self.db.execute("UPDATE devices SET info_json = ? WHERE device_id = ?",
+                            (json.dumps(info, sort_keys=True), new_id))
+        new = self.update(new_id, location_id=old["location_id"], enabled=True)
+        if old_action == "delete":
+            self.delete(old_id, by=by, replaced_by=new_id, reason="replaced", force=True)
+        else:
+            self.archive(old_id)
+            with self._lock:
+                info = {**old["info"], "replaced_by": new_id}
+                self.db.execute("UPDATE devices SET info_json = ? WHERE device_id = ?",
+                                (json.dumps(info, sort_keys=True), old_id))
+        return self.get(new_id), old
+
+    def merge_duplicates(self, by: str = "migration") -> List[Tuple[str, str]]:
+        """
+        Devices registered twice before TOD-67 (same node, kind and identity: serial / MAC / URL without
+        credentials): the most recently seen one is kept and takes the location of the older one when it has none;
+        the others are deleted with ``reason`` duplicate. :return: [(removed id, kept id)]
+        """
+        groups: Dict[Tuple[str, str, str], List[Dict[str, Any]]] = {}
+        for device in self.list_devices(include_archived=True):
+            key = identity_key(device["kind"], device["info"])
+            if key is not None:
+                groups.setdefault((device["node_id"], device["kind"], key), []).append(device)
+        merged = []
+        for devices in groups.values():
+            if len(devices) < 2:
+                continue
+            devices.sort(key=lambda d: (d["status"] == "online", d["last_seen"] or 0), reverse=True)
+            keep = devices[0]
+            for duplicate in devices[1:]:
+                if keep["location_id"] == UNASSIGNED and duplicate["location_id"] != UNASSIGNED:
+                    keep = self.update(keep["device_id"], location_id=duplicate["location_id"])
+                self.delete(duplicate["device_id"], by=by, replaced_by=keep["device_id"], reason="duplicate",
+                            force=True)
+                merged.append((duplicate["device_id"], keep["device_id"]))
+        return merged
 
     # --- pairing (nodes in other rooms: phones, Raspberry Pis) ---------------------------------------------------
 
@@ -251,7 +432,7 @@ class DeviceRegistry:
         if self.publish is None:
             return
         payload = {key: device[key] for key in ("device_id", "node_id", "kind", "transport", "name", "location_id",
-                                                "enabled", "status")}
+                                                "enabled", "status", "archived")}
         self.publish(make_event("system", type, {**payload, **extra}, device_id=device["device_id"],
                                 node_id=device["node_id"], location_id=device["location_id"]))
 

@@ -48,6 +48,7 @@ EVENT_TYPES = (
     "device_online",        # F11 device registry (source system): device_id, kind, name, location_id
     "device_offline",
     "device_updated",
+    "device_removed",       # TOD-67: deleted on the dashboard (payload: the device as it was, reason, replaced_by)
     "location_state_changed",   # F12 (source system): location_id, from, to, reason, event_ids
     "location_summary",         # F12 live summary per location (dashboard only, not logged)
     "notification",             # F12: id, location_id, level, title, body

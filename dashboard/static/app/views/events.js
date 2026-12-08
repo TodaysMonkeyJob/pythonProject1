@@ -49,6 +49,7 @@ export function describe(ev) {
     case "gas_reading": return gasText(p);
     case "motion": return `рух ${p.state === "end" ? "припинився" : "почався"}`;
     case "device_offline": return `пристрій офлайн: ${p.name || p.device_id}`;
+    case "device_removed": return `пристрій ${p.reason === "replaced" ? "замінено" : "видалено"}: ${p.name || p.device_id}`;
     case "device_online": return `пристрій онлайн: ${p.name || p.device_id}`;
     default: return JSON.stringify(p).slice(0, 120);
   }

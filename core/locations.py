@@ -146,7 +146,8 @@ class LocationRegistry:
             raise ValueError("'unassigned' cannot be deleted")
         if self.get(location_id) is None:
             raise KeyError(f"Unknown location {location_id!r}")
-        moved = [d["device_id"] for d in self.devices.list_devices() if d["location_id"] == location_id]
+        moved = [d["device_id"] for d in self.devices.list_devices(include_archived=True)
+                 if d["location_id"] == location_id]
         for device_id in moved:
             self.devices.update(device_id, location_id=UNASSIGNED)   # publishes device_updated → modules follow
         with self._lock:
