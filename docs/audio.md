@@ -8,7 +8,7 @@ monotonic: `reports/surfaces/`).
 | -- | -- | -- |
 | `intensity` | `modules/audio/intensity.py` → `audio_level` events | dB above **this microphone's** background: the 20th percentile of per-second levels over 5 min, or a calibrated `audio.mic.background_db`; smoothed 2 s |
 | `sound_type_danger` | `modules/audio/noise_stage.py` + `sound_type.py` → `sound_type` events | the background around every speech segment and every non-speech burst (+10 dB, 0.3–3 s) classified; danger from `config/audio_types.yaml` |
-| `keyword_danger` | `modules/audio/keywords.py`, `config/danger_words.yaml` | graded words (alarming 0.4, dangerous 0.7, critical 1.0), UA + EN; exact / stem + ending / edit distance; `danger_words` in every `speech` event |
+| `keyword_danger` | `modules/audio/keywords.py` over the L1 lexicon (`modules/audio/lexicon.py`, `data/lexicon`, `docs/lexicon_sources.md`) | graded words and phrases UA + EN (levels L, M → alarming 0.4, H → dangerous 0.7, HH → critical 1.0, `lexicon.v1_grades`); every inflected form, phrases on lemmas, optional edit distance; `danger_words` in every `speech` event |
 | `speaker_unknown` | speaker identification (F10) | known 0, uncertain 0.5, unknown 1 |
 
 ## Sound types: no trained model yet

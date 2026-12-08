@@ -933,6 +933,73 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
         threading.Thread(target=work, name=f"suggestion-{suggestion_id}", daemon=True).start()
         return {"started": True, "sending": True}
 
+    # --- L1 (TOD-63): danger-word lexicon — view / search / add / edit; readers reload the new version by themselves
+    lexicon_lock = threading.Lock()
+    lexicon_state: Dict[str, Any] = {"store": None, "reader": None}
+    lexicon_cfg = config.get("lexicon") or {}
+
+    def lexicon_store():
+        from modules.audio.lexicon import DEFAULT_DB, DEFAULT_SEED
+        from modules.audio.lexicon_store import SCHEMA, LexiconStore
+
+        with lexicon_lock:
+            if lexicon_state["store"] is None:
+                lexicon_state["store"] = LexiconStore(lexicon_cfg.get("db") or DEFAULT_DB, lexicon_cfg.get(
+                    "schema", SCHEMA), seed=lexicon_cfg.get("seed", DEFAULT_SEED))
+            return lexicon_state["store"]
+
+    def lexicon_reader():
+        from modules.audio.lexicon import Lexicon
+
+        store = lexicon_store()
+        with lexicon_lock:
+            if lexicon_state["reader"] is None:
+                lexicon_state["reader"] = Lexicon.from_config({**lexicon_cfg, "db": store.path, "reload_sec": 0})
+            return lexicon_state["reader"]
+
+    def lexicon_call(fn, *args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except KeyError as e:
+            raise HTTPException(404, "no such entry") from e
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+
+    @app.get("/api/lexicon", dependencies=[Depends(auth)])
+    def api_lexicon(q: str = "", lang: Optional[str] = None, category: Optional[str] = None, limit: int = 100,
+                    offset: int = 0, context: Optional[str] = None):
+        from modules.audio.lexicon_store import CONTEXTS
+
+        store = lexicon_store()
+        return {**store.search(q, lang or None, category or None, min(max(1, limit), 500), max(0, offset),
+                               context or None),
+                "categories": store.categories(), "contexts": list(CONTEXTS),
+                "version": store.version(), "history": store.history(20)}
+
+    @app.post("/api/lexicon", dependencies=[Depends(auth), Depends(admin)])
+    def api_lexicon_add(body: Dict[str, Any], request: Request):
+        return lexicon_call(lexicon_store().add, str(body.get("word") or ""), str(body.get("lang") or ""),
+                            str(body.get("category") or ""), str(body.get("source") or ""), user_of(request),
+                            gloss=str(body.get("gloss") or ""), level=body.get("level") or None,
+                            note=str(body.get("note") or ""), shout=bool(body.get("shout")))
+
+    @app.patch("/api/lexicon/{entry_id}", dependencies=[Depends(auth), Depends(admin)])
+    def api_lexicon_update(entry_id: int, body: Dict[str, Any], request: Request):
+        fields = {k: body[k] for k in ("level", "gloss", "sources", "note", "category") if k in body}
+        return lexicon_call(lexicon_store().update, entry_id, user_of(request), **fields)
+
+    @app.delete("/api/lexicon/{entry_id}", dependencies=[Depends(auth), Depends(admin)])
+    def api_lexicon_delete(entry_id: int, request: Request):
+        return lexicon_call(lexicon_store().delete, entry_id, user_of(request))
+
+    @app.post("/api/lexicon/test", dependencies=[Depends(auth)])
+    def api_lexicon_test(body: Dict[str, Any]):
+        """:return: the lexicon's score of a phrase (the current version, as the microphones see it); ``loudness_db``
+        = how loud it was said, dB above the background (shout-only words count only in a shout)"""
+        loudness = body.get("loudness_db")
+        return lexicon_reader().score(str(body.get("text") or "")[:500],
+                                      None if loudness in (None, "") else float(loudness))
+
     # --- F25 (TOD-36): operator decision on GPT's escalation above the corridor -----------------------------------
     @app.post("/api/escalation/{review_id}", dependencies=[Depends(auth)])
     def api_escalation(review_id: str, body: Dict[str, Any], request: Request):

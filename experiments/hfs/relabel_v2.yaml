@@ -1,7 +1,8 @@
 # V2-6 (TOD-62) relabelled scenarios of experiments/hfs/scenarios.yaml for the V2 system. V2 removed two acoustic
 # inputs (TOD-60): the background-noise type (sound_type) and speaker identity (known / unknown voice). A scenario
 # whose expected level rested on one of them gets the level an expert gives from what V2 can still observe —
-# loudness above the background and the words. Every other scenario keeps its label. Draft by the author, to be
+# loudness above the background and the words. L1 (TOD-63): the danger-word lexicon holds only threats to life or
+# health, so a scenario resting on an interjection («ой») is relabelled too. Every other scenario keeps its label. Draft by the author, to be
 # confirmed by the supervisor together with the other labels.
 status: draft — author's relabelling, to be confirmed by the supervisor
 labels:
@@ -11,6 +12,9 @@ labels:
         why: "a loud scream — without the noise type it is a loud sound without words (25 dB above the background)"}
   a08: {from: medium, to: low, removed: noise type,
         why: "a faint scream far away — without the noise type: a faint sound without words"}
+  a06: {from: medium, to: low, removed: danger word,
+        why: "«ой» from a known voice at normal loudness — the danger-word lexicon holds only threats to life or
+          health, an interjection is not one"}
   a09: {from: low, to: medium, removed: noise type,
         why: "loud typing — without the noise type V2 cannot tell it from any other loud sound: loud, no words"}
   a11: {from: high, to: medium, removed: noise type,

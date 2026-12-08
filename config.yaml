@@ -291,7 +291,6 @@ audio:
     sound_types: config/audio_types.yaml        # types and their danger
     sound_type_model: models/sound_types.joblib # python -m tools.train_sound_types --data <dir>/<type>/*.wav;
                             # absent → every sound is "unknown" with danger null (not evidence)
-    danger_words: config/danger_words.yaml
     denoise: false          # soft Wiener mask from the noise profile before Whisper
     denoise_min_gain: 0.1
   recorder:                 # legacy speech_to_text_whisper.AudioToTextRecorder (modules/audio:run)
@@ -299,6 +298,20 @@ audio:
     api_connection: true
     spinner: false
     log_level: WARNING
+
+lexicon:                    # L1 (TOD-63): danger-word lexicon UK + EN (modules/audio/lexicon.py, docs/lexicon_sources.md)
+  db: data/lexicon/danger_words.sqlite   # master copy (dashboard «Словник», versions); absent → the committed seed
+  seed: data/lexicon        # danger_words.csv + danger_forms.csv (python -m tools.lexicon_build build / load)
+  alpha: 0.5                # danger degree d = α·S + (1 − α)·I (S = official severity level, I = NRC intensity)
+  levels: {L: 0.25, M: 0.5, H: 0.75, HH: 1.0}   # S of the levels: the centres of the risk terms (TOD-63)
+  v1_grades: {L: 0.4, M: 0.4, H: 0.7, HH: 1.0}  # keyword_danger of the V1 audio subsystem (A4 grades, TOD-44)
+  fuzzy: false              # edit distance 1 for words of 6+ letters (ASR near misses)
+  negation: false           # «не» / "not" up to 2 words before → degree × negation_factor
+  negation_factor: 0.3
+  exclamation_factor: 1.0   # degree × this in a fragment with «!» (1 = the mark is only recorded)
+  shout_db: 25              # a fragment this many dB above the microphone's background is a shout: the shout-only
+                            # words («Поліція!», «Ніж!», «Кров!») count only then (= the H loudness term of R3)
+  reload_sec: 2             # how often the readers check the master copy for a new version (hot reload)
 
 gas:
   enabled: true
@@ -380,7 +393,6 @@ hfs:                        # A1 (TOD-41): hierarchical fuzzy system — rule ba
   audio:                    # A4 (TOD-44): intensity, sound_type_danger, keyword_danger, speaker_unknown
     window_sec: 30          # sound types / speech this recent count
     level_stale_sec: 10     # audio_level older than this → the loudest sound event's relative_db
-    danger_words: config/danger_words.yaml
     stale_sec: 30
   top:                      # update_sec / rules override the defaults of config/fuzzy/top.yaml
     calm_risk: 0.15         # A9 (TOD-51): a subsystem is active when its risk interval's lower bound is above this

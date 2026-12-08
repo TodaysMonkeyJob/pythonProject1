@@ -51,3 +51,7 @@ experiments/cache/llm_sim.sqlite
 data/action_datasets/
 data/rules/firing.db*
 data/rules/proposals/
+# L1 (TOD-63) danger-word lexicon: downloaded sources (research licences, not redistributed) and the live master copy
+data/lexicon/raw/
+data/lexicon/danger_words.sqlite*
+reports/lexicon/candidates_*.csv

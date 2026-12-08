@@ -11,7 +11,7 @@ from modules.hfs.v2.acoustic import AcousticInputs, AcousticSubsystem
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V2 = os.path.join(REPO, "config", "fuzzy", "v2")
-WORDS = os.path.join(REPO, "config", "danger_words.yaml")
+LEXICON = {"db": None, "seed": os.path.join(REPO, "data", "lexicon")}      # the committed seed
 CALM = "Ми вчора в офісі довго обговорювали, що на складі колись давно була пожежа, але зараз усе гаразд"
 
 
@@ -20,7 +20,7 @@ def ev(type_, payload, location="lab", device="mic-1"):
 
 
 def acoustic(**kwargs):
-    return AcousticSubsystem.from_files(V2, WORDS, **kwargs)
+    return AcousticSubsystem.from_files(V2, LEXICON, **kwargs)
 
 
 def heard(text, loudness_db, **kwargs):
@@ -39,16 +39,17 @@ def test_two_inputs_nine_rules_from_config():
 
 
 def test_threat_level_of_a_fragment():
-    words = DangerWords.load(WORDS)
+    words = DangerWords.load(LEXICON)
     assert words.threat("Пожежа!")["threat"] == 1.0                             # 1 of 1
-    two_of_eight = words.threat("Я кажу тобі що тут ніж і зброя є")          # ніж, зброя: 2 of 9 tokens
-    assert two_of_eight["dangerous"] == 2 and two_of_eight["threat"] == pytest.approx(2 / 9, abs=1e-3)
+    three_of_nine = words.threat("Я кажу тобі що тут ніж і зброя є")         # «тут ніж» (phrase) + зброя
+    assert three_of_nine["dangerous"] == 3 and three_of_nine["threat"] == pytest.approx(3 / 9, abs=1e-3)
     assert words.threat("")["threat"] == 0
     calm = words.threat(CALM)
     assert calm["dangerous"] == 1 and calm["threat"] < 0.1
-    # weighted: Σ degree / N — «ой» (alarming 0.4) weighs less than «вибух» (critical 1.0)
-    assert words.threat("ой", "weighted")["threat"] == 0.4 and words.threat("вибух", "weighted")["threat"] == 1.0
-    assert words.threat("ой", "count")["threat"] == 1.0
+    # weighted: Σ degree / N — «тікайте» (level L) weighs less than «вибух» (level HH), d = (S + I) / 2
+    run, blast = words.threat("тікайте", "weighted")["threat"], words.threat("вибух", "weighted")["threat"]
+    assert run < 0.5 < blast and blast == pytest.approx((1.0 + 0.879) / 2, abs=1e-3)     # NRC fear «explosion»
+    assert words.threat("тікайте", "count")["threat"] == 1.0
     assert words.threat("викличте поліцію")["dangerous"] == 2                 # a phrase marks each of its tokens
     with pytest.raises(ValueError):
         words.threat("x", "max")
@@ -60,8 +61,8 @@ def test_spec_cases():
     assert heard(CALM, 4)["r3"]["term"] in ("L", "M")                               # one word in a calm sentence
     assert heard(CALM, 4)["r3"]["term"] == "L"
     assert heard("Пожежа!", 4)["r3"]["term"] == "H"                                  # said quietly
-    weighted = heard("ой", 30, threat_mode="weighted")
-    assert weighted["inputs"]["t_threat"] == 0.4 and weighted["r3"]["term"] in ("H", "HH")
+    weighted = heard("тікайте", 30, threat_mode="weighted")
+    assert weighted["inputs"]["t_threat"] < 0.5 and weighted["r3"]["term"] in ("M", "H")
 
 
 def test_loudness_relative_to_the_background_and_missing_microphone():
@@ -93,7 +94,7 @@ def test_v1_inputs_are_not_used():
     assert not a.inputs.wants(ev("sound_type", {"type": "glass_break"}))
     assert a.evaluate("lab", 1, available=True)["r3"]["term"] == "L"
     with pytest.raises(ValueError):
-        AcousticInputs(DangerWords.load(WORDS), "loudest")
+        AcousticInputs(DangerWords.load(LEXICON), "loudest")
 
 
 def test_v2_autonomous_mode_switches_off_classifier_and_speaker_id():

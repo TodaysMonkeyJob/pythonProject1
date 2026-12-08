@@ -8,7 +8,8 @@ V2-4 (TOD-60) acoustic subsystem of the V2 hierarchy, simplified: microphone eve
   ``relative_db`` of the window;
 * ``t_threat`` — the threat level of a speech fragment (one VAD segment = one ``speech`` event):
   t = N_dangerous / N_total (``threat_mode: count``) or Σ danger degree / N_total (``weighted``), words of
-  ``config/danger_words.yaml`` (``modules/audio/keywords.py``); the riskiest fragment of the last ``window_sec``.
+  the L1 (TOD-63) danger-word lexicon (``modules/audio/lexicon.py``: d = α·S + (1 − α)·I, words and phrases on
+  lemmas); the riskiest fragment of the last ``window_sec``.
 
 Not used (V1 inputs dropped by the spec): the background-noise type classifier (``sound_type``) and speaker identity
 (``speaker_status``) — ``core.mode.apply_mode`` switches both off in the microphone controller for V2 autonomous
@@ -52,9 +53,17 @@ class AcousticInputs:
         elif event.type == "sound":
             self.sounds.setdefault(loc, []).append((now, device, float(p.get("relative_db") or 0.0)))
         elif event.type == "speech":
-            threat = self.words.threat(p.get("text", ""), self.threat_mode)
+            threat = self.words.threat(p.get("text", ""), self.threat_mode, self.speech_loudness(loc, device, p, now))
             self.fragments.setdefault(loc, []).append((now, device, {**threat, "text": p.get("text", "")}))
         self._prune(loc, now)
+
+    def speech_loudness(self, location_id: str, device: str, payload: Dict[str, Any], now: float) -> Optional[float]:
+        """:return: dB above the background of a speech fragment: its own ``loudness_db`` (microphone controller), else
+        the device's fresh ``audio_level`` — a shout makes the shout-only words of the lexicon count (TOD-63)"""
+        if payload.get("loudness_db") is not None:
+            return float(payload["loudness_db"])
+        level = (self.levels.get(location_id) or {}).get(device)
+        return level[1] if level and now - level[0] <= self.level_stale else None
 
     def _prune(self, location_id: str, now: float) -> None:
         for store in (self.sounds, self.fragments):
@@ -100,14 +109,16 @@ class AcousticSubsystem:
         self.hierarchy, self.inputs = hierarchy, inputs
 
     @classmethod
-    def from_files(cls, directory: str = V2_DIR, danger_words: str = "config/danger_words.yaml",
-                   threat_mode: Optional[str] = None, **kwargs) -> "AcousticSubsystem":
-        """``threat_mode`` / ``window_sec`` from ``acoustic.yaml`` unless given; kwargs go to ``AcousticInputs``"""
+    def from_files(cls, directory: str = V2_DIR, lexicon: Optional[Dict[str, Any]] = None,
+                   threat_mode: Optional[str] = None, words: Optional[DangerWords] = None,
+                   **kwargs) -> "AcousticSubsystem":
+        """``threat_mode`` / ``window_sec`` from ``acoustic.yaml`` unless given; ``lexicon`` = the config (or its
+        ``lexicon`` section) of the danger-word lexicon; kwargs go to ``AcousticInputs``"""
         with open(os.path.join(directory, "acoustic.yaml"), encoding="utf-8") as f:
             spec = yaml.safe_load(f) or {}
         kwargs.setdefault("window_sec", spec.get("window_sec", 30.0))
-        inputs = AcousticInputs(DangerWords.load(danger_words), threat_mode or spec.get("threat_mode", "count"),
-                                **kwargs)
+        words = words or DangerWords.load(lexicon)
+        inputs = AcousticInputs(words, threat_mode or spec.get("threat_mode", "count"), **kwargs)
         return cls(Hierarchy(directory), inputs)
 
     def observe(self, event: Event, now: float) -> None:

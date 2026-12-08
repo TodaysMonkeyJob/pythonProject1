@@ -71,6 +71,13 @@ Analysis // CVPR 2016 — дані, на яких виміряно точніс�
 [21] Jocher G., Qiu J. Ultralytics YOLO11. 2024. https://github.com/ultralytics/ultralytics — виявлення людей і
 предметів у кадрі.
 
+[22] Mohammad S. M. Word Affect Intensities // Proceedings of the 11th Language Resources and Evaluation Conference
+(LREC 2018). Miyazaki, 2018. — NRC Emotion Intensity Lexicon: інтенсивність страху й гніву слів словника небезпеки.
+
+[23] Sherman L., Neyroud P. W., Neyroud E. The Cambridge Crime Harm Index: Measuring Total Harm from Crime Based on
+Sentencing Guidelines // Policing. 2016. Vol. 10, No. 3. P. 171–183. doi:10.1093/police/paw003 — покарання,
+встановлене законом, як міра шкоди; підстава рівнів словника за класами злочинів (КК України, ст. 12).
+
 ## Покажчик формул
 
 Кожна формула документа: де вона використовується і звідки взята. «Загальновідома» — формула з будь-якого підручника

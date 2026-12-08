@@ -1,6 +1,6 @@
 # A5 (TOD-45) measurement errors of the HFS inputs — written by python -m tools.fit_uncertainty; do not edit.
 # δ in the input's units moves every membership edge by ±δ (IT2 FOU) → corridor [y_l, y_r]. docs/uncertainty.md
-generated: '2026-11-07T09:35:18+00:00'
+generated: '2026-12-08T10:00:00+00:00'
 generator: python -m tools.fit_uncertainty
 z: 1.96
 gas:
@@ -105,13 +105,13 @@ audio:
     source: 'no trained model yet (TOD-44): sound types are not evidence'
   keyword_danger:
     kind: decision
-    delta: 0.4647
-    accuracy: 0.7391
-    accuracy_lower: 0.5353
-    n: 23
+    delta: 0.4843
+    accuracy: 0.6207
+    accuracy_lower: 0.5157
+    n: 87
     source: 'data/calibration/asr_phrases.csv (sha db92533b1ec4): danger-dictionary words said vs heard by faster-whisper-base
-      on 320 synthetic TTS phrases with noise (−5 … 30 dB SNR): 17 right, 6 missed / false'
-    alternative: 'SNR ≥ 10 dB / clean only: 11 right, 1 wrong (Wilson lower bound 0.6461) — not used: no cherry-picking; few
+      on 320 synthetic TTS phrases with noise (−5 … 30 dB SNR): 54 right, 33 missed / false'
+    alternative: 'SNR ≥ 10 dB / clean only: 40 right, 7 wrong (Wilson lower bound 0.7231) — not used: no cherry-picking; few
       danger words in the set, record more'
     date: '2026-10-22'
     status: measured

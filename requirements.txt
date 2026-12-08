@@ -36,3 +36,7 @@ fastapi~=0.143
 uvicorn~=0.54
 smbus2~=0.6.1           # TOD-48 gas sensors on the Pi (I2C)
 pyserial~=3.5           # TOD-48 gas sensors on the Pi (UART / USB)
+pymorphy3~=2.0          # TOD-63 danger-word lexicon: Ukrainian forms of new entries (only the writer needs it)
+pymorphy3-dicts-uk~=2.4 # TOD-63 VESUM-based Ukrainian dictionary for pymorphy3
+lemminflect~=0.2.3      # TOD-63 English forms of new entries
+pyahocorasick~=2.3      # TOD-63 phrase lookup (Aho–Corasick)

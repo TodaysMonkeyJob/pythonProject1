@@ -15,39 +15,44 @@ from tests.test_mic_controller import SILENCE, SPEECH, drain, feed, make
 from tools.audio_bench import synthetic_model, synthetic_sounds
 
 
-# --- danger words -----------------------------------------------------------------------------------------------
+# --- danger words (since L1 / TOD-63: the graded lexicon, tests/test_lexicon.py) -----------------------------------
 
 @pytest.fixture(scope="module")
 def words():
-    return DangerWords.load()
+    return DangerWords.load({"db": None})
 
 
 def test_critical_word_gives_critical_risk(words):
     grade, matches = words.grade("Пожежа!")
-    assert grade == 1.0 and matches[0].level == "critical" and matches[0].kind == "exact"
+    assert grade == 1.0 and matches[0].level == "HH" and matches[0].kind == "word"
     audio = AudioSubsystem({}, words=words)
     assert audio.infer({"keyword_danger": grade})["level"] == "critical"
 
 
 @pytest.mark.parametrize("text, entry, kind", [
-    ("тут пожежя", "пожежа", "stem"),                    # Whisper's near miss of «пожежа»
-    ("пожежею", "пожежа", "stem"),
-    ("допоможить", "допоможіть", "stem"),
-    ("допаможіть", "допоможіть", "fuzzy"),
-    ("рятуйтее", "рятуйте", "fuzzy"),
-    ("Небезпека!", "небезпека", "exact"),
-    ("вибухнуло", "вибух", "exact"),
-    ("витік газу", "газ", "exact"),
-    ("Help me, please", "help", "exact"),
-    ("ОЙ", "ой", "exact"),
+    ("пожежею", "пожежа", "word"),                      # every inflected form of the lemma
+    ("Небезпека!", "небезпека", "word"),
+    ("вибухнуло", "вибухнути", "word"),
+    ("витік газу", "витік газ", "phrase"),
+    ("Help me, please", "help me", "phrase"),
+    ("ТІКАЙТЕ", "тікати", "word"),
 ])
-def test_close_forms_match(words, text, entry, kind):
+def test_inflected_forms_and_phrases_match(words, text, entry, kind):
     matches = words.find(text)
     assert matches and matches[0].entry == entry and matches[0].kind == kind, [m.payload() for m in matches]
 
 
+@pytest.mark.parametrize("text, entry", [("тут пожежя", "пожежа"), ("допаможіть", "допомогти"),
+                                         ("рятуйтее", "рятувати")])
+def test_asr_near_misses_match_with_fuzzy_on(text, entry):
+    fuzzy = DangerWords.load({"db": None, "fuzzy": True})
+    matches = fuzzy.find(text)
+    assert matches and matches[0].entry == entry and matches[0].kind == "fuzzy", [m.payload() for m in matches]
+    assert DangerWords.load({"db": None}).find(text) == []                   # off by default
+
+
 @pytest.mark.parametrize("text", ["газета на столі", "ще раз", "the file is fine", "добрий день", "вибори",
-                                  "fire" + "place"])
+                                  "fire" + "place", "краще ніж учора"])
 def test_ordinary_words_do_not_match(words, text):
     assert words.grade(text) == (0.0, [])
 
@@ -143,6 +148,8 @@ def test_controller_publishes_sound_type_level_and_danger_words(tmp_path):
     (speech,) = [e for e in events if e.type == "speech"]
     assert speech.payload["danger_words"]["grade"] == 1.0
     assert speech.payload["danger_words"]["matches"][0]["entry"] == "пожежа"
+    assert speech.payload["loudness_db"] > 10                                # TOD-63: dB above the background
+
     types = [e for e in events if e.type == "sound_type"]
     assert types and types[0].payload["source"] == "background" and types[0].payload["type"] == "unknown"
     assert types[0].payload["danger"] is None                                 # no model: not evidence
@@ -150,3 +157,18 @@ def test_controller_publishes_sound_type_level_and_danger_words(tmp_path):
     assert levels and max(e.payload["intensity_db"] for e in levels) > 10      # speech well above the silence
     sounds = [e for e in events if e.type == "sound"]
     assert all("relative_db" in e.payload for e in sounds)
+
+
+def test_controller_lets_shout_words_count_only_when_shouted(tmp_path):
+    """TOD-63: «Поліція!» said in an ordinary voice is no threat; shouted (≥ lexicon.shout_db above the room) it is"""
+    room = (np.random.default_rng(1).normal(size=SPEECH.size) * 300).astype(np.int16)        # ≈ -40 dBFS
+    voice = (SPEECH.astype(np.float64) / 3).astype(np.int16)                 # an ordinary voice: ≈ +17 dB over the room
+    for frames, counted in (([SPEECH] * 20, True), ([voice] * 20, False)):
+        controller, mic, clock, _ = make(sound_type_model=str(tmp_path / "none.joblib"))
+        controller.transcriber = lambda audio, sr: {"text": "Поліція!", "language": "uk"}
+        feed(controller, mic, clock, [room] * 100 + frames + [room] * 40)
+        controller.executor.shutdown(wait=True)
+        controller.sound_executor.shutdown(wait=True)
+        (speech,) = [e for e in drain(controller) if e.type == "speech"]
+        loud, words = speech.payload["loudness_db"], speech.payload["danger_words"]
+        assert (loud >= 25) is counted and (words["grade"] == 0.7) is counted, (loud, words)

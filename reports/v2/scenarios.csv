@@ -33,7 +33,7 @@ a02,audio,low,low,low,0.1341,low,0.1341,low,0.1107,low,0.1107,low,0.1107,low,0.1
 a03,audio,medium,low,medium,0.3466,medium,0.3466,low,0.1107,low,0.1107,low,0.1107,low,0.1637,medium,0.4605
 a04,audio,critical,critical,critical,0.8659,critical,0.8659,high,0.6672,high,0.6672,high,0.6672,high,0.5559,high,0.6259
 a05,audio,high,high,high,0.6500,high,0.6500,critical,0.8482,critical,0.8482,critical,0.8482,high,0.7878,high,0.7523
-a06,audio,medium,medium,medium,0.3500,medium,0.3500,high,0.7117,high,0.7117,high,0.7117,high,0.6732,high,0.7738
+a06,audio,medium,low,low,0.1341,low,0.1341,low,0.1107,low,0.1107,low,0.1107,low,0.1606,medium,0.4595
 a07,audio,high,medium,high,0.6500,high,0.6500,medium,0.3333,medium,0.3333,medium,0.3333,medium,0.3333,high,0.5788
 a08,audio,medium,low,medium,0.3500,medium,0.3500,low,0.1107,low,0.1107,low,0.1107,low,0.1107,medium,0.4456
 a09,audio,low,medium,low,0.1341,low,0.1341,medium,0.3333,medium,0.3333,medium,0.3333,medium,0.3333,high,0.5788
@@ -47,5 +47,5 @@ x04,combined,low,low,low,0.1341,low,0.1341,low,0.1107,low,0.1107,low,0.1107,medi
 x05,combined,high,high,high,0.6540,high,0.6540,high,0.6729,high,0.6729,high,0.6729,high,0.6678,high,0.6902
 x06,combined,critical,critical,critical,0.8659,critical,0.8659,critical,0.8887,critical,0.8887,critical,0.8887,critical,0.8842,critical,0.8713
 x07,combined,medium,medium,medium,0.3495,medium,0.3495,medium,0.4050,medium,0.4050,medium,0.4050,medium,0.4413,medium,0.4737
-x08,combined,high,high,high,0.6500,high,0.6500,critical,0.8720,critical,0.8720,critical,0.8720,critical,0.8858,critical,0.8877
+x08,combined,high,high,high,0.6500,high,0.6500,high,0.6707,medium,0.4491,high,0.6707,high,0.6677,high,0.6900
 x09,combined,critical,critical,critical,0.8659,critical,0.8659,critical,0.8893,critical,0.8893,critical,0.8893,critical,0.8893,critical,0.8893

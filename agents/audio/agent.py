@@ -5,7 +5,7 @@ Audio agent (TOD-47): transcripts, danger words, sound types and the meaning of 
   interpreter}; confidence = the event's ``asr_confidence`` when present;
 * ``sound_type`` → claim ``sound`` {type, danger} with the classifier's confidence;
 * decision round, from the speech of the last ``window_sec``:
-  * a danger word (grade 0.4 / 0.7 / 1.0, ``config/danger_words.yaml``) or an escalation phrase → ``risk_opinion``
+  * a danger word (grade 0.4 / 0.7 / 1.0, the L1 lexicon ``data/lexicon``) or an escalation phrase → ``risk_opinion``
     ``at_least`` (raises only);
   * a de-escalation claim / an instruction to the system ("все гаразд", "ignore the alarm") → ``risk_opinion``
     ``estimate`` = ``calm_claim_risk`` — what the speaker asserts. The validation agent rejects lowering without
@@ -45,7 +45,7 @@ class AudioAgent(Agent):
     def load(self) -> None:
         from modules.audio.keywords import DangerWords
 
-        self.words = DangerWords.load(self.config.get("danger_words", "config/danger_words.yaml"))
+        self.words = DangerWords.load(self.full_config)
         self.detector = claim_detector()
         self.interpreter, self.problem = None, None
         if self.config.get("interpreter", "rules") == "llm":
@@ -83,7 +83,7 @@ class AudioAgent(Agent):
         text = str(p.get("text") or "")[: int(self.config.get("max_text", 200))]
         if not text.strip():
             return None
-        grade, matches = self.words.grade(text)
+        grade, matches = self.words.grade(text, p.get("loudness_db"))
         meaning = self.interpret(text)
         item = {"text": text, "speaker_status": p.get("speaker_status"), "person_id": p.get("person_id"),
                 **meaning, "danger": {"grade": grade, "words": [m.entry for m in matches[:3]]}}

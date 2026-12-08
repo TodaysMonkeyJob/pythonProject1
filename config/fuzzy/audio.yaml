@@ -5,7 +5,7 @@
 #   intensity          low (низька) · medium (середня) · high (висока) — dB above this microphone's background
 #   sound_type_danger  safe (безпечний) · suspicious (підозрілий) · dangerous (небезпечний) — config/audio_types.yaml
 #   keyword_danger     none (немає) · alarming (тривожні) · dangerous (небезпечні) · critical (критичні)
-#                      — config/danger_words.yaml
+#                      — L1 danger-word lexicon (data/lexicon; levels L, M / H / HH → lexicon.v1_grades)
 #   speaker_unknown    known (відомий) · uncertain (невизначений) · unknown (невідомий) — speaker identification
 #
 # Complete rule table (3 × 3 × 4 × 3 = 108 rules, A<intensity><type><keywords><speaker> = term indices) of
@@ -44,7 +44,7 @@ variables:
   keyword_danger:                  # highest grade of the danger words heard (0.4 alarming, 0.7 dangerous, 1 critical)
     universe: [0, 1, 0.005]
     source:
-      universe: {kind: requirement, text: "highest grade of the danger words heard 0..1 (config/danger_words.yaml)"}
+      universe: {kind: requirement, text: "highest grade of the danger words heard 0..1 (L1 lexicon data/lexicon, lexicon.v1_grades)"}
       terms: {kind: requirement, text: "term peaks = the dictionary grades alarming 0.4 / dangerous 0.7 / critical 1.0 (supervisor's graded dictionary, TOD-44)"}
     default: 0
     terms:
@@ -73,7 +73,7 @@ variables:
       high: [tri, 0.4, 0.65, 0.9]
       critical: [trap, 0.625, 0.875, 1, 1]
 
-maps:                              # sound types → danger live in config/audio_types.yaml, words in config/danger_words.yaml
+maps:                              # sound types → danger live in config/audio_types.yaml, words in the L1 lexicon data/lexicon
   speaker_unknown: {known: 0.0, uncertain: 0.5, unknown: 1.0}
 
 rules:
