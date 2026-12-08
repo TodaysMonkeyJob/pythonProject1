@@ -39,6 +39,8 @@ parameters:
   audio.mic.background_percentile: {kind: expert, text: "20th percentile of the per-second levels: the quiet part of the room, robust to speech and short events"}
   audio.mic.background_window_sec: {kind: expert, text: "5 min: follows a fan switched on, ignores a conversation"}
   audio.mic.intensity_smooth_sec: {kind: expert, text: "2 s smoothing: one word does not make a room loud"}
+  audio.mic.asr_target_dbfs: {kind: measured, text: "TOD-66: synthetic Ukrainian speech at −50 … −65 dBFS gave empty or invented English text from local Whisper base, the same audio raised to −20 dBFS was recognised (−20 … −40 dBFS recognised as is)"}
+  audio.mic.no_signal_sec: {kind: design, text: "TOD-66: a microphone delivers a frame every 30 ms; 10 s without any is a dead stream, not a pause"}
   audio.mic.burst_min_db: {kind: expert, text: "+10 dB above the background = a sound clearly above the room (the medium intensity term)"}
   vision.motion_background_sec: {kind: measured, text: "20 s background adaptation, tuned on the camera benchmark clips (tools/camera_bench.py, reports/camera_bench/)"}
   vision.motion_illumination_k: {kind: measured, text: "6 × the frame-to-frame jitter: no light switch reported as motion on the benchmark (4.2 % → 0 %)"}

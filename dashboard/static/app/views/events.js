@@ -31,7 +31,10 @@ export function describe(ev) {
   switch (ev.type) {
     case "llm_status": return p.status === "ok" ? "GPT знову доступний"
       : `GPT недоступний: ${LLM_PROBLEM[p.status] || p.status}${p.http_status ? ` (HTTP ${p.http_status})` : ""}`;
-    case "alert": return `тривога: ${p.reason || ""} ${p.gas || p.module || ""}`.trim();
+    case "alert":
+      if (p.reason === "module_error") return `модуль ${p.module} впав: ${p.error || ""}${p.hint ? ` — ${p.hint}` : ""}`;
+      if (p.reason === "module_restarted") return `модуль ${p.module} перезапущено (${p.cause || ""}, раз ${p.restarts ?? "?"})`;
+      return `тривога: ${p.reason || ""} ${p.gas || p.module || ""}`.trim();
     case "location_state_changed": return `${STATE_LABEL[p.from] || p.from} → ${STATE_LABEL[p.to] || p.to}: ${p.reason || ""}`;
     case "llm_decision": return `${p.source === "fuzzy_only" ? "без GPT" : "GPT"}: ${LEVEL[p.risk_level_final || p.risk_level] || ""} — ${p.summary || ""}`;
     case "escalation_review": return `GPT бачить вищий ризик (${LEVEL[p.risk_level_llm] || p.risk_level_llm}) — потрібне рішення оператора`;

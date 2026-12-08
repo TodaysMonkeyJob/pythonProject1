@@ -11,6 +11,7 @@ import argparse
 from core.config import load_config
 from core.mode import resolve
 from core.orchestrator import Orchestrator
+from core.requirements_check import check as check_requirements
 from system_setup.logger_setup import init_logger, set_logger_params
 
 
@@ -25,6 +26,7 @@ def main() -> None:
     args = parser.parse_args()
 
     set_logger_params(init_logger(), log_level=args.log_level, no_log_file=True)
+    check_requirements()                          # TOD-66: missing packages are named at start, not a silent crash
     config = resolve(load_config(args.config, env_file=args.env), cli=args.mode)   # TOD-52: start-up precedence
     specs = Orchestrator.module_specs(config)
     if args.only:

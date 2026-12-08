@@ -291,6 +291,9 @@ audio:
     sound_types: config/audio_types.yaml        # types and their danger
     sound_type_model: models/sound_types.joblib # python -m tools.train_sound_types --data <dir>/<type>/*.wav;
                             # absent → every sound is "unknown" with danger null (not evidence)
+    asr_target_dbfs: -20    # TOD-66: quiet speech is raised to this level before Whisper (a laptop microphone records
+    asr_max_gain_db: 40     # speech at −50 … −65 dBFS, local Whisper then hears nothing); never lowered, ≤ this gain
+    no_signal_sec: 10       # no audio frames this long → device_health no_signal («звук: немає сигналу»)
     denoise: false          # soft Wiener mask from the noise profile before Whisper
     denoise_min_gain: 0.1
   recorder:                 # legacy speech_to_text_whisper.AudioToTextRecorder (modules/audio:run)
@@ -369,7 +372,7 @@ hfs:                        # A1 (TOD-41): hierarchical fuzzy system — rule ba
   uncertainty: config/uncertainty.yaml   # python -m tools.fit_uncertainty (sources + dates of every δ)
   health:                   # device_health checks that exclude a device (offline is always excluded)
     exclude: [no_frames, frozen_frame, lens_covered, stuck_silence, wrong_sample_rate, sensor_error, flat_readings,
-              out_of_range]
+              out_of_range, no_signal, open_failed]
   min_delta: 0.05           # overall risk / corridor width change that is published even without a level change
   keepalive_sec: 30         # … and every this long anyway
   gas:                      # A2 (TOD-42): substances as c / c_crit — periods and sensors: docs/sensors.md

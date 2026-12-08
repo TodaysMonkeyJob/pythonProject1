@@ -494,6 +494,14 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   «поліція», «ніж», «кров», «швидка», «лікар», "police" … count only when the fragment is ≥ `lexicon.shout_db`
   (25) dB above the background: the mic controller adds `loudness_db` to every `speech` event (90th percentile of
   30 ms frames), `DangerWords.grade / threat(text, …, loudness_db)`; V2 acoustic falls back to `audio_level`.
+- B1 (TOD-66) sound module fixes (`docs/audio.md` "Troubleshooting"): every speech segment is raised to
+  `audio.mic.asr_target_dbfs` (−20, ≤ `asr_max_gain_db` 40) before Whisper (`mic_controller.normalise_gain`; a laptop
+  mic gave −50 … −65 dBFS speech → empty / English text); `no_signal_sec` without frames → `device_health`
+  `no_signal`, open failure → `open_failed` (log + Devices page + `hfs.health.exclude`); mic heartbeat carries
+  `signal`, `loudness_db`, `last_text` (Devices page). `BaseModule.run` publishes a `module_error` alert (exception,
+  where, hint for a missing package) before the process exits; `core/requirements_check.py` (called by `main.py`)
+  names the requirements the interpreter lacks; the lexicon matches phrases without pyahocorasick (slower fallback).
+  `tests/test_audio_e2e.py` (real Whisper: `AUDIO_E2E_WHISPER=1`).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

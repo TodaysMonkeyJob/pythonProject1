@@ -123,15 +123,41 @@ class BaseModule:
             self.location_id = event.payload["location_id"]
 
     def run(self) -> None:
-        """Main loop: setup → (heartbeat, control, step)* → teardown."""
+        """Main loop: setup → (heartbeat, control, step)* → teardown. An exception is logged with its cause and
+        published as a ``module_error`` alert (dashboard, events.jsonl) before the process exits — the orchestrator
+        restarts the module; never a silent failure (TOD-66)."""
         self.running = True
-        self.setup()
         try:
-            while self.running:
-                self.heartbeat()
-                self.poll_control()
-                if not self.running:
-                    break
-                self.step()
-        finally:
-            self.teardown()
+            self.setup()
+            try:
+                while self.running:
+                    self.heartbeat()
+                    self.poll_control()
+                    if not self.running:
+                        break
+                    self.step()
+            finally:
+                self.teardown()
+        except Exception as e:
+            self.report_crash(e)
+            raise
+
+    def report_crash(self, error: BaseException) -> None:
+        import sys
+        import traceback
+
+        where = traceback.extract_tb(error.__traceback__)[-1] if error.__traceback__ else None
+        text = f"{type(error).__name__}: {error}"
+        hint = None
+        if isinstance(error, ModuleNotFoundError):
+            hint = (f"пакет {error.name!r} не встановлено в {sys.executable}: "
+                    f"pip install -r requirements.txt цим інтерпретатором")
+        logger.error(f"{self.name} crashed: {text}" + (f" ({hint})" if hint else "") + "\n" + traceback.format_exc())
+        try:
+            self.publish(make_event("system", "alert", {
+                "reason": "module_error", "module": self.name, "error": text[:300],
+                "where": f"{where.filename.rsplit('/', 1)[-1]}:{where.lineno}" if where else None,
+                **({"hint": hint} if hint else {})}, severity="warning", device_id=self.device_id,
+                location_id=self.location_id))
+        except Exception:                       # the bus itself is gone: the log line above is all we can do
+            pass
