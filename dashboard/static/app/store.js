@@ -48,7 +48,9 @@ export async function loadLocations() {
 }
 export async function loadDevices() {
   const j = await get("/api/devices");
-  store.devices = j.devices; store.nodeUrl = j.node_url;
+  // TOD-67: archived devices only on the Devices page; deleted ones only name their history
+  store.allDevices = j.devices; store.devices = j.devices.filter((d) => !d.archived);
+  store.removedDevices = j.removed || []; store.nodeUrl = j.node_url;
   emit("devices");
 }
 export async function loadPersons() {

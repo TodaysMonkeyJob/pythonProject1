@@ -81,6 +81,12 @@ class HierarchicalFuzzySystem:
         if event.type in ("device_offline", "device_online", "device_health"):
             self._health(event)
             return
+        if event.type == "device_removed" or (event.type == "device_updated" and event.payload.get("archived")):
+            device = event.payload.get("device_id") or event.device_id     # TOD-67: deleted / archived device
+            for subsystem in self.subsystems.values():
+                subsystem.forget_device(device)
+            self.excluded.pop(device, None)
+            return
         if event.device_id in self.excluded:
             return                                   # an excluded device's evidence does not count
         for subsystem in self.subsystems.values():

@@ -509,7 +509,8 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
         heartbeat = state.heartbeats.get(module) or (state.heartbeats.get("gas") if device["kind"] == "gas" else None)
         alive = bool(heartbeat) and time.time() - heartbeat["at"] <= HEARTBEAT_ALIVE_SEC
         return {**{k: device[k] for k in ("device_id", "node_id", "kind", "transport", "name", "location_id",
-                                          "enabled", "status", "last_seen")},
+                                          "enabled", "status", "last_seen", "created_at", "archived")},
+                "replaces": device["info"].get("replaces"), "replaced_by": device["info"].get("replaced_by"),
                 "running": alive, "fps": (heartbeat or {}).get("frame_fps"),
                 "mic_state": (heartbeat or {}).get("mic_state"),
                 **({"sound": {k: heartbeat.get(k) for k in ("signal", "signal_error", "loudness_db", "last_text",
@@ -522,7 +523,16 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
         from core.tls import lan_ip
 
         port = config.get("network", {}).get("node_port", 8443)
-        return {"devices": [device_json(d) for d in reg.list_devices()], "locations": reg.list_locations(),
+        out = []
+        for device in reg.list_devices(include_archived=True):
+            item = device_json(device)
+            if not device["archived"]:              # TOD-67: an old device this one probably replaced
+                item["replace_candidates"] = [{"device_id": c["device_id"], "name": c["name"],
+                                               "location_id": c["location_id"], "last_seen": c["last_seen"],
+                                               "archived": c["archived"]}
+                                              for c in reg.replacement_candidates(device["device_id"])]
+            out.append(item)
+        return {"devices": out, "locations": reg.list_locations(), "removed": reg.removed()[:100],
                 "node_url": f"https://{lan_ip()}:{port}/node" if port else None}
 
     @app.patch("/api/devices/{device_id}", dependencies=[Depends(auth)])
@@ -535,6 +545,51 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
             raise HTTPException(404, "unknown device") from e
         except ValueError as e:
             raise HTTPException(422, str(e)) from e
+
+    # --- TOD-67: delete, archive, replace (admin) ---------------------------------------------------------------
+
+    def device_call(fn, *args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except KeyError as e:
+            raise HTTPException(404, "unknown device") from e
+        except ValueError as e:
+            raise HTTPException(409, str(e)) from e
+
+    @app.delete("/api/devices/{device_id}", dependencies=[Depends(auth), Depends(admin)])
+    def api_device_delete(device_id: str, request: Request):
+        """Deletes a device that is not connected; history keeps its name (``removed`` of /api/devices)."""
+        return device_json(device_call(devices().delete, device_id, by=user_of(request)))
+
+    @app.post("/api/devices/{device_id}/archive", dependencies=[Depends(auth), Depends(admin)])
+    def api_device_archive(device_id: str, archived: Annotated[bool, Body(embed=True)] = True):
+        return device_json(device_call(devices().archive, device_id, archived))
+
+    @app.post("/api/devices/{device_id}/replace", dependencies=[Depends(auth), Depends(admin)])
+    def api_device_replace(device_id: str, request: Request, old_id: Annotated[str, Body()],
+                           calibration: Annotated[bool, Body()] = True,
+                           old: Annotated[str, Body()] = "archive"):
+        """``device_id`` takes the place of ``old_id``: location, enabled, optionally the calibration; the old one
+        is archived or deleted."""
+        new, previous = device_call(devices().replace, device_id, old_id, by=user_of(request), old_action=old)
+        copied = None
+        if calibration:
+            copied = transfer_calibration(previous, new)
+        return {"device": device_json(new), "old": {"device_id": old_id, "action": old},
+                "calibration": copied}
+
+    def transfer_calibration(old: Dict[str, Any], new: Dict[str, Any]) -> Optional[str]:
+        """:return: the new device's calibration uid when the old one had a stored calibration"""
+        from core.sensor_calibration import CalibrationStore, device_uid
+
+        store = CalibrationStore.from_config(config)
+        record = store.load(device_uid(old["kind"], old["device_id"]))
+        if record is None:
+            return None
+        uid = device_uid(new["kind"], new["device_id"])
+        store.save(uid, new["kind"], new["device_id"], record["values"], f"transferred from {old['device_id']}",
+                   environment=record.get("environment"), by="dashboard (replace)")
+        return uid
 
     # --- locations + notifications (F12) -------------------------------------------------------------------------
 
@@ -645,7 +700,12 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
     def api_trust():
         from modules.trust.registry import read_channels
 
-        return {"channels": read_channels(trust_db())}
+        channels = read_channels(trust_db())
+        if state.devices is not None:               # TOD-67: deleted / archived devices are not listed
+            active = state.devices.active_ids()
+            channels = [c for c in channels if not str(c.get("device_id") or "").startswith(("camera-", "mic-", "gas-"))
+                        or c["device_id"] in active]
+        return {"channels": channels}
 
     @app.get("/api/trust/history", dependencies=[Depends(auth)])
     def api_trust_history(channel_id: str, limit: int = 500):
@@ -710,13 +770,20 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
 
     @app.get("/api/calibration", dependencies=[Depends(auth)])
     def api_calibration(request: Request):
-        devices = {d["device_id"]: d for d in (state.devices.list() if state.devices is not None else [])}
+        devices = {d["device_id"]: d for d in (state.devices.list_devices(include_archived=True)
+                                               if state.devices is not None else [])}
         rows = []
         for device_id, status_ in sorted(state.calibration.items()):
+            if state.devices is not None and (device_id not in devices or devices[device_id]["archived"]):
+                continue                            # TOD-67: deleted / archived devices are not listed
             device = devices.get(device_id) or {}
             rows.append({**status_, "name": device.get("name") or device_id,
                          "location_id": device.get("location_id") or status_.get("location_id")})
-        return {"devices": rows, "records": calibration_store.records(), "role": getattr(request.state, "role", None)}
+        records = calibration_store.records()
+        if state.devices is not None:
+            active = state.devices.active_ids()
+            records = [r for r in records if not r.get("device_id") or r["device_id"] in active]
+        return {"devices": rows, "records": records, "role": getattr(request.state, "role", None)}
 
     def calibration_targets(body: Dict[str, Any]) -> List[str]:
         if body.get("device_id"):
@@ -725,7 +792,7 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
         if location:
             ids = [d for d, s in state.calibration.items() if s.get("location_id") == location]
             if state.devices is not None:
-                ids += [d["device_id"] for d in state.devices.list() if d.get("location_id") == location
+                ids += [d["device_id"] for d in state.devices.list_devices() if d.get("location_id") == location
                         and d["device_id"] in state.calibration]
             return sorted(set(ids))
         raise HTTPException(400, "device_id or location_id required")
