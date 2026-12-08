@@ -82,8 +82,11 @@ export async function resolveEscalation(reviewId, accepted, extra = {}) {
 export const escalationResolution = (reviewId) =>
   store.events.find((e) => e.type === "escalation_resolved" && e.payload.review_id === reviewId) || null;
 export async function sendTrustFeedback(body) { const r = await api("POST", "/api/trust/feedback", body); setTimeout(loadTrust, 1500); return r; }
-// The weakest channel of a device (tile indicator): {tau, h, explanation} or null
+// Tile indicator {tau, h, explanation} or null. TOD-68: device trust (accuracy × calibration × health, every mode);
+// the weakest channel of the multiagent trust registry only when there is no device trust
 export function deviceTrust(deviceId) {
+  const device = (store.allDevices || store.devices).find((d) => d.device_id === deviceId);
+  if (device && device.trust) return { tau: device.trust.value, h: device.trust.health.value, explanation: device.trust.text };
   const rows = store.trust.filter((c) => c.device_id === deviceId);
   if (!rows.length) return null;
   return rows.reduce((a, b) => (b.tau < a.tau ? b : a));

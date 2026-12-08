@@ -6,7 +6,8 @@ import { dialog, h, toast } from "../ui.js";
 
 const SOURCE = { stored: "збережена", factory: "заводська", new: "нова" };
 const DOT = { ready: "on", factory: "on", warming_up: "st-attention", checking: "st-attention", needs_check: "st-danger",
-              calibrating: "st-attention", uncalibrated: "st-danger" };
+              calibrating: "st-attention", uncalibrated: "st-danger",
+              calibrated: "on", expired: "st-danger", invalid: "st-danger", missing: "st-danger" };   // TOD-68: stored
 const guard = (fn) => async (...args) => { try { await fn(...args); } catch (e) { alert(e.message); } };
 
 function age(days) {
@@ -43,7 +44,8 @@ function row(device, record) {
     h("span", { title: `${device.device_id} · ${device.uid}` }, device.name),
     h("span", { class: device.status === "needs_check" ? "gas-crit" : "" }, device.text || device.status),
     h("span", { class: "muted" }, [SOURCE[device.source] || device.source, device.date ? device.date.slice(0, 10) : null,
-      age(device.age_days), device.ready_after_sec !== undefined ? `готово за ${device.ready_after_sec} с` : null]
+      age(device.age_days), device.ready_after_sec !== undefined ? `готово за ${device.ready_after_sec} с` : null,
+      device.stored_only ? "модуль не працює — збережений стан" : null]
       .filter(Boolean).join(" · ")),
     h("span", { class: "muted small", title: check ? check.detail : "" },
       check ? `перевірка ${check.ok ? "✓" : "✗"} ${(check.at || "").slice(11, 16)}` : ""),
