@@ -178,7 +178,7 @@ def assign_faces(persons: Sequence[Dict[str, Any]], faces: np.ndarray,
 class FaceDatabase:
     """
     In-memory gallery: one averaged embedding per name, optionally an .npz file (names, embeddings, counts).
-    Used by ``tools/eval_faces.py`` and to import the legacy pre-registry ``faces.npz`` (``legacy_faces``).
+    Used by ``tools/eval_faces.py``.
     """
 
     def __init__(self, path: Optional[str] = None):
@@ -457,17 +457,8 @@ class IdentityEngine:
 
 
 def open_registry(cfg: Dict[str, Any], publish=None) -> IdentityRegistry:
-    """
-    The identity registry configured in the ``identity`` section; imports a legacy ``faces.npz`` / unknown folders
-    the first time (empty registry).
-    """
-    registry = registry_from_config(cfg, publish)
-    if not registry.persons and cfg.get("legacy_db_path") and os.path.isfile(cfg["legacy_db_path"]):
-        from modules.vision.legacy_faces import migrate
-
-        report = migrate(registry, cfg["legacy_db_path"], cfg.get("legacy_unknown_dir"))
-        logger.warning(f"Imported the legacy face database into {registry.path}: {report}")
-    return registry
+    """The identity registry configured in the ``identity`` section."""
+    return registry_from_config(cfg, publish)
 
 
 class IdentityRecognizer(SharedFrameConsumer):

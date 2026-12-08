@@ -10,7 +10,7 @@ from core.events import make_event
 from modules.audio.attribution import iso
 from modules.envelope import RiskEnvelope
 from modules.envelope.fuzzy_corridor import GRID, bounds, centroid, corridor_set, decide, llm_set
-from modules.envelope.suggestions import RuleSuggestionStore
+from modules.rules.suggestions import RuleSuggestionStore
 from modules.llm.calibration import DEFAULT_PARAMS
 from modules.trust import TrustScorer
 
