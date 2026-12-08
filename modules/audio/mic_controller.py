@@ -478,12 +478,26 @@ class MicController(BaseModule):
                                  "relative_db": round(float(relative_db), 1),
                                  "ms": round((time.perf_counter() - started) * 1000, 1)})
 
-    def _danger_words(self, text: str) -> Dict[str, Any]:
+    def _loudness(self, segment: np.ndarray, start: float, end: float) -> Optional[float]:
+        """:return: how loud a piece of speech was: the 90th percentile of its 30 ms frame levels, dB above this
+        microphone's background (None before the background is known) — a shout makes shout-only words count"""
+        if self.background.background is None:
+            return None
+        piece = segment[int(max(0.0, start) * self.sample_rate):int(max(start, end) * self.sample_rate)]
+        if piece.size == 0:
+            piece = segment
+        step = max(1, int(0.03 * self.sample_rate))
+        levels = sorted(rms_dbfs(piece[i:i + step]) for i in range(0, max(1, piece.size - step + 1), step))
+        if not levels:
+            return None
+        return self.background.relative(levels[min(len(levels) - 1, int(0.9 * len(levels)))])
+
+    def _danger_words(self, text: str, loudness_db: Optional[float] = None) -> Dict[str, Any]:
         if self.danger_words is None:
             from modules.audio.keywords import DangerWords
 
             self.danger_words = DangerWords.load(self.config)
-        grade, matches = self.danger_words.grade(text)
+        grade, matches = self.danger_words.grade(text, loudness_db)
         return {"grade": grade, "matches": [m.payload() for m in matches[:3]]}
 
     def _update_state(self, loud: bool, speech: bool, db: Optional[float] = None) -> None:
@@ -563,6 +577,7 @@ class MicController(BaseModule):
             logger.warning(f"Whisper is {self.transcriptions - number} segments behind: "
                            f"skipping a {duration} s segment")
             return
+        raw = segment                               # TOD-63: loudness of what was said, before any denoising
         if self.cfg.get("denoise"):                 # A4: soft Wiener mask from the noise stage (off by default)
             from modules.audio.noise_stage import wiener_denoise
 
@@ -593,7 +608,10 @@ class MicController(BaseModule):
                        "start": iso(chunk_start + piece.start), "end": iso(chunk_start + piece.end)}
             if piece.confidence is not None:
                 payload["asr_confidence"] = piece.confidence
-            payload["danger_words"] = self._danger_words(piece.text)       # A4: graded danger words
+            loudness = self._loudness(raw, piece.start, piece.end)
+            if loudness is not None:
+                payload["loudness_db"] = loudness                           # TOD-63: dB above the background
+            payload["danger_words"] = self._danger_words(piece.text, loudness)    # A4: graded danger words
             if piece.overlap:
                 payload["speaker_overlap"] = True
             if diarization is not None:

@@ -1,0 +1,471 @@
+lang,word,shout_only,categories,phrases
+en,about,0,explosion,about to blow
+en,active,0,armed_attack,active shooter
+en,aggressive,0,attack_on_staff,aggressive patient
+en,air,0,"air_raid_sign, firefighter_distress, shelling",air raid; low air alarm; out of air; air strike
+en,alive,0,murder_threat,you won't leave alive
+en,alone,0,violence,leave me alone
+en,ambulance,1,help_call,call an ambulance
+en,arm,0,"medical_urgent, weapon",broken arm; he is armed; she is armed
+en,arrest,0,medical_critical,cardiac arrest
+en,asthma,0,medical_urgent,asthma attack
+en,away,0,flight,run away
+en,badly,0,medical_urgent,badly hurt
+en,bag,0,explosive_device,suspicious bag; unattended bag
+en,battery,0,medical_urgent,swallowed a battery
+en,bit,0,animal_attack,dog bit
+en,bite,0,animal_attack,bitten by a dog; snake bite
+en,bleach,0,gas_release,drank bleach
+en,blood,1,life_support,blood pressure is dropping
+en,blow,0,explosion,about to blow; blow up
+en,blue,0,"life_support, medical_critical",code blue; turned blue
+en,brass,0,weapon,brass knuckles
+en,break,0,burglary,break in; breaking the door; someone is breaking in
+en,breathe,0,"medical_critical, medical_urgent",can't breathe; i can't breathe properly
+en,breathing,0,"life_support, medical_critical",patient is not breathing; not breathing
+en,broke,0,"burglary, medical_urgent",broke the lock; broke the window; someone broke in; broke his leg
+en,broken,0,medical_urgent,broken arm
+en,building,0,"air_raid_sign, collapse, fire, flight",evacuate the building; building collapsed; building is on fire; leave the building
+en,can't,0,"medical_critical, medical_urgent, missing_person",can't breathe; can't get up; fell and can't get up; i can't breathe properly
+en,car,1,"fire, kidnapping, road_accident",car is on fire; dragged into a car; car accident; car crash
+en,carbon,0,gas_release,carbon monoxide
+en,cardiac,0,medical_critical,cardiac arrest
+en,catch,0,"fire, workplace_accident",the heater caught fire; caught in the machine
+en,cave,0,collapse,cave in; the roof caved in
+en,ceiling,0,collapse,ceiling fell
+en,chemical,0,gas_release,chemical leak; chemical spill
+en,chest,0,medical_urgent,chest pain; my chest hurts
+en,child,0,"kidnapping, missing_person",took my child; lost child; my child is missing
+en,circuit,0,electric,short circuit
+en,cluster,0,shelling,cluster bomb
+en,cocktail,0,armed_attack,molotov cocktail
+en,code,0,life_support,code blue
+en,come,0,missing_person,never came home
+en,coming,0,firefighter_distress,roof is coming down
+en,consciousness,0,medical_critical,lost consciousness
+en,contact,0,firefighter_distress,lost contact with the crew
+en,cover,0,"air_raid_sign, flight",take cover; take cover now
+en,crew,0,firefighter_distress,lost contact with the crew
+en,cut,0,"medical_urgent, self_harm",cut himself with a knife; cutting herself
+en,department,0,fire,call the fire department
+en,detergent,0,gas_release,swallowed detergent
+en,doctor,1,"attack_on_staff, help_call",attacked the doctor; get a doctor
+en,dog,0,animal_attack,bitten by a dog; dog attack; dog bit; pack of dogs
+en,domestic,0,domestic_violence,domestic violence
+en,don't,0,"robbery, self_harm, violence",don't move; don't want to live; don't touch me
+en,door,0,burglary,breaking the door
+en,drag,0,kidnapping,dragged into a car
+en,drink,0,"domestic_violence, gas_release, road_accident",he's drunk and violent; drank bleach; drunk driver
+en,driver,0,road_accident,drunk driver; the driver fled
+en,drone,0,shelling,drone strike
+en,drop,0,"life_support, weapon",blood pressure is dropping; sats are dropping; drop the gun; drop the knife
+en,electric,0,electric,electric shock
+en,electrical,0,fire,electrical fire
+en,end,0,self_harm,end my life
+en,everyone,0,"air_raid_sign, flight",everyone out; everyone get down
+en,fail,0,life_support,generator failed
+en,failure,0,life_support,ventilator failure
+en,fall,0,"collapse, public_hazard",the rack is falling; falling icicles; tree is falling
+en,fell,0,"collapse, medical_critical, medical_urgent, workplace_accident",ceiling fell; the wall fell; fell and can't get up; fell from the roof
+en,find,0,"missing_person, threat",can't find my kid; i'll find you
+en,finger,0,workplace_accident,lost a finger
+en,firefighter,1,firefighter_distress,firefighter down; firefighter trapped
+en,floor,0,robbery,get on the floor
+en,follow,0,intruder_sign,i'm being followed; someone is following me
+en,forklift,0,workplace_accident,forklift hit
+en,full,0,fire_sign,full of smoke
+en,generator,0,life_support,generator failed
+en,give,0,robbery,give me the money; give me your money
+en,going,0,explosion,it's going to explode
+en,grab,0,armed_attack,grabbed the officer's gun
+en,guard,1,attack_on_staff,punched the guard
+en,hallway,0,violence,fight in the hallway
+en,hand,0,robbery,hands up
+en,hang,0,self_harm,hanged himself; hang myself
+en,harm,0,self_harm,harming himself
+en,he's,0,"armed_attack, domestic_violence, medical_critical, violence",he's shooting; he's drunk and violent; he's not moving; he's hitting me
+en,head,0,medical_urgent,hit his head
+en,heart,0,medical_critical,heart attack; heart stopped
+en,heater,0,fire,the heater caught fire
+en,heavily,0,medical_critical,bleeding heavily
+en,height,0,workplace_accident,fell from height
+en,herself,0,self_harm,cutting herself
+en,him,0,medical_critical,the load fell on him
+en,himself,0,"medical_urgent, self_harm",cut himself with a knife; hanged himself; harming himself
+en,hit,0,"attack_on_staff, domestic_violence, medical_urgent, road_accident, violence, workplace_accident",hit the teacher; hitting the kids; my husband hits me; hit his head
+en,hold,0,"kidnapping, robbery",i'm being held; hold up
+en,home,0,missing_person,never came home
+en,house,0,"burglary, fire",someone is in the house; house is burning; the house is on fire
+en,hurt,0,"danger_generic, medical_urgent",people are hurt; badly hurt; my chest hurts
+en,husband,0,domestic_violence,my husband hits me
+en,i'll,0,"murder_threat, threat",i'll shoot you; i'll stab you; i'll find you
+en,i'm,0,"flight, intruder_sign, kidnapping",i'm scared; i'm being followed; i'm being held
+en,icicles,0,public_hazard,falling icicles
+en,icu,0,life_support,power outage in the icu
+en,incoming,0,shelling,incoming missile
+en,it's,0,"danger_generic, explosion",it's not safe; it's going to explode
+en,jump,0,self_harm,jump off; jump off the roof
+en,kid,0,"domestic_violence, missing_person, violence",hitting the kids; can't find my kid; they are beating a kid
+en,kitchen,0,fire,kitchen fire
+en,knuckle,0,weapon,brass knuckles
+en,ladder,0,medical_urgent,fell off the ladder
+en,leave,0,"flight, murder_threat, violence",leave the building; you won't leave alive; leave me alone
+en,leg,0,medical_urgent,broke his leg
+en,let,0,violence,let me go
+en,lie,0,road_accident,lying in the road
+en,life,0,self_harm,end my life
+en,like,0,"fire_sign, gas_release, gas_sign",smells like smoke; smells like chlorine; smells like gas
+en,line,0,public_hazard,downed power line; power line down
+en,live,0,"electric, self_harm",live wire; don't want to live
+en,load,0,medical_critical,the load fell on him
+en,lock,0,"burglary, kidnapping",broke the lock; picking the lock; locked me in
+en,lose,0,"firefighter_distress, medical_critical, missing_person, workplace_accident",lost contact with the crew; lost consciousness; lost child; lost a finger
+en,low,0,firefighter_distress,low air alarm
+en,machine,0,"weapon, workplace_accident",machine gun; caught in the machine
+en,manhole,0,public_hazard,open manhole
+en,mask,0,gas_release,gas mask
+en,molotov,0,armed_attack,molotov cocktail
+en,money,0,robbery,give me the money; give me your money
+en,monoxide,0,gas_release,carbon monoxide
+en,move,0,robbery,don't move
+en,moving,0,medical_critical,he's not moving; she's not moving
+en,myself,0,self_harm,hang myself; kill myself
+en,need,0,help_call,we need help
+en,neighbour,0,domestic_violence,the neighbours are fighting
+en,never,0,missing_person,never came home
+en,nurse,1,"attack_on_staff, threat",attacked the nurse; threatening the nurse
+en,object,0,explosive_device,suspicious object
+en,officer,0,attack_on_staff,assaulted an officer
+en,officer's,0,armed_attack,grabbed the officer's gun
+en,open,0,"armed_attack, gas_sign, public_hazard",opened fire; open the windows; open manhole
+en,outage,0,life_support,power outage in the icu
+en,outside,0,intruder_sign,someone outside
+en,over,0,road_accident,run over
+en,oxygen,1,life_support,no oxygen; oxygen ran out
+en,pack,0,animal_attack,pack of dogs
+en,package,0,explosive_device,suspicious package
+en,pain,0,medical_urgent,chest pain
+en,pallet,0,workplace_accident,pallet fell
+en,pass,0,medical_critical,passed out
+en,patient,0,"attack_on_staff, life_support, medical_urgent, missing_person",aggressive patient; violent patient; patient is not breathing; the patient fell
+en,people,0,danger_generic,people are hurt
+en,pepper,0,weapon,pepper spray
+en,pick,0,burglary,picking the lock
+en,pill,0,self_harm,took all the pills
+en,police,1,help_call,call the police
+en,power,0,"life_support, public_hazard",power outage in the icu; downed power line; power line down
+en,premise,0,intruder_sign,someone on the premises
+en,pressure,0,life_support,blood pressure is dropping
+en,properly,0,medical_urgent,i can't breathe properly
+en,pull,0,weapon,pulled a gun; pulled a knife
+en,pulse,0,medical_critical,no pulse
+en,put,0,weapon,put the gun down
+en,rack,0,collapse,the rack is falling
+en,raid,0,air_raid_sign,air raid
+en,reaction,0,medical_urgent,allergic reaction
+en,respond,0,medical_critical,is not responding
+en,rise,0,flood,water is rising
+en,road,0,road_accident,lying in the road
+en,roof,0,"collapse, firefighter_distress, medical_critical, self_harm",roof collapsed; the roof caved in; roof is coming down; fell from the roof
+en,run,0,"flight, life_support, road_accident",run away; oxygen ran out; run over
+en,safe,0,danger_generic,it's not safe
+en,sats,0,life_support,sats are dropping
+en,save,0,help_call,save us
+en,scaffolding,0,workplace_accident,fell off the scaffolding
+en,scare,0,flight,i'm scared
+en,school,0,"armed_attack, explosive_device, intruder_sign",school shooter; bomb in the school; stranger in the school
+en,security,1,help_call,call security; get security
+en,she's,0,"medical_critical, violence",she's not moving; she's hitting me
+en,shelve,0,collapse,shelving collapsed
+en,shock,0,electric,electric shock
+en,short,0,electric,short circuit
+en,shot,0,armed_attack,shots fired
+en,smell,0,"fire_sign, gas_release, gas_sign",burning smell; smells like smoke; smell smoke; smells like chlorine
+en,snake,0,animal_attack,snake bite
+en,somebody,0,help_call,somebody help
+en,someone,0,"burglary, flood, intruder_sign",someone is breaking in; someone is in the house; someone broke in; someone is drowning
+en,something,0,"explosion, fire_sign",something exploded; something is burning
+en,spill,0,gas_release,chemical spill
+en,spray,0,weapon,pepper spray
+en,stair,0,medical_urgent,fell down the stairs
+en,start,0,medical_critical,start cpr
+en,stick,0,robbery,stick up
+en,stop,0,"medical_critical, violence",heart stopped; stop hitting; stop it
+en,stranger,0,intruder_sign,a stranger in the yard; stranger in the school
+en,street,0,violence,fight on the street
+en,strike,0,shelling,air strike; drone strike; missile strike
+en,suspicious,0,explosive_device,suspicious bag; suspicious object; suspicious package
+en,swallow,0,"gas_release, medical_urgent",swallowed detergent; swallowed a battery
+en,take,0,"air_raid_sign, armed_attack, flight, kidnapping, self_harm",take cover; taken hostage; take cover now; took my child
+en,teacher,0,"attack_on_staff, threat",hit the teacher; threatening the teacher
+en,there's,0,danger_generic,there's been an accident
+en,tie,0,kidnapping,they tied me up; tie up
+en,touch,0,violence,don't touch me
+en,tree,0,public_hazard,tree is falling
+en,turn,0,"gas_sign, medical_critical",turn off the gas; turned blue
+en,unattended,0,explosive_device,unattended bag
+en,under,0,"collapse, workplace_accident",trapped under; pinned under
+en,ventilator,0,life_support,ventilator failure
+en,violent,0,"attack_on_staff, domestic_violence",violent patient; he's drunk and violent
+en,wall,0,collapse,the wall fell
+en,want,0,self_harm,don't want to live; want to die
+en,warehouse,0,"fire, intruder_sign",warehouse is on fire; someone in the warehouse
+en,water,0,flood,water is rising
+en,wife,0,domestic_violence,beating his wife
+en,window,0,"burglary, gas_sign, medical_critical",broke the window; open the windows; fell out of the window
+en,wire,0,electric,live wire
+en,wiring,0,fire,the wiring is on fire
+en,won't,0,murder_threat,you won't leave alive
+en,workplace,0,workplace_accident,workplace accident
+en,yard,0,intruder_sign,a stranger in the yard
+en,you're,0,murder_threat,you're dead
+uk,агресивний,0,attack_on_staff,агресивний пацієнт
+uk,активний,0,armed_attack,активний стрілок
+uk,алергічний,0,medical_urgent,алергічна реакція
+uk,апарат,0,life_support,апарат швл не працює
+uk,астма,0,medical_urgent,напад астми
+uk,балкон,0,public_hazard,балкон обвалюється
+uk,балон,0,firefighter_distress,вибух балона; закінчується повітря в балоні
+uk,батарейка,0,medical_urgent,проковтнув батарейку
+uk,батько,0,domestic_violence,батько б'є
+uk,безхозний,0,explosive_device,безхозна сумка
+uk,боліти,0,medical_urgent,болить серце
+uk,будинок,0,"collapse, fire, shelling",будинок завалився; будинок горить; в будинок влучили
+uk,будівля,0,"explosive_device, flight",замінували будівлю; виходьте з будівлі
+uk,бурулька,0,public_hazard,впала бурулька
+uk,бути,0,"danger_generic, help_call, shelling",є постраждалі; допоможіть будь ласка; був приліт
+uk,бігти,0,flight,біжи звідси
+uk,вантаж,0,"medical_critical, workplace_accident",вантаж упав на людину; придавило вантажем
+uk,вдаритися,0,medical_urgent,вдарився головою
+uk,вена,0,self_harm,різати вени
+uk,взяти,0,"armed_attack, weapon",взяли в заручники; взяв ніж
+uk,вийти,0,murder_threat,живим не вийдеш
+uk,викликати,0,"fire, help_call",викличте пожежників; викличте охорону; викличте поліцію; викличте рятувальників
+uk,випадок,0,"danger_generic, workplace_accident",нещасний випадок; нещасний випадок на виробництві
+uk,випасти,0,medical_critical,випав з вікна; дитина випала з вікна
+uk,випити,0,gas_release,випив оцет
+uk,виробництво,0,workplace_accident,нещасний випадок на виробництві
+uk,висота,0,workplace_accident,впав з висоти
+uk,витік,0,gas_release,витік аміаку; витік газу
+uk,виходити,0,flight,виходьте з будівлі
+uk,вихід,0,"firefighter_distress, flight",вогонь відрізав вихід; всі на вихід
+uk,вкусити,0,animal_attack,змія вкусила
+uk,вода,0,flood,вода прибуває
+uk,водій,0,road_accident,водій втік; п'яний водій
+uk,впасти,0,"collapse, medical_critical, medical_urgent, public_hazard, workplace_accident",впала стіна; стеля впала; впав з даху; впав і не встає
+uk,вставати,0,medical_critical,впав і не встає
+uk,втекти,0,road_accident,водій втік
+uk,втратити,0,"firefighter_distress, medical_critical",втратили зв'язок з ланкою; втратив свідомість
+uk,вулиця,0,violence,б'ються на вулиці
+uk,вчитель,0,"attack_on_staff, threat",б'є вчителя; напав на вчителя; погрожує вчителю
+uk,віддати,0,robbery,віддай гроші
+uk,відділення,0,missing_person,пацієнт пішов з відділення
+uk,відключитися,0,life_support,відключилося живлення
+uk,відкрити,0,"armed_attack, gas_sign",відкрити вогонь; відкрий вікна
+uk,відкритий,0,"fire, public_hazard",відкрите полум'я; відкритий люк
+uk,відпуст,0,violence,відпусти мене
+uk,відрізати,0,"firefighter_distress, workplace_accident",вогонь відрізав вихід; нас відрізало; відрізало палець
+uk,вікно,0,"burglary, gas_sign, medical_critical",розбили вікно; відкрий вікна; випав з вікна; дитина випала з вікна
+uk,газовий,0,gas_sign,газова плита
+uk,генератор,0,life_support,генератор не запустився
+uk,голова,0,"medical_urgent, workplace_accident",вдарився головою; розбив голову; тече кров з голови; коробка впала на голову
+uk,гроші,0,robbery,віддай гроші; гроші давай
+uk,губа,0,medical_critical,посиніли губи
+uk,давати,0,robbery,гроші давай
+uk,дах,0,"collapse, medical_critical, self_harm",дах провалився; впав з даху; стрибну з даху
+uk,двері,0,"burglary, intruder_sign",хтось ламає двері; хтось стоїть під дверима
+uk,дерево,0,public_hazard,дерево падає
+uk,дефібрилятор,1,medical_critical,несіть дефібрилятор
+uk,дзвонити,0,help_call,дзвоніть в поліцію; дзвоніть сто три
+uk,дитина,1,"domestic_violence, kidnapping, medical_critical, medical_urgent, missing_person, road_accident",б'є дитину; дитину забрали; дитина випала з вікна; дитина проковтнула
+uk,дихати,0,"life_support, medical_critical",пацієнт не дихає; не дихає; не можу дихати
+uk,домашній,0,domestic_violence,домашнє насильство
+uk,допомога,1,help_call,на допомогу; потрібна допомога
+uk,дорога,0,"public_hazard, road_accident",провал на дорозі; лежить на дорозі
+uk,драбина,0,medical_urgent,впав з драбини
+uk,дружина,0,domestic_violence,б'є дружину
+uk,дріт,0,public_hazard,обірваний дріт
+uk,дістати,0,weapon,дістав ніж; дістав пістолет
+uk,живе,0,murder_threat,живим не вийдеш
+uk,живлення,0,life_support,відключилося живлення
+uk,жити,0,"self_harm, threat",не хочу жити; тобі не жити
+uk,забрати,0,kidnapping,дитину забрали
+uk,завалитися,0,collapse,будинок завалився; стелажі завалилися
+uk,загальний,0,firefighter_distress,загальний спалах
+uk,загубитися,0,missing_person,дитина загубилася
+uk,закладений,0,explosive_device,закладена бомба
+uk,закінчитися,0,life_support,закінчився кисень
+uk,закінчуватися,0,firefighter_distress,закінчується повітря; закінчується повітря в балоні
+uk,замок,0,burglary,зламали замок на складі; ламають замок
+uk,замінувати,0,explosive_device,замінували будівлю; школу замінували
+uk,запах,0,"fire_sign, gas_sign",запах гару; запах диму; запах газу
+uk,запуститися,0,life_support,генератор не запустився
+uk,зараз,0,explosion,зараз вибухне
+uk,застрягти,0,collapse,застряг під завалами
+uk,збити,0,road_accident,його збила машина; збила машина; машина збила дитину
+uk,зв'язок,0,firefighter_distress,втратили зв'язок з ланкою
+uk,зворотний,0,firefighter_distress,зворотна тяга
+uk,зграя,0,animal_attack,зграя собак
+uk,земля,0,public_hazard,провід на землі
+uk,зламати,0,"burglary, medical_urgent",зламали замок на складі; зламав ногу; зламала руку
+uk,змія,0,animal_attack,змія вкусила
+uk,знайда,0,threat,я тебе знайду
+uk,знайти,0,missing_person,не можу знайти дитину
+uk,зникнути,0,"life_support, missing_person",зникло світло в реанімації; зник безвісти; пацієнт зник
+uk,зупинка,0,medical_critical,зупинка серця
+uk,йти,0,"air_raid_sign, fire_sign, medical_urgent",йдіть в укриття; йде дим; йде кров
+uk,камера,0,self_harm,повісився в камері
+uk,квартира,0,"burglary, fire",хтось ходить у квартирі; квартира горить
+uk,кидатися,0,"attack_on_staff, domestic_violence",кидається на людей; кидається з кулаками
+uk,кинути,0,"armed_attack, weapon",кинув коктейль молотова; кинь зброю; кинь ніж
+uk,кисень,1,life_support,закінчився кисень; немає кисню
+uk,клас,0,fire,горить у класі
+uk,код,0,life_support,код синій
+uk,коктейль,0,armed_attack,кинув коктейль молотова
+uk,коробка,0,workplace_accident,коробка впала на голову
+uk,короткий,0,electric,коротке замикання
+uk,кров,1,"medical_critical, medical_urgent",тече кров; багато крові; йде кров; кров скрізь
+uk,кулак,0,domestic_violence,кидається з кулаками
+uk,кухня,0,fire,кухня горить
+uk,кінець,0,murder_threat,кінець тобі; тобі кінець
+uk,ламати,0,burglary,ламають замок; хтось ламає двері
+uk,ланка,0,firefighter_distress,втратили зв'язок з ланкою
+uk,ласка,0,help_call,допоможіть будь ласка
+uk,лежати,0,road_accident,лежить на дорозі
+uk,летіти,0,shelling,летить ракета; летить шахед
+uk,людина,0,"armed_attack, attack_on_staff, flood, medical_critical, violence",вбивають людей; кидається на людей; людина тоне; вантаж упав на людину
+uk,люк,0,public_hazard,відкритий люк
+uk,лягати,0,robbery,лягай на підлогу
+uk,лікар,1,"attack_on_staff, help_call, threat",напав на лікаря; лікаря сюди; погрожує лікарю
+uk,мама,0,flight,мамо рятуй
+uk,масаж,0,medical_critical,робіть масаж серця
+uk,мати,0,weapon,має ніж
+uk,машина,1,"fire, kidnapping, road_accident",горить машина; затягнули в машину; його збила машина; затиснуло в машині
+uk,медсестра,1,attack_on_staff,б'є медсестру
+uk,мен,0,"domestic_violence, flight, kidnapping, medical_urgent, violence",чоловік мене б'є; мені страшно; мене замкнули; мене зв'язали
+uk,механізм,0,workplace_accident,затягнуло в механізм
+uk,могти,0,"medical_critical, missing_person",не можу дихати; не можу знайти дитину
+uk,молотова,0,armed_attack,кинув коктейль молотова
+uk,мінування,0,explosive_device,повідомлення про мінування
+uk,навантажувач,0,workplace_accident,навантажувач наїхав
+uk,наковтатися,0,self_harm,наковтався таблеток
+uk,напитися,0,domestic_violence,він напився і б'є
+uk,наркотик,0,medical_critical,передозування наркотиків
+uk,наїхати,0,"road_accident, workplace_accident",наїхала машина; навантажувач наїхав
+uk,немати,0,"life_support, medical_critical",немає кисню; немає пульсу
+uk,нести,0,medical_critical,несіть дефібрилятор
+uk,нещасний,0,"danger_generic, workplace_accident",нещасний випадок; нещасний випадок на виробництві
+uk,нога,0,medical_urgent,зламав ногу
+uk,обігрівач,0,fire,обігрівач горить
+uk,обірваний,0,public_hazard,обірваний дріт
+uk,оголений,0,electric,оголений провід
+uk,оголошений,0,air_raid_sign,оголошена тривога
+uk,озброєний,0,weapon,він озброєний
+uk,опустити,0,weapon,опусти пістолет
+uk,охорона,1,help_call,викличте охорону; охорона сюди
+uk,охоронець,1,attack_on_staff,вдарив охоронця
+uk,оцет,0,gas_release,випив оцет
+uk,п'яний,0,"domestic_violence, road_accident",п'яний буянить; п'яний водій
+uk,падати,0,"collapse, firefighter_distress, life_support, public_hazard",стелаж падає; перекриття падає; падає сатурація; падає тиск
+uk,пакет,0,explosive_device,підозрілий пакет
+uk,палата,0,fire,горить у палаті
+uk,палета,0,workplace_accident,палета впала
+uk,палець,0,workplace_accident,відрізало палець
+uk,пастка,0,firefighter_distress,пожежник у пастці
+uk,пахнути,0,"fire_sign, gas_release, gas_sign",пахне горілим; пахне хлором; пахне газом
+uk,пацієнт,0,"attack_on_staff, life_support, medical_urgent, missing_person",агресивний пацієнт; пацієнт буйний; пацієнт не дихає; пацієнт впав
+uk,перекриття,0,firefighter_distress,перекриття падає
+uk,перерва,0,violence,бійка на перерві
+uk,плавитися,0,fire,подовжувач плавиться
+uk,плита,0,gas_sign,газова плита
+uk,побутовий,0,gas_release,отруївся побутовою хімією
+uk,повернутися,0,missing_person,не повернулася додому
+uk,повідомлення,0,explosive_device,повідомлення про мінування
+uk,повітря,0,firefighter_distress,закінчується повітря; закінчується повітря в балоні
+uk,повітряний,0,air_raid_sign,повітряна тривога
+uk,подовжувач,0,fire,подовжувач плавиться
+uk,пожежний,0,fire,пожежна тривога
+uk,пожежник,1,"fire, firefighter_distress",викличте пожежників; пожежник у пастці
+uk,покінчити,0,self_harm,покінчити з собою
+uk,поліцейський,1,attack_on_staff,напав на поліцейського
+uk,поліція,1,help_call,викличте поліцію; дзвоніть в поліцію
+uk,порізатися,0,medical_urgent,порізався ножем
+uk,потрібний,0,"help_call, medical_critical",потрібна допомога; потрібна реанімація
+uk,початися,0,violence,почалася бійка
+uk,пояс,0,explosive_device,пояс шахіда
+uk,праска,0,fire,праска горить
+uk,працювати,0,life_support,апарат швл не працює
+uk,предмет,0,explosive_device,підозрілий предмет
+uk,прибувати,0,flood,вода прибуває
+uk,приліт,0,shelling,був приліт
+uk,про,0,explosive_device,повідомлення про мінування
+uk,провал,0,public_hazard,провал на дорозі
+uk,проводка,0,fire,проводка горить
+uk,провід,0,"electric, public_hazard",оголений провід; провід на землі; провід іскрить
+uk,проковтнути,0,medical_urgent,дитина проковтнула; проковтнув батарейку
+uk,пропасти,0,missing_person,учень пропав
+uk,пульс,0,medical_critical,немає пульсу
+uk,пустити,0,violence,пусти мене
+uk,під,0,"collapse, intruder_sign",застряг під завалами; хтось стоїть під дверима
+uk,підлога,0,robbery,лягай на підлогу
+uk,підозрілий,0,explosive_device,підозрілий пакет; підозрілий предмет; підозріла сумка
+uk,підходити,0,flight,не підходьте
+uk,піти,0,missing_person,пацієнт пішов з відділення
+uk,реагувати,0,medical_critical,не реагує
+uk,реакція,0,medical_urgent,алергічна реакція
+uk,реанімація,1,"life_support, medical_critical",зникло світло в реанімації; потрібна реанімація
+uk,риштування,0,workplace_accident,впав з риштування
+uk,робити,0,medical_critical,робіть масаж серця
+uk,розбити,0,"burglary, medical_urgent",розбили вікно; розбив голову
+uk,розлити,0,gas_release,розлили кислоту; розлили хімікати
+uk,рука,0,"medical_urgent, robbery, self_harm, weapon, workplace_accident",зламала руку; руки вгору; ріже собі руки; в руці ніж
+uk,рухатися,0,robbery,не рухайся
+uk,рятувальник,1,"firefighter_distress, help_call",рятувальник поранений; викличте рятувальників
+uk,різати,0,self_harm,різати вени; ріже себе; ріже собі руки
+uk,сатурація,0,life_support,падає сатурація
+uk,свідомість,0,medical_critical,без свідомості; втратив свідомість
+uk,серце,0,"medical_critical, medical_urgent",зупинка серця; робіть масаж серця; болить серце
+uk,сигналізація,0,intruder_sign,сигналізація спрацювала
+uk,сильний,0,medical_critical,сильна кровотеча
+uk,синій,0,life_support,код синій
+uk,ситуація,0,danger_generic,надзвичайна ситуація
+uk,склад,0,"burglary, fire, intruder_sign",зламали замок на складі; горить склад; хтось на складі
+uk,собака,0,animal_attack,зграя собак; кусає собака; напав собака; собака покусав
+uk,спалах,0,firefighter_distress,загальний спалах
+uk,спрацювати,0,intruder_sign,сигналізація спрацювала
+uk,ставитися,0,explosion,стався вибух
+uk,старшокласник,0,violence,старшокласники б'ють
+uk,статися,0,"danger_generic, road_accident",сталася аварія; сталася дтп
+uk,стежити,0,intruder_sign,за мною стежать
+uk,стелаж,0,collapse,стелажі завалилися; стелаж падає
+uk,стеля,0,collapse,стеля впала
+uk,сто,0,help_call,дзвоніть сто три; сто дванадцять
+uk,сторонній,0,intruder_sign,сторонній у школі
+uk,стояти,0,intruder_sign,хтось стоїть під дверима
+uk,стрибнути,0,self_harm,стрибну з даху
+uk,стіна,0,collapse,впала стіна
+uk,сумка,0,explosive_device,безхозна сумка; підозріла сумка
+uk,сусід,0,domestic_violence,сусіди б'ються
+uk,сход,0,medical_urgent,впав зі сходів
+uk,схопити,0,weapon,схопив ніж
+uk,таблетка,0,self_harm,наковтався таблеток
+uk,територія,0,intruder_sign,чужий на території
+uk,теча,0,"gas_release, medical_critical, medical_urgent",газ тече; тече кров; тече кров з голови
+uk,тиск,0,life_support,падає тиск
+uk,три,0,help_call,дзвоніть сто три
+uk,тримати,0,"kidnapping, weapon",мене тримають; тримає ніж
+uk,тяга,0,firefighter_distress,зворотна тяга
+uk,упасти,0,medical_critical,вантаж упав на людину
+uk,учень,0,missing_person,учень пропав
+uk,ходити,0,burglary,хтось ходить у квартирі
+uk,хотіти,0,self_harm,не хочу жити
+uk,хімія,0,gas_release,отруївся побутовою хімією
+uk,чоловік,0,domestic_violence,чоловік б'є; чоловік мене б'є
+uk,чужий,0,intruder_sign,хтось чужий; чужий на території
+uk,чути,0,shelling,чути вибухи
+uk,чіпати,0,violence,не чіпай мене
+uk,шахід,0,explosive_device,пояс шахіда
+uk,швидка,1,help_call,викличте швидку
+uk,швл,0,life_support,апарат швл не працює
+uk,школа,0,"armed_attack, explosive_device, intruder_sign",стрілок у школі; стріляють у школі; школу замінували; сторонній у школі
+uk,іти,0,gas_release,газ іде

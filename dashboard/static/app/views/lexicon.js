@@ -22,6 +22,7 @@ export async function renderLexicon(view) {
     "Ступінь небезпеки d = α·S + (1 − α)·I: S — офіційний рівень події (103, КК ст. 12, ДСНС), I — інтенсивність страху / ",
     "гніву (NRC). Зміна діє без перезапуску. Джерела: docs/lexicon_sources.md."), form, tester, table);
   let data;
+  let loudness = "";
 
   async function load() {
     const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => v));
@@ -34,7 +35,8 @@ export async function renderLexicon(view) {
         h("thead", {}, h("tr", {}, ["лема", "як записано", "мова", "категорія", "вісь", "об'єкти", "рівень", "S", "I", "d",
                                     "джерела", "перевірив", ""].map((t) => h("th", {}, t)))),
         h("tbody", {}, data.entries.map((e) => h("tr", {},
-          h("td", { class: "mono" }, e.lemma), h("td", {}, e.written + (e.is_phrase ? " (фраза)" : "")),
+          h("td", { class: "mono" }, e.lemma),
+          h("td", {}, e.written + (e.is_phrase ? " (фраза)" : "") + (e.shout ? " (лише викрик)" : "")),
           h("td", {}, e.lang), h("td", { class: "small" }, e.category), h("td", { class: "small" }, AXIS[e.axis] || e.axis),
           h("td", { class: "small" }, (e.contexts || "").split(", ").filter(Boolean).map((c) => CONTEXT[c] || c).join(", ")),
           h("td", {}, h("select", { "aria-label": "рівень", onchange: (ev) => change(e, { level: ev.target.value }) },
@@ -72,13 +74,18 @@ export async function renderLexicon(view) {
         data.categories.map((c) => h("option", { value: c.category }, `${c.category} (${c.level})`))),
       field("source", { placeholder: "джерело (обов'язково)", required: true }),
       field("gloss", { placeholder: "переклад англійською (для I)" }),
+      h("label", { class: "small", title: "загроза лише коли слово викрикнули (гучніше за lexicon.shout_db над фоном)" },
+        h("input", { type: "checkbox", name: "shout", value: "1" }), " лише викрик"),
       h("button", { type: "submit" }, "Додати"),
       h("span", { class: "muted small" }, " · перевірити фразу: "),
       h("input", { type: "search", placeholder: "напр. «Пожежа! Рятуйте»", "aria-label": "перевірити фразу",
-                   onchange: (e) => test(e.target.value) }));
+                   onchange: (e) => test(e.target.value) }),
+      h("input", { type: "number", min: 0, max: 60, placeholder: "дБ над фоном", style: { width: "8em" },
+                   "aria-label": "гучність над фоном, дБ", onchange: (e) => { loudness = e.target.value; } }));
     form.onsubmit = async (e) => {
       e.preventDefault();
       const body = Object.fromEntries(new FormData(form).entries());
+      body.shout = body.shout === "1";
       try {
         const entry = await api("POST", "/api/lexicon", body);
         toast("Додано", `${entry.lemma} — ${LEVEL[entry.level]}, d = ${entry.degree}`, "info");
@@ -90,9 +97,9 @@ export async function renderLexicon(view) {
   async function test(text) {
     if (!text.trim()) { clear(tester); return; }
     try {
-      const r = await api("POST", "/api/lexicon/test", { text });
+      const r = await api("POST", "/api/lexicon/test", { text, loudness_db: loudness === "" ? null : Number(loudness) });
       clear(tester, h("p", {}, `слів ${r.n_total}, небезпечних ${r.n_danger}: t = ${r.t_basic}, зважена ${r.t_weighted}`
-        + (r.exclaimed ? " · «!»" : "")),
+        + (r.exclaimed ? " · «!»" : "") + (r.shouted ? " · викрик" : "")),
         h("ul", {}, r.matches.map((m) => h("li", { class: "mono small" },
           `«${m.word}» → ${m.entry} (${m.category}, ${m.level}, d ${m.degree}, ${m.kind})`))));
     } catch (err) { clear(tester, h("p", { class: "muted" }, err.message)); }

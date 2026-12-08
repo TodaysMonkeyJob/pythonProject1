@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS entries (
     i_source      TEXT    NOT NULL,
     degree        REAL    NOT NULL CHECK (degree BETWEEN 0 AND 1),
     is_phrase     INTEGER NOT NULL CHECK (is_phrase IN (0, 1)),
+    shout         INTEGER NOT NULL DEFAULT 0 CHECK (shout IN (0, 1)),   -- counts only in a loud fragment (lexicon.shout_db)
     written       TEXT    NOT NULL,            -- the word as written in the taxonomy / on the dashboard
     gloss         TEXT    NOT NULL DEFAULT '', -- checked English translation of a Ukrainian entry (NRC lookup)
     sources       TEXT    NOT NULL CHECK (sources <> ''),
@@ -25,7 +26,7 @@ CREATE TABLE IF NOT EXISTS entries (
     reviewed_by   TEXT    NOT NULL DEFAULT '',
     added_at      TEXT    NOT NULL,
     version       INTEGER NOT NULL,
-    UNIQUE (lemma, lang)
+    UNIQUE (lemma, lang, shout)
 );
 
 -- Every inflected form of an entry lemma (kind 0) and of the words of phrases (kind 1, so that a phrase is matched on

@@ -490,6 +490,10 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   life_support, firefighter_distress, attack_on_staff, missing_person, domestic_violence, animal_attack,
   public_hazard) — metadata + dashboard filter, every word counts everywhere; `data/lexicon/eval_objects.csv` =
   10 threats per object.
+  Shout-only words (`uk_shout` / `en_shout`, column `shout`; picked from `tools.lexicon_build shout-candidates`):
+  «поліція», «ніж», «кров», «швидка», «лікар», "police" … count only when the fragment is ≥ `lexicon.shout_db`
+  (25) dB above the background: the mic controller adds `loudness_db` to every `speech` event (90th percentile of
+  30 ms frames), `DangerWords.grade / threat(text, …, loudness_db)`; V2 acoustic falls back to `audio_level`.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

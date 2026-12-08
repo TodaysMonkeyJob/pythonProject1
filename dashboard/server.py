@@ -981,7 +981,7 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
         return lexicon_call(lexicon_store().add, str(body.get("word") or ""), str(body.get("lang") or ""),
                             str(body.get("category") or ""), str(body.get("source") or ""), user_of(request),
                             gloss=str(body.get("gloss") or ""), level=body.get("level") or None,
-                            note=str(body.get("note") or ""))
+                            note=str(body.get("note") or ""), shout=bool(body.get("shout")))
 
     @app.patch("/api/lexicon/{entry_id}", dependencies=[Depends(auth), Depends(admin)])
     def api_lexicon_update(entry_id: int, body: Dict[str, Any], request: Request):
@@ -994,8 +994,11 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
 
     @app.post("/api/lexicon/test", dependencies=[Depends(auth)])
     def api_lexicon_test(body: Dict[str, Any]):
-        """:return: the lexicon's score of a phrase (the current version, as the microphones see it)"""
-        return lexicon_reader().score(str(body.get("text") or "")[:500])
+        """:return: the lexicon's score of a phrase (the current version, as the microphones see it); ``loudness_db``
+        = how loud it was said, dB above the background (shout-only words count only in a shout)"""
+        loudness = body.get("loudness_db")
+        return lexicon_reader().score(str(body.get("text") or "")[:500],
+                                      None if loudness in (None, "") else float(loudness))
 
     # --- F25 (TOD-36): operator decision on GPT's escalation above the corridor -----------------------------------
     @app.post("/api/escalation/{review_id}", dependencies=[Depends(auth)])

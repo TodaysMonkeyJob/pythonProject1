@@ -309,6 +309,8 @@ lexicon:                    # L1 (TOD-63): danger-word lexicon UK + EN (modules/
   negation: false           # «не» / "not" up to 2 words before → degree × negation_factor
   negation_factor: 0.3
   exclamation_factor: 1.0   # degree × this in a fragment with «!» (1 = the mark is only recorded)
+  shout_db: 25              # a fragment this many dB above the microphone's background is a shout: the shout-only
+                            # words («Поліція!», «Ніж!», «Кров!») count only then (= the H loudness term of R3)
   reload_sec: 2             # how often the readers check the master copy for a new version (hot reload)
 
 gas:

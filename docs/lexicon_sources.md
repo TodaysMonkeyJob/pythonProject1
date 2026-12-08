@@ -106,7 +106,19 @@ words of a profession — «поліція», «пожежник», «лікар
 a fire station or a hospital. Phrases make such a word a threat: «пожежник у пастці», «тече кров з голови»,
 «викличте поліцію». Rule 5 keeps only the words of flight from a danger («тікайте», «ховайтеся», «всі на вихід»).
 
-## 7. Objects: warehouse, school, hospital, police, fire station, street, home
+## 7. Shout-only words: a threat when shouted
+
+Some words are no threat in ordinary speech but are one when somebody shouts them alone: «Поліція!», «Ніж!»,
+«Кров!», «Швидку!», «Лікаря!», «Кисню!», "Police!". They are taken from the phrases of the lexicon
+(`python -m tools.lexicon_build shout-candidates` → `reports/lexicon/shout_candidates.csv`: every content word of a
+phrase that is no entry itself, with the phrases it comes from; the reviewer marks the ones that are a threat when
+shouted — `uk_shout` / `en_shout` in the taxonomy, column `shout`). Such a word counts only when the fragment is a
+shout: at least `lexicon.shout_db` = 25 dB above the microphone's background (the start of the H loudness term of the
+acoustic subsystem). The microphone controller measures every speech fragment (90th percentile of its 30 ms frame
+levels, dB above the background) and sends it as `loudness_db` with the text; without it the V2 acoustic subsystem
+takes the microphone's current `audio_level`. A shouted sentence counts the word too («краще ніж учора», shouted).
+
+## 8. Objects: warehouse, school, hospital, police, fire station, street, home
 
 Every category lists the objects whose threats it covers (`contexts` in the taxonomy, column `contexts`; dashboard
 filter «об'єкти»); a word counts at every object. Object categories: `road_accident` (street; КК ст. 286 + 103
@@ -120,7 +132,7 @@ threats, shooter in the school, ammonia leak, rack collapse, the iron is on fire
 duty). `reports/lexicon/eval.md` checks 10 life threats per object (`data/lexicon/eval_objects.csv`, written together
 with the categories — a smoke test) and that routine talk is not flagged (`tests/test_lexicon.py`).
 
-## 8. Open points
+## 9. Open points
 
 * Every entry is a **draft** (`reviewed_by: draft (not reviewed)`): the categories, levels and words need a review by
   a philologist / the supervisor; the dashboard records who changed what.

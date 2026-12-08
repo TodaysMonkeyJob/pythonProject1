@@ -343,3 +343,8 @@ def test_lexicon_view_add_test_and_viewer_cannot_change(tmp_path):
     assert http.delete(f"/api/lexicon/{entry['id']}", auth=AUTH).status_code == 200
     assert http.delete(f"/api/lexicon/{entry['id']}", auth=AUTH).status_code == 404
     assert http.get("/static/app/views/lexicon.js", auth=AUTH).status_code == 200
+    assert http.post("/api/lexicon/test", json={"text": "Поліція!"}, auth=AUTH).json()["matches"] == []
+    shouted = http.post("/api/lexicon/test", json={"text": "Поліція!", "loudness_db": 30}, auth=AUTH).json()
+    assert shouted["shouted"] and shouted["matches"][0]["kind"] == "shout"
+    added = http.post("/api/lexicon", json={**body, "word": "вогнегасник", "shout": True}, auth=AUTH).json()
+    assert added["shout"] == 1

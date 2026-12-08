@@ -57,7 +57,7 @@ class AudioSubsystem(FuzzySubsystem):
         else:
             words = p.get("danger_words")
             if words is None:
-                grade, matches = self.words.grade(p.get("text", ""))
+                grade, matches = self.words.grade(p.get("text", ""), p.get("loudness_db"))
                 words = {"grade": grade, "matches": [m.payload() for m in matches[:3]]}
             speaker = SPEAKER_SCORE.get(str(p.get("speaker_status")), 0.0)
             self.speech.setdefault(loc, []).append((now, device, float(words.get("grade") or 0.0), speaker,

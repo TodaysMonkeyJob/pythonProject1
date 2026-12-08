@@ -456,8 +456,9 @@ class Facts:
         self.tables["danger_words"] = md_table(
             ["Ступінь", "Рівень у словнику", "Значення", "Приклади слів (українською)", "Слів і фраз"], rows
         )
+        self.values["lexicon.shout_db"] = fmt((self.config.get("lexicon") or {}).get("shout_db", 25))
         for lang in ("uk", "en"):
-            mine = [e for e in entries if e["lang"] == lang]
+            mine = [e for e in entries if e["lang"] == lang and e.get("shout", "0") == "0"]
             self.values[f"lexicon.{lang}"] = {"lemmas": str(sum(e["is_phrase"] == "0" for e in mine)),
                                               "phrases": str(sum(e["is_phrase"] == "1" for e in mine))}
         types = yaml.safe_load(open(os.path.join(self.root, "config/audio_types.yaml"), encoding="utf-8"))

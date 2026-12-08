@@ -6,6 +6,8 @@ L1 (TOD-63) build the danger-word lexicon from ``data/lexicon/taxonomy.yaml`` an
                                                  # danger_forms.csv (the committed seed), reports/lexicon/build.md
     python -m tools.lexicon_build candidates     # words of the sources not in the lexicon → reports/lexicon/
                                                  # candidates_{uk,en}.csv for review
+    python -m tools.lexicon_build shout-candidates   # content words of the phrases that are no entry → reports/
+                                                 # lexicon/shout_candidates.csv (which ones count when shouted)
     python -m tools.lexicon_build load [--db …]  # seed → the SQLite master copy (a new version)
 
 Per entry (taxonomy item): lemma (pymorphy3 / lemminflect), all forms, level from the category's event level and rule
@@ -151,10 +153,13 @@ class Sources:
         return found
 
 
-def items(category: Dict[str, Any], lang: str) -> List[Tuple[str, str, List[str]]]:
-    """:return: (written, gloss, excluded forms) of the words and phrases of a category in one language"""
+def items(category: Dict[str, Any], lang: str, shout: bool = False) -> List[Tuple[str, str, List[str]]]:
+    """:return: (written, gloss, excluded forms) of the words and phrases of a category in one language (``shout``:
+    its shout-only words instead)"""
     out = []
-    for item in [*(category.get(lang) or []), *(category.get(f"{lang}_phrases") or [])]:
+    listed = category.get(f"{lang}_shout") or [] if shout else \
+        [*(category.get(lang) or []), *(category.get(f"{lang}_phrases") or [])]
+    for item in listed:
         if isinstance(item, dict):
             out.append((str(item["w"]), str(item.get("gloss", "")), [normal_key(x) for x in item.get("exclude") or []]))
         else:
@@ -164,7 +169,7 @@ def items(category: Dict[str, Any], lang: str) -> List[Tuple[str, str, List[str]
 
 
 def entry_row(name: str, category: Dict[str, Any], lang: str, lemma: str, written: str, gloss: str, phrase: bool,
-              levels: Dict[str, float], sources: "Sources", added: str) -> Dict[str, Any]:
+              levels: Dict[str, float], sources: "Sources", added: str, shout: bool = False) -> Dict[str, Any]:
     """:return: one lexicon entry of a taxonomy item (I may still be None: the category mean is filled in later)"""
     rule = int(category["rule"])
     level = level_of(category["event_level"], rule)
@@ -182,7 +187,7 @@ def entry_row(name: str, category: Dict[str, Any], lang: str, lemma: str, writte
     return {"lemma": lemma, "lang": lang, "category": name, "axis": category["axis"],
             "official_code": category["code"], "event_level": category["event_level"], "rule": rule,
             "level": level, "s": levels[level], "i": i, "i_source": i_source if i is not None else "",
-            "is_phrase": int(phrase), "written": written, "gloss": gloss, "lexical": found,
+            "is_phrase": int(phrase), "shout": int(shout), "written": written, "gloss": gloss, "lexical": found,
             "basis": f"{category['code']} (rule {rule})", "emotion": emotion,
             "note": "verify the article sanction against zakon.rada.gov.ua" if category.get("verify") else "",
             "contexts": ", ".join(category.get("contexts") or []),
@@ -201,8 +206,8 @@ def build(taxonomy: str = TAXONOMY, seed: str = DEFAULT_SEED, raw: str = RAW, re
     duplicates, homographs = [], []
     added = str(spec.get("added") or now_iso()[:10])
     known: Dict[str, str] = {}                         # form → lemma as the readers will resolve it
-    for phrases in (False, True):                       # words first: phrases are lemmatised with their forms
-        if phrases:
+    for phrases, shout in ((False, False), (True, False), (False, True)):   # words, phrases (on the words' forms),
+        if phrases:                                                         # shout-only words
             for f in sorted((f for f in forms if f["kind"] == 0), key=lambda f: (f["lang"], f["lemma"], f["form"])):
                 known.setdefault(f["form"], f["lemma"])
         for name, category in (spec.get("categories") or {}).items():
@@ -210,10 +215,14 @@ def build(taxonomy: str = TAXONOMY, seed: str = DEFAULT_SEED, raw: str = RAW, re
             if unknown:
                 raise ValueError(f"taxonomy {name}: unknown contexts {sorted(unknown)}")
             for lang in ("uk", "en"):
-                for written, gloss, exclude in items(category, lang):
+                for written, gloss, exclude in items(category, lang, shout):
                     if (len(normalise(written)) > 1) != phrases:
                         continue
-                    if phrases:
+                    if shout:
+                        lemma, word_forms = morph.lemma_forms(written, lang)
+                        entry_forms = [{"form": f, "lemma": lemma, "lang": lang, "kind": 1} for f in word_forms
+                                       if f not in known]
+                    elif phrases:
                         lemma, pairs = morph.phrase(written, lang, known)
                         entry_forms = [{"form": f, "lemma": lem, "lang": lang, "kind": 1} for f, lem in pairs]
                     else:
@@ -223,8 +232,9 @@ def build(taxonomy: str = TAXONOMY, seed: str = DEFAULT_SEED, raw: str = RAW, re
                         entry_forms += [{"form": f, "lemma": lemma, "lang": lang, "kind": 2} for f in exclude]
                         homographs += [(lang, lemma, form, ", ".join(other)) for form in word_forms
                                        for other in [morph.homographs(form, lemma, lang)] if other]
-                    row = entry_row(name, category, lang, lemma, written, gloss, phrases, levels, sources, added)
-                    key = (lemma, lang)
+                    row = entry_row(name, category, lang, lemma, written, gloss, phrases, levels, sources, added,
+                                    shout)
+                    key = (lemma, lang, shout)
                     if key in entries:
                         kept = entries[key]
                         duplicates.append((lang, lemma, kept["category"], name))
@@ -238,7 +248,7 @@ def build(taxonomy: str = TAXONOMY, seed: str = DEFAULT_SEED, raw: str = RAW, re
                         continue
                     entries[key] = row
                     forms.extend(entry_forms)
-                    if phrases:
+                    if phrases or shout:
                         for f in entry_forms:
                             known.setdefault(f["form"], f["lemma"])
     by_category: Dict[Tuple[str, str], List[float]] = defaultdict(list)
@@ -254,7 +264,7 @@ def build(taxonomy: str = TAXONOMY, seed: str = DEFAULT_SEED, raw: str = RAW, re
         row["i"] = round(float(row["i"]), 4)
         row["degree"] = round(0.5 * row["s"] + 0.5 * row["i"], 4)
         row["sources"] = "; ".join([*(row["lexical"] or ["expert (this work)"]), row["basis"]])
-    rows = sorted(entries.values(), key=lambda r: (r["lang"], r["is_phrase"], r["category"], r["lemma"]))
+    rows = sorted(entries.values(), key=lambda r: (r["lang"], r["is_phrase"], r["shout"], r["category"], r["lemma"]))
     unique_forms, seen = [], set()
     for f in sorted(forms, key=lambda f: (f["kind"], f["lang"], f["lemma"], f["form"])):
         key = (f["form"], f["lemma"], f["lang"], f["kind"])
@@ -280,7 +290,8 @@ def summarise(rows, forms, duplicates, homographs) -> Dict[str, Any]:
             for s in r["lexical"] or ["expert (this work)"]:
                 sources[re.sub(r" \(.*?\)", "", s)] += 1
         out["by_lang"][lang] = {
-            "lemmas": sum(not r["is_phrase"] for r in mine), "phrases": sum(r["is_phrase"] for r in mine),
+            "lemmas": sum(not r["is_phrase"] and not r["shout"] for r in mine),
+            "phrases": sum(r["is_phrase"] for r in mine), "shout": sum(r["shout"] for r in mine),
             "levels": Counter(r["level"] for r in mine), "rules": Counter(r["rule"] for r in mine),
             "axes": Counter(r["axis"] for r in mine), "sources": sources,
             "i_sources": Counter(r["i_source"].split(" (")[0] for r in mine),
@@ -297,7 +308,8 @@ def build_report(summary: Dict[str, Any]) -> str:
              f"Entries: {summary['entries']}, stored forms: {summary['forms']}.", "",
              "| | uk | en |", "| -- | -- | -- |"]
     uk, en = summary["by_lang"]["uk"], summary["by_lang"]["en"]
-    lines += [f"| lemmas | {uk['lemmas']} | {en['lemmas']} |", f"| phrases | {uk['phrases']} | {en['phrases']} |"]
+    lines += [f"| lemmas | {uk['lemmas']} | {en['lemmas']} |", f"| phrases | {uk['phrases']} | {en['phrases']} |",
+              f"| shout-only words | {uk['shout']} | {en['shout']} |"]
     for level in ("L", "M", "H", "HH"):
         lines.append(f"| level {level} | {uk['levels'][level]} | {en['levels'][level]} |")
     for rule in range(1, 7):
@@ -354,9 +366,46 @@ def candidates(seed: str = DEFAULT_SEED, raw: str = RAW, report_dir: str = REPOR
     return {lang: len(values) for lang, values in rows.items()}
 
 
+STOPWORDS = {"the", "a", "an", "is", "be", "are", "i", "he", "she", "we", "you", "they", "it", "my", "me", "his", "her",
+             "our", "in", "on", "of", "to", "at", "and", "or", "not", "no", "have", "has", "get", "got", "with", "from",
+             "by", "for", "this", "there", "will", "up", "down", "out", "all", "off", "into", "your", "them", "now",
+             "here", "please", "call"}
+
+
+def shout_candidates(seed: str = DEFAULT_SEED, taxonomy: str = TAXONOMY, report_dir: str = REPORT_DIR,
+                     morphology: Optional[Morphology] = None) -> Dict[str, int]:
+    """Every content word of the phrases that is not an entry itself → reports/lexicon/shout_candidates.csv with the
+    phrases it comes from and whether the taxonomy lists it as a shout-only word (the reviewer's choice)."""
+    with open(os.path.join(seed, SEED_ENTRIES), encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    words = {(r["lemma"], r["lang"]) for r in rows if r["is_phrase"] == "0" and r["shout"] == "0"}
+    chosen = {(r["lemma"], r["lang"]) for r in rows if r["shout"] == "1"}
+    morph = morphology or Morphology()
+    found: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for r in rows:
+        if r["is_phrase"] != "1":
+            continue
+        for token in r["lemma"].split():
+            if (token, r["lang"]) in words or len(token) < 3 or token in STOPWORDS:
+                continue
+            if r["lang"] == "uk" and str(morph.uk.parse(token)[0].tag.POS) not in ("NOUN", "VERB", "INFN", "ADJF"):
+                continue
+            item = found.setdefault((token, r["lang"]), {"lang": r["lang"], "word": token, "phrases": [],
+                                                         "categories": set(), "shout_only": 0})
+            item["phrases"].append(r["written"])
+            item["categories"].add(r["category"])
+            item["shout_only"] = int((token, r["lang"]) in chosen)
+    out = [{**v, "phrases": "; ".join(v["phrases"][:4]), "categories": ", ".join(sorted(v["categories"]))}
+           for _, v in sorted(found.items())]
+    os.makedirs(report_dir, exist_ok=True)
+    write_csv(os.path.join(report_dir, "shout_candidates.csv"),
+              ("lang", "word", "shout_only", "categories", "phrases"), out)
+    return {"candidates": len(out), "shout_only": sum(v["shout_only"] for v in out)}
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=("fetch", "build", "candidates", "load"))
+    parser.add_argument("command", choices=("fetch", "build", "candidates", "shout-candidates", "load"))
     parser.add_argument("--db", default=DEFAULT_DB)
     parser.add_argument("--seed", default=DEFAULT_SEED)
     parser.add_argument("--by", default="tools.lexicon_build")
@@ -366,11 +415,13 @@ def main(argv=None) -> None:
     elif args.command == "build":
         summary = build(seed=args.seed)
         for lang, values in summary["by_lang"].items():
-            print(f"{lang}: {values['lemmas']} lemmas, {values['phrases']} phrases")
+            print(f"{lang}: {values['lemmas']} lemmas, {values['phrases']} phrases, {values['shout']} shout-only")
         print(f"forms {summary['forms']}, duplicates {len(summary['duplicates'])}, "
               f"homographs {len(summary['homographs'])} → {REPORT_DIR}/build.md")
     elif args.command == "candidates":
         print(candidates(seed=args.seed))
+    elif args.command == "shout-candidates":
+        print(shout_candidates(seed=args.seed))
     else:
         store = LexiconStore(args.db, SCHEMA)
         count = store.import_seed(args.seed, by=args.by)

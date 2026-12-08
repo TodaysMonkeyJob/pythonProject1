@@ -25,8 +25,8 @@ NRC_EIL = os.path.join("data", "lexicon", "raw", "nrc_eil", "NRC-Emotion-Intensi
 AXES = ("medical", "crime", "civil", "help", "none")
 ORDER = ("L", "M", "H", "HH")
 SEED_COLUMNS = ("lemma", "lang", "category", "axis", "official_code", "event_level", "rule", "level", "s", "i",
-                "i_source", "degree", "is_phrase", "written", "gloss", "sources", "note", "contexts", "reviewed_by",
-                "added_at")
+                "i_source", "degree", "is_phrase", "shout", "written", "gloss", "sources", "note", "contexts",
+                "reviewed_by", "added_at")
 CONTEXTS = ("warehouse", "school", "hospital", "police", "fire_station", "street", "home")
 
 
@@ -278,9 +278,10 @@ class LexiconStore:
         return round(float(row[0] or 0.5), 4), "category mean"
 
     def add(self, word: str, lang: str, category: str, source: str, by: str, gloss: str = "",
-            level: Optional[str] = None, rule: Optional[int] = None, note: str = "") -> Dict[str, Any]:
+            level: Optional[str] = None, rule: Optional[int] = None, note: str = "",
+            shout: bool = False) -> Dict[str, Any]:
         """Add a word or phrase of an existing category (its axis / code / event level; ``level`` / ``rule`` override
-        with a reason in ``note``). :return: the new entry"""
+        with a reason in ``note``; ``shout``: a word that counts only when shouted). :return: the new entry"""
         if lang not in ("uk", "en"):
             raise ValueError("lang must be uk or en")
         if not (source or "").strip():
@@ -289,6 +290,8 @@ class LexiconStore:
         if not normalise(written):
             raise ValueError("empty word")
         phrase = len(normalise(written)) > 1
+        if phrase and shout:
+            raise ValueError("a shout-only entry is one word")
         if phrase:
             with self.connect() as con:
                 known = {}
@@ -305,7 +308,8 @@ class LexiconStore:
             level = level or level_of(base["event_level"], rule)
             if level not in LEVELS:
                 raise ValueError(f"level must be one of {tuple(LEVELS)}")
-            if con.execute("SELECT 1 FROM entries WHERE lemma = ? AND lang = ?", (lemma, lang)).fetchone():
+            if con.execute("SELECT 1 FROM entries WHERE lemma = ? AND lang = ? AND shout = ?",
+                           (lemma, lang, int(shout))).fetchone():
                 raise ValueError(f"{lemma!r} ({lang}) is already in the lexicon")
             i, i_source = self._intensity_of(con, written if lang == "en" else gloss, category)
             degree = round(0.5 * LEVELS[level] + 0.5 * i, 4)
@@ -313,7 +317,8 @@ class LexiconStore:
             row = {"lemma": lemma, "lang": lang, "category": category, "axis": base["axis"],
                    "official_code": base["official_code"], "event_level": base["event_level"], "rule": rule,
                    "level": level, "s": LEVELS[level], "i": i, "i_source": i_source, "degree": degree,
-                   "is_phrase": int(phrase), "written": written, "gloss": gloss, "sources": source.strip(),
+                   "is_phrase": int(phrase), "shout": int(shout), "written": written, "gloss": gloss,
+                   "sources": source.strip(),
                    "note": note, "contexts": base["contexts"], "reviewed_by": by, "added_at": now_iso(),
                    "version": version}
             cur = con.execute(f"INSERT INTO entries ({', '.join(row)}) VALUES ({', '.join('?' * len(row))})",
@@ -364,7 +369,7 @@ class LexiconStore:
             version = self._bump(con)
             con.execute("DELETE FROM entries WHERE id = ?", (int(entry_id),))
             if not con.execute("SELECT 1 FROM entries WHERE lemma = ? AND lang = ?",
-                               (before["lemma"], before["lang"])).fetchone():
+                               (before["lemma"], before["lang"])).fetchone():      # forms shared by word / shout
                 con.execute("DELETE FROM forms WHERE lemma = ? AND lang = ? AND kind = 0",
                             (before["lemma"], before["lang"]))
             con.execute("INSERT INTO history (version, at, action, lemma, lang, by, before) VALUES "

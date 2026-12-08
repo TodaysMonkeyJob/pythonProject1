@@ -53,9 +53,17 @@ class AcousticInputs:
         elif event.type == "sound":
             self.sounds.setdefault(loc, []).append((now, device, float(p.get("relative_db") or 0.0)))
         elif event.type == "speech":
-            threat = self.words.threat(p.get("text", ""), self.threat_mode)
+            threat = self.words.threat(p.get("text", ""), self.threat_mode, self.speech_loudness(loc, device, p, now))
             self.fragments.setdefault(loc, []).append((now, device, {**threat, "text": p.get("text", "")}))
         self._prune(loc, now)
+
+    def speech_loudness(self, location_id: str, device: str, payload: Dict[str, Any], now: float) -> Optional[float]:
+        """:return: dB above the background of a speech fragment: its own ``loudness_db`` (microphone controller), else
+        the device's fresh ``audio_level`` — a shout makes the shout-only words of the lexicon count (TOD-63)"""
+        if payload.get("loudness_db") is not None:
+            return float(payload["loudness_db"])
+        level = (self.levels.get(location_id) or {}).get(device)
+        return level[1] if level and now - level[0] <= self.level_stale else None
 
     def _prune(self, location_id: str, now: float) -> None:
         for store in (self.sounds, self.fragments):

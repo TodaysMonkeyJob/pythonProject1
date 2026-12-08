@@ -148,6 +148,8 @@ def test_controller_publishes_sound_type_level_and_danger_words(tmp_path):
     (speech,) = [e for e in events if e.type == "speech"]
     assert speech.payload["danger_words"]["grade"] == 1.0
     assert speech.payload["danger_words"]["matches"][0]["entry"] == "пожежа"
+    assert speech.payload["loudness_db"] > 10                                # TOD-63: dB above the background
+
     types = [e for e in events if e.type == "sound_type"]
     assert types and types[0].payload["source"] == "background" and types[0].payload["type"] == "unknown"
     assert types[0].payload["danger"] is None                                 # no model: not evidence
@@ -155,3 +157,18 @@ def test_controller_publishes_sound_type_level_and_danger_words(tmp_path):
     assert levels and max(e.payload["intensity_db"] for e in levels) > 10      # speech well above the silence
     sounds = [e for e in events if e.type == "sound"]
     assert all("relative_db" in e.payload for e in sounds)
+
+
+def test_controller_lets_shout_words_count_only_when_shouted(tmp_path):
+    """TOD-63: «Поліція!» said in an ordinary voice is no threat; shouted (≥ lexicon.shout_db above the room) it is"""
+    room = (np.random.default_rng(1).normal(size=SPEECH.size) * 300).astype(np.int16)        # ≈ -40 dBFS
+    voice = (SPEECH.astype(np.float64) / 3).astype(np.int16)                 # an ordinary voice: ≈ +17 dB over the room
+    for frames, counted in (([SPEECH] * 20, True), ([voice] * 20, False)):
+        controller, mic, clock, _ = make(sound_type_model=str(tmp_path / "none.joblib"))
+        controller.transcriber = lambda audio, sr: {"text": "Поліція!", "language": "uk"}
+        feed(controller, mic, clock, [room] * 100 + frames + [room] * 40)
+        controller.executor.shutdown(wait=True)
+        controller.sound_executor.shutdown(wait=True)
+        (speech,) = [e for e in drain(controller) if e.type == "speech"]
+        loud, words = speech.payload["loudness_db"], speech.payload["danger_words"]
+        assert (loud >= 25) is counted and (words["grade"] == 0.7) is counted, (loud, words)

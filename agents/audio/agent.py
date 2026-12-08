@@ -83,7 +83,7 @@ class AudioAgent(Agent):
         text = str(p.get("text") or "")[: int(self.config.get("max_text", 200))]
         if not text.strip():
             return None
-        grade, matches = self.words.grade(text)
+        grade, matches = self.words.grade(text, p.get("loudness_db"))
         meaning = self.interpret(text)
         item = {"text": text, "speaker_status": p.get("speaker_status"), "person_id": p.get("person_id"),
                 **meaning, "danger": {"grade": grade, "words": [m.entry for m in matches[:3]]}}

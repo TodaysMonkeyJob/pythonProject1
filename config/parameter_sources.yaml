@@ -50,4 +50,5 @@ parameters:
   lexicon.levels: {kind: normative, text: "order of the levels from the official scales (103 call categories, КК ст. 12, ДСНС / ДК 019:2010); equal spacing = the centres of the risk terms L / M / H / HH (assumption, sensitivity in reports/lexicon/eval.md) — TOD-63"}
   lexicon.alpha: {kind: design, text: "d = α·S + (1 − α)·I with equal weights: no source gives a reason to weight one part more (TOD-63); α = 0.3 / 0.5 / 0.7 compared in reports/lexicon/eval.md"}
   lexicon.v1_grades: {kind: requirement, text: "the supervisor's graded dictionary of TOD-44 (alarming 0.4, dangerous 0.7, critical 1.0) — lexicon levels L, M → alarming, H → dangerous, HH → critical, so the V1 keyword_danger terms stay"}
+  lexicon.shout_db: {kind: design, text: "25 dB above the background = the start of the H (shout) plateau of the V2 loudness term (config/fuzzy/v2/common.yaml: a raised voice is ≈ +20 dB over speech); shout-only words count only above it (TOD-63)"}
   lexicon.negation_factor: {kind: requirement, text: "0.3 for a negated danger word (TOD-63), off by default (lexicon.negation)"}

@@ -17,7 +17,9 @@ Lookup, constant time per token whatever the size of the lexicon:
 3. single words: a hash table lemma → entry;
 4. phrases («викличте швидку», "call the police"): an Aho–Corasick automaton over the lemma sequence (pyahocorasick)
    — one pass over the fragment;
-5. optional, off by default: edit distance 1 for words of 6+ letters (SymSpell-style precomputed deletes) and
+5. shout-only words («поліція», «ніж», «кров», «швидка»: a threat only when shouted) count only in a fragment at
+   least ``shout_db`` dB above the microphone's background (``loudness_db`` of the speech event);
+6. optional, off by default: edit distance 1 for words of 6+ letters (SymSpell-style precomputed deletes) and
    negation («не» / "not" up to 2 tokens before → degree × ``negation_factor``).
 
 Storage: the master copy is the SQLite file ``lexicon.db`` (``modules/audio/lexicon_store.py`` writes it, with a
@@ -89,6 +91,7 @@ class Entry:
     i: float              # emotion intensity (NRC)
     degree: float         # d = α·S + (1 − α)·I
     is_phrase: bool
+    shout: bool = False   # counts only in a loud fragment (≥ lexicon.shout_db above the background)
 
     @property
     def grade(self) -> float:
@@ -130,8 +133,9 @@ class Compiled:
     def __init__(self, entries: Sequence[Entry], forms: Iterable[Tuple[str, str, int]], fuzzy: bool = False):
         self.words: Dict[str, Entry] = {}
         self.phrases: Dict[str, Entry] = {}
+        self.shouts: Dict[str, Entry] = {}            # words that are a threat only when shouted
         for entry in entries:
-            (self.phrases if entry.is_phrase else self.words)[entry.lemma] = entry
+            (self.shouts if entry.shout else self.phrases if entry.is_phrase else self.words)[entry.lemma] = entry
         self.forms: Dict[str, str] = {}               # form → lemma (identity forms not stored)
         self.blocked: set = set()                     # forms that are a common other word («ніж» = than)
         for form, lemma, kind in forms:
@@ -159,7 +163,7 @@ class Compiled:
                         self.deletes.setdefault(variant, []).append((form, lemma))
 
     def __len__(self) -> int:
-        return len(self.words) + len(self.phrases)
+        return len(self.words) + len(self.phrases) + len(self.shouts)
 
     def lemma(self, token: str) -> str:
         return self.forms.get(token, token)
@@ -190,6 +194,7 @@ class Lexicon:
     def __init__(self, entries: Sequence[Dict[str, Any]] = (), forms: Iterable[Tuple[str, str, int]] = (),
                  alpha: float = 0.5, levels: Optional[Dict[str, float]] = None, fuzzy: bool = False,
                  negation: bool = False, negation_factor: float = 0.3, exclamation_factor: float = 1.0,
+                 shout_db: float = 25.0,
                  db: Optional[str] = None, seed: Optional[str] = None, reload_sec: float = 2.0,
                  clock: Callable[[], float] = time.monotonic):
         if not 0.0 <= float(alpha) <= 1.0:
@@ -198,6 +203,7 @@ class Lexicon:
         self.levels = {**LEVELS, **(levels or {})}
         self.fuzzy, self.negation = bool(fuzzy), bool(negation)
         self.negation_factor, self.exclamation_factor = float(negation_factor), float(exclamation_factor)
+        self.shout_db = float(shout_db)
         self.db, self.seed = db, seed
         self.reload_sec, self.clock = float(reload_sec), clock
         self.version: Optional[str] = None
@@ -222,14 +228,16 @@ class Lexicon:
         return cls.load(db=cfg.get("db", DEFAULT_DB), seed=cfg.get("seed", DEFAULT_SEED),
                         alpha=cfg.get("alpha", 0.5), levels=cfg.get("levels"), fuzzy=cfg.get("fuzzy", False),
                         negation=cfg.get("negation", False), negation_factor=cfg.get("negation_factor", 0.3),
-                        exclamation_factor=cfg.get("exclamation_factor", 1.0), reload_sec=cfg.get("reload_sec", 2.0))
+                        exclamation_factor=cfg.get("exclamation_factor", 1.0), reload_sec=cfg.get("reload_sec", 2.0),
+                        shout_db=cfg.get("shout_db", 25.0))
 
     def degree(self, level: str, i: float) -> float:
         return round(min(1.0, max(0.0, self.alpha * self.levels[level] + (1 - self.alpha) * float(i))), 4)
 
     def _compile(self, rows: Sequence[Dict[str, Any]], forms: Iterable[Tuple[str, str, int]]) -> Compiled:
         entries = [Entry(str(r["lemma"]), str(r["lang"]), str(r["category"]), str(r["level"]), float(r["i"]),
-                         self.degree(str(r["level"]), float(r["i"])), bool(int(r["is_phrase"]))) for r in rows]
+                         self.degree(str(r["level"]), float(r["i"])), bool(int(r["is_phrase"])),
+                         bool(int(r.get("shout") or 0))) for r in rows]
         return Compiled(entries, forms, self.fuzzy)
 
     def _stat(self) -> Optional[Tuple[float, int]]:
@@ -268,17 +276,29 @@ class Lexicon:
 
     # --- lookup -----------------------------------------------------------------------------------------------------
 
-    def scan(self, text: str) -> Scan:
-        """:return: the tokens and every danger word / phrase of the text"""
+    def shouted(self, loudness_db: Optional[float]) -> bool:
+        """:return: the fragment is a shout: at least ``shout_db`` above the microphone's background"""
+        return loudness_db is not None and float(loudness_db) >= self.shout_db
+
+    def scan(self, text: str, loudness_db: Optional[float] = None) -> Scan:
+        """
+        :param loudness_db: how loud the fragment was, dB above the microphone's background (None: unknown) — the
+                            shout-only words («Поліція!», «Ніж!», «Кров!») count only when it is a shout
+        :return: the tokens and every danger word / phrase of the text
+        """
         self.maybe_reload()
         lex = self.compiled
         tokens = normalise(text)
         hits: List[Hit] = []
         lemmas = [lex.lemma(t) for t in tokens]
+        shout = self.shouted(loudness_db)
         for k, (token, lemma) in enumerate(zip(tokens, lemmas, strict=True)):
             entry = None if token in lex.blocked else lex.words.get(lemma)
             if entry is not None:
                 hits.append(Hit(k, 1, entry, "word", token))
+                continue
+            if shout and lemma in lex.shouts:             # a blocked form counts too: «Ніж!» shouted is a knife
+                hits.append(Hit(k, 1, lex.shouts[lemma], "shout", token))
                 continue
             known = token in lex.blocked or token in lex.forms     # a real word of another lemma: no near miss
             near = None if known else lex.fuzzy(token)
@@ -319,16 +339,17 @@ class Lexicon:
                 degrees[k] = max(degrees[k], min(1.0, hit.entry.degree * factor))
         return counts, degrees
 
-    def score(self, text: str) -> Dict[str, Any]:
+    def score(self, text: str, loudness_db: Optional[float] = None) -> Dict[str, Any]:
         """:return: {n_total, n_danger, t_basic = N_dangerous / N_total, t_weighted = Σ degree / N_total, exclaimed,
-        matches (strongest first)}"""
-        scan = self.scan(text)
+        shouted, matches (strongest first)} — ``loudness_db``: see ``scan``"""
+        scan = self.scan(text, loudness_db)
         counts, degrees = self.token_weights(scan)
         n = len(scan.tokens)
         return {"n_total": n, "n_danger": round(sum(counts), 4),
                 "t_basic": round(min(1.0, sum(counts) / n), 4) if n else 0.0,
                 "t_weighted": round(min(1.0, sum(degrees) / n), 4) if n else 0.0,
                 "degree_sum": round(sum(degrees), 4), "exclaimed": scan.exclaimed,
+                "shouted": self.shouted(loudness_db),
                 "matches": self.matches(scan)}
 
     def matches(self, scan: Scan) -> List[Dict[str, Any]]:
@@ -347,7 +368,7 @@ class Lexicon:
 
 # --- reading the stores ---------------------------------------------------------------------------------------------
 
-ENTRY_COLUMNS = ("lemma", "lang", "category", "level", "i", "is_phrase")
+ENTRY_COLUMNS = ("lemma", "lang", "category", "level", "i", "is_phrase", "shout")
 
 
 def read_db(path: str) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str, int]], Optional[str]]:

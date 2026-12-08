@@ -22,6 +22,10 @@
 # An item is "word=english gloss" (the gloss = the checked translation looked up in NRC; omitted for English) or
 # {w: word, gloss: …, exclude: [forms that are common other words]}. Phrases are matched as lemma sequences.
 # Obscene words / slurs are never danger words (HurtLex is used only to flag them, tools/lexicon_build.py).
+# `uk_shout` / `en_shout`: words taken from the phrases that are no threat in ordinary speech («поліція», «ніж» = than,
+# «кров» on a test form) but are one when shouted alone — they count only in a fragment at least lexicon.shout_db
+# above the microphone's background (`python -m tools.lexicon_build shout-candidates` lists every word of the
+# phrases that is not an entry; the reviewer picks the ones that are a threat when shouted).
 levels: {L: 0.25, M: 0.5, H: 0.75, HH: 1.0}
 added: "2026-12-08"            # date the entries of this taxonomy were drafted (added_at of the seed)
 # objects a category's threats are typical for (dashboard filter, report counts); every word counts everywhere
@@ -287,6 +291,8 @@ categories:
                  "asthma attack", "he is bleeding", "she is bleeding", "badly hurt", "swallowed a battery",
                  "the patient fell", "fell off the ladder", "cut himself with a knife", "my chest hurts",
                  "chest pain", "i can't breathe properly"]
+    uk_shout: ["кров=blood"]
+    en_shout: ["blood"]
   self_harm:
     name_uk: "Самоушкодження"
     axis: medical
@@ -406,6 +412,7 @@ categories:
                  "з ним ніж=a knife with him", "взяв ніж=took a knife", "схопив ніж=grabbed a knife"]
     en_phrases: ["drop the knife", "drop the gun", "put the gun down", "he is armed", "she is armed",
                  "pulled a knife", "pulled a gun", "has a weapon"]
+    uk_shout: [{w: "ніж", gloss: "knife"}]
   robbery:
     name_uk: "Пограбування, розбій"
     axis: crime
@@ -519,6 +526,10 @@ categories:
     en_phrases: ["help me", "somebody help", "call the police", "call an ambulance", "call 911", "call 112",
                  "we need help", "please help", "get a doctor", "save us", "call for help", "call security",
                  "get security"]
+    uk_shout: ["поліція=police", "поліцейський=police officer", "пожежник=firefighter", "рятувальник=rescuer",
+               "лікар=doctor", "медсестра=nurse", "охорона=security", "охоронець=guard", "швидка=ambulance",
+               "допомога=help"]
+    en_shout: ["police", "ambulance", "doctor", "nurse", "security", "guard", "firefighter", "medic"]
   danger_generic:
     name_uk: "Небезпека невідомого типу"
     axis: help
@@ -556,6 +567,8 @@ categories:
                  "п'яний водій=drunk driver", "наїхала машина=a car ran over"]
     en_phrases: ["car crash", "hit by a car", "run over", "the driver fled", "trapped in the car", "drunk driver",
                  "lying in the road", "car accident"]
+    uk_shout: ["машина=car"]
+    en_shout: ["car"]
   workplace_accident:
     name_uk: "Виробнича травма"
     axis: medical
@@ -594,6 +607,8 @@ categories:
                  "генератор не запустився=generator failed"]
     en_phrases: ["code blue", "no oxygen", "oxygen ran out", "ventilator failure", "power outage in the icu",
                  "sats are dropping", "blood pressure is dropping", "generator failed", "patient is not breathing"]
+    uk_shout: ["кисень=oxygen", "дефібрилятор=defibrillator", "реанімація=resuscitation"]
+    en_shout: ["oxygen", "defibrillator"]
   firefighter_distress:
     name_uk: "Рятувальник у небезпеці"
     axis: civil
@@ -651,6 +666,7 @@ categories:
                  "не повернулася додому=didn't come home"]
     en_phrases: ["my child is missing", "can't find my kid", "lost child", "patient is missing", "has gone missing",
                  "never came home"]
+    uk_shout: ["дитина=child"]
   domestic_violence:
     name_uk: "Домашнє насильство"
     axis: crime

@@ -203,7 +203,7 @@ def test_routine_talk_is_not_a_threat(lexicon, text):
 
 def test_lexicon_has_no_property_or_routine_categories(rows):
     assert not {r["category"] for r in rows} & {"medical_minor", "drugs", "custody_escape", "fear"}
-    lemmas = {(r["lemma"], r["lang"]) for r in rows}
+    lemmas = {(r["lemma"], r["lang"]) for r in rows if r["shout"] == "0"}          # shout-only words: below
     for lemma in ("крадіжка", "злодій", "булінг", "поліція", "кров", "ой", "стоп", "шантаж"):
         assert (lemma, "uk") not in lemmas, lemma
     for lemma in ("theft", "steal", "police", "blood", "bullying"):
@@ -232,3 +232,58 @@ def test_every_word_is_checked_whatever_the_object_of_the_location():
     for location, text in texts.items():
         a.observe(make_event("audio", "speech", {"text": text}, location_id=location, device_id="m"), 0)
         assert a.evaluate(location, 1)["inputs"]["t_threat"] > 0, (location, text)
+
+
+# --- shout-only words (TOD-63): a threat only when shouted ----------------------------------------------------------
+
+@pytest.mark.parametrize("text, lemma", [("Поліція!", "поліція"), ("Ніж!", "ніж"), ("Кров!", "кров"),
+                                         ("Швидку!", "швидка"), ("Лікаря!", "лікар"), ("Police!", "police"),
+                                         ("Кисню!", "кисень")])
+def test_shout_words_count_only_when_shouted(lexicon, text, lemma):
+    assert lexicon.score(text)["matches"] == []                         # loudness unknown
+    assert lexicon.score(text, 10)["matches"] == []                     # an ordinary voice
+    shouted = lexicon.score(text, 30)
+    assert shouted["shouted"] and shouted["t_basic"] == 1.0 and shouted["matches"][0]["entry"] == lemma
+    assert shouted["matches"][0]["kind"] == "shout"
+
+
+def test_shout_words_come_from_the_phrases_and_are_reviewed(rows):
+    shouts = [r for r in rows if r["shout"] == "1"]
+    assert {r["lang"] for r in shouts} == {"uk", "en"} and all(r["is_phrase"] == "0" for r in shouts)
+    phrase_words = {(w, r["lang"]) for r in rows if r["is_phrase"] == "1" for w in r["lemma"].split()}
+    assert sum((r["lemma"], r["lang"]) in phrase_words for r in shouts) >= len(shouts) - 3
+
+
+def test_calm_talk_with_a_shout_word_is_not_a_threat(lexicon):
+    assert lexicon.score("Поліція приїхала на виклик", 8)["matches"] == []
+    assert lexicon.score("Візьміть кров на аналіз", 5)["matches"] == []
+    assert lexicon.score("Пожежа!", 5)["t_basic"] == 1.0                 # ordinary danger words need no shout
+
+
+def test_acoustic_subsystem_takes_the_loudness_of_the_fragment():
+    import yaml
+
+    from core.events import make_event
+    from modules.hfs.v2.acoustic import AcousticSubsystem
+
+    with open(os.path.join(REPO, "config.yaml"), encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    cfg["lexicon"] = {**cfg["lexicon"], "db": None, "seed": SEED}
+    a = AcousticSubsystem.from_files(os.path.join(REPO, "config", "fuzzy", "v2"), cfg)
+    for location, loudness in (("a", 32.0), ("b", 6.0)):
+        a.observe(make_event("audio", "speech", {"text": "Поліція!", "loudness_db": loudness}, location_id=location,
+                             device_id="m"), 0)
+    a.observe(make_event("audio", "audio_level", {"intensity_db": 30.0}, location_id="c", device_id="m"), 0)
+    a.observe(make_event("audio", "speech", {"text": "Ніж!"}, location_id="c", device_id="m"), 0)   # level fallback
+    assert a.evaluate("a", 1)["inputs"]["t_threat"] == 1.0 and a.evaluate("b", 1)["inputs"]["t_threat"] == 0
+    assert a.evaluate("c", 1)["inputs"]["t_threat"] == 1.0
+
+
+def test_store_adds_a_shout_word(tmp_path):
+    store = LexiconStore(str(tmp_path / "x.sqlite"), SCHEMA, seed=SEED)
+    entry = store.add("сокира", "uk", "weapon", source="test", by="a", shout=True)
+    assert entry["shout"] == 1 and entry["level"] == "H"
+    with pytest.raises(ValueError):
+        store.add("викличте охорону", "uk", "help_call", source="test", by="a", shout=True)   # one word only
+    reader = Lexicon.load(db=str(tmp_path / "x.sqlite"), seed=SEED)
+    assert reader.score("Сокира!", 30)["matches"][0]["kind"] in ("word", "shout")

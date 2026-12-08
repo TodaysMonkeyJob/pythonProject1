@@ -26,7 +26,7 @@ class Match:
     entry: str           # lexicon lemma (or lemma sequence)
     grade: float         # A4 grade of the level
     level: str           # L / M / H / HH
-    kind: str            # word | phrase | fuzzy
+    kind: str            # word | phrase | shout | fuzzy
     degree: float = 0.0  # d = α·S + (1 − α)·I
     category: str = ""
     distance: int = 0
@@ -55,23 +55,24 @@ class DangerWords:
         cfg.update(overrides)
         return cls(Lexicon.from_config(cfg), cfg.get("v1_grades"))
 
-    def _matches(self, text: str) -> List[Match]:
+    def _matches(self, text: str, loudness_db: Optional[float] = None) -> List[Match]:
         out = []
-        for m in self.lexicon.score(text)["matches"]:
+        for m in self.lexicon.score(text, loudness_db)["matches"]:
             out.append(Match(m["word"], m["entry"], self.v1_grades[m["level"]], m["level"], m["kind"], m["degree"],
                              m["category"], m.get("distance", 0), bool(m.get("negated"))))
         return out
 
-    def find(self, text: str) -> List[Match]:
-        """:return: every danger word / phrase in the text, strongest first"""
-        return self._matches(text)
+    def find(self, text: str, loudness_db: Optional[float] = None) -> List[Match]:
+        """:return: every danger word / phrase in the text, strongest first (``loudness_db``: dB above the
+        background — shout-only words count only in a shout)"""
+        return self._matches(text, loudness_db)
 
-    def token_grades(self, text: str) -> Tuple[List[str], List[float]]:
+    def token_grades(self, text: str, loudness_db: Optional[float] = None) -> Tuple[List[str], List[float]]:
         """:return: (tokens, danger degree of every token: the strongest match covering it, 0 for a calm word)"""
-        scan = self.lexicon.scan(text)
+        scan = self.lexicon.scan(text, loudness_db)
         return scan.tokens, self.lexicon.token_weights(scan)[1]
 
-    def threat(self, text: str, mode: str = "count") -> Dict[str, Any]:
+    def threat(self, text: str, mode: str = "count", loudness_db: Optional[float] = None) -> Dict[str, Any]:
         """
         V2-4 (TOD-60) threat level of one speech fragment (one VAD segment):
 
@@ -82,13 +83,13 @@ class DangerWords:
         """
         if mode not in THREAT_MODES:
             raise ValueError(f"threat mode must be one of {THREAT_MODES}, got {mode!r}")
-        score = self.lexicon.score(text)
+        score = self.lexicon.score(text, loudness_db)
         value = score["t_basic"] if mode == "count" else score["t_weighted"]
         return {"threat": value, "words": score["n_total"], "dangerous": score["n_danger"],
                 "degree_sum": score["degree_sum"], "t_basic": score["t_basic"], "t_weighted": score["t_weighted"],
-                "exclaimed": score["exclaimed"], "matches": score["matches"][:3]}
+                "exclaimed": score["exclaimed"], "shouted": score["shouted"], "matches": score["matches"][:3]}
 
-    def grade(self, text: str) -> Tuple[float, List[Match]]:
+    def grade(self, text: str, loudness_db: Optional[float] = None) -> Tuple[float, List[Match]]:
         """:return: (keyword_danger 0..1 = the A4 grade of the strongest match, matches)"""
-        matches = self.find(text)
+        matches = self.find(text, loudness_db)
         return max((m.grade for m in matches if not m.negated), default=0.0), matches
