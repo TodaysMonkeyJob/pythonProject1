@@ -116,9 +116,12 @@ class SharedFrameConsumer(BaseModule):
         from core.device_manager import buffer_name
 
         p = event.payload
-        if p.get("kind") != "camera" or not self.discovery:
+        # TOD-66: only the registry events — device_health of a camera (no device_id in its payload) made actions /
+        # identity crash with KeyError at every start
+        if event.type not in ("device_online", "device_offline", "device_updated") or p.get("kind") != "camera" \
+                or not self.discovery:
             return
-        device_id = p["device_id"]
+        device_id = p.get("device_id") or event.device_id
         if event.type == "device_offline" or (event.type == "device_updated" and not p.get("enabled", True)):
             slot = self.scheduler.remove(device_id)
             if slot is not None:

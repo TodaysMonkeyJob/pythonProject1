@@ -28,6 +28,16 @@ The order of the pipeline: microphone frames (30 ms, 16 kHz) → loudness above 
 * **A microphone sends nothing**: no frame for `audio.mic.no_signal_sec` (10 s) → `device_health` `no_signal`
   («звук: немає сигналу»), a microphone that cannot be opened → `open_failed` with the error; both in the log, on the
   Devices page and excluded by the HFS (`hfs.health.exclude`) until the sound is back.
+* **Text comes a minute late**: every `speech` event carries `timing_sec` {queue, asr, speaker, total} and the log
+  prints one line per segment. Local Whisper base transcribes 3 s of speech in ≈ 1.1 s on the dev Mac (speaker
+  identification ≈ 0.03 s). A location in multiagent mode uses Azure Whisper; it used the LLM's 30 s timeout × 2 tries
+  (+ a second request when the language is not uk / en), so a slow Azure held phrases 60–95 s. Since TOD-66 Azure
+  gets `audio.mic.azure_timeout_sec` (10 s, no retry) and the segment is then transcribed locally.
+* **One microphone never gives text while another one in the room does**: set `audio.mic.debug_dir` (e.g.
+  `data/audio_debug`, git-ignored) — segments Whisper heard no speech in are kept as WAV, as recorded and as sent, to
+  listen to what the microphone delivers.
+* **The «Розмова» tab shows a location**: speech of a microphone in another location (e.g. a phone in `unassigned`)
+  appears there, not here — assign the microphone on the Devices page.
 * The Devices page shows for every microphone its live loudness above the background and the last recognised phrase.
 * End-to-end test: `tests/test_audio_e2e.py` (frames → controller → Whisper → lexicon → R3); with real Whisper on
   macOS: `AUDIO_E2E_WHISPER=1 python -m pytest tests/test_audio_e2e.py`.

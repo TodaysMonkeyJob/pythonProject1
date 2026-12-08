@@ -502,6 +502,10 @@ Plus scripts that compare Whisper models (accuracy / latency / memory).
   where, hint for a missing package) before the process exits; `core/requirements_check.py` (called by `main.py`)
   names the requirements the interpreter lacks; the lexicon matches phrases without pyahocorasick (slower fallback).
   `tests/test_audio_e2e.py` (real Whisper: `AUDIO_E2E_WHISPER=1`).
+  Latency: `speech.timing_sec` {queue, asr, speaker, total} + one log line per segment; Azure Whisper for speech has
+  its own `audio.mic.azure_timeout_sec` (10, no retry → local). `audio.mic.debug_dir` (off) keeps segments Whisper
+  heard nothing in as WAV. The vision consumer handles only device_online / offline / updated (a camera's
+  device_health crashed actions / identity with KeyError).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —
