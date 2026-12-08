@@ -36,6 +36,10 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from system_setup.logger_setup import init_logger
+
+logger = init_logger()
+
 APOSTROPHES = "ʼ’`´‘"
 QUOTES = "«»„“”‟\""
 TOKEN = re.compile(r"[\w'\-]+", re.UNICODE)
@@ -144,14 +148,22 @@ class Compiled:
             elif form != lemma:
                 self.forms.setdefault(form, lemma)    # the first registration wins (danger lemmas come first)
         self.automaton = None
+        self.by_first: Dict[str, List[Tuple[str, ...]]] = {}    # fallback without pyahocorasick (TOD-66)
         if self.phrases:
-            import ahocorasick
-
-            automaton = ahocorasick.Automaton()
-            for key in self.phrases:
-                automaton.add_word(f" {key} ", key)
-            automaton.make_automaton()
-            self.automaton = automaton
+            try:
+                import ahocorasick
+            except ImportError:
+                logger.warning("pyahocorasick is not installed: phrases are matched by their first word "
+                               "(same results, slower at millions of phrases) — pip install -r requirements.txt")
+                for key in self.phrases:
+                    words = tuple(key.split())
+                    self.by_first.setdefault(words[0], []).append(words)
+            else:
+                automaton = ahocorasick.Automaton()
+                for key in self.phrases:
+                    automaton.add_word(f" {key} ", key)
+                automaton.make_automaton()
+                self.automaton = automaton
         self.deletes: Optional[Dict[str, List[Tuple[str, str]]]] = None     # variant → [(form, lemma)]
         if fuzzy:
             self.deletes = {}
@@ -317,6 +329,12 @@ class Lexicon:
                 if first is not None:
                     size = key.count(" ") + 1
                     hits.append(Hit(first, size, lex.phrases[key], "phrase", " ".join(tokens[first:first + size])))
+        elif lex.by_first and tokens:
+            for first, lemma in enumerate(lemmas):
+                for words in lex.by_first.get(lemma, ()):
+                    if tuple(lemmas[first:first + len(words)]) == words:
+                        hits.append(Hit(first, len(words), lex.phrases[" ".join(words)], "phrase",
+                                        " ".join(tokens[first:first + len(words)])))
         if self.negation:
             for hit in hits:
                 hit.negated = any(t in NEGATIONS for t in tokens[max(0, hit.start - 2):hit.start])

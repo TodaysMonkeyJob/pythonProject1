@@ -11,6 +11,27 @@ monotonic: `reports/surfaces/`).
 | `keyword_danger` | `modules/audio/keywords.py` over the L1 lexicon (`modules/audio/lexicon.py`, `data/lexicon`, `docs/lexicon_sources.md`) | graded words and phrases UA + EN (levels L, M → alarming 0.4, H → dangerous 0.7, HH → critical 1.0, `lexicon.v1_grades`); every inflected form, phrases on lemmas, optional edit distance; `danger_words` in every `speech` event |
 | `speaker_unknown` | speaker identification (F10) | known 0, uncertain 0.5, unknown 1 |
 
+## Troubleshooting: no speech, no R3 (B1 / TOD-66)
+
+The order of the pipeline: microphone frames (30 ms, 16 kHz) → loudness above this microphone's background
+(`audio_level`) → WebRTC VAD → speech segment → **gain to `audio.mic.asr_target_dbfs` (−20 dBFS, at most
+`asr_max_gain_db` 40 dB)** → Whisper → lexicon (`danger_words`, `loudness_db` of the segment) → `speech` event → HFS.
+
+* **Whisper hears nothing** («Whisper не почув мови» in `trust_evidence`, no `speech` events, `sound` events do
+  arrive): a laptop microphone records speech at −50 … −65 dBFS; local Whisper then returns nothing or invents an
+  English sentence. Since TOD-66 every segment is raised before Whisper (measured on synthetic Ukrainian speech:
+  −50 … −65 dBFS raw → empty / English; raised → recognised). The log says how loud a dropped segment was.
+* **R3 never rises although speech is recognised**: check that the `hfs` module runs (`module_restarted` /
+  `module_error` alerts). `main.py` names the packages of `requirements.txt` the interpreter lacks at start; a module
+  that crashes publishes `module_error` with the exception and a hint (e.g. `pyahocorasick` missing in another
+  virtual environment — run `<that python> -m pip install -r requirements.txt`).
+* **A microphone sends nothing**: no frame for `audio.mic.no_signal_sec` (10 s) → `device_health` `no_signal`
+  («звук: немає сигналу»), a microphone that cannot be opened → `open_failed` with the error; both in the log, on the
+  Devices page and excluded by the HFS (`hfs.health.exclude`) until the sound is back.
+* The Devices page shows for every microphone its live loudness above the background and the last recognised phrase.
+* End-to-end test: `tests/test_audio_e2e.py` (frames → controller → Whisper → lexicon → R3); with real Whisper on
+  macOS: `AUDIO_E2E_WHISPER=1 python -m pytest tests/test_audio_e2e.py`.
+
 ## Sound types: no trained model yet
 
 The recorded noise set of the previous paper (keyboard, walking, fan) and scream samples are not in the repository

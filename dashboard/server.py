@@ -511,7 +511,10 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
         return {**{k: device[k] for k in ("device_id", "node_id", "kind", "transport", "name", "location_id",
                                           "enabled", "status", "last_seen")},
                 "running": alive, "fps": (heartbeat or {}).get("frame_fps"),
-                "mic_state": (heartbeat or {}).get("mic_state")}
+                "mic_state": (heartbeat or {}).get("mic_state"),
+                **({"sound": {k: heartbeat.get(k) for k in ("signal", "signal_error", "loudness_db", "last_text",
+                                                             "last_text_at")}}
+                   if device["kind"] == "mic" and heartbeat else {})}
 
     @app.get("/api/devices", dependencies=[Depends(auth)])
     def api_devices():

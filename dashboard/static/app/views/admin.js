@@ -94,6 +94,19 @@ function personCard(p, list, root) {
     }) }, "Видалити")));
 }
 
+// TOD-66: a microphone's live loudness, the last recognised phrase and its signal (no silent failure)
+const SIGNAL = { no_signal: "звук: немає сигналу", open_failed: "мікрофон не відкривається", starting: "звук: старт…" };
+function micSound(sound) {
+  if (!sound) return h("span", { class: "muted small" }, "звук: немає даних від модуля");
+  if (sound.signal && sound.signal !== "ok") {
+    return h("span", { class: "warn-text small", title: sound.signal_error || "" },
+             SIGNAL[sound.signal] || sound.signal, sound.signal_error ? ` (${sound.signal_error})` : "");
+  }
+  const loud = sound.loudness_db === null || sound.loudness_db === undefined ? "—" : `${sound.loudness_db} дБ над фоном`;
+  const text = sound.last_text ? ` · «${sound.last_text}» ${hms(sound.last_text_at)}` : " · мовлення ще не розпізнано";
+  return h("span", { class: "small" }, `звук: ${loud}${text}`);
+}
+
 export function renderDevices(root) {
   const options = (d) => [...store.locations.map((l) => h("option", { value: l.location_id, selected: l.location_id === d.location_id }, l.name)),
                           h("option", { value: "__new" }, "+ нова локація…")];
@@ -109,7 +122,8 @@ export function renderDevices(root) {
     h("label", { class: "muted" }, h("input", { type: "checkbox", checked: d.enabled, onchange: guard(async (e) => {
       await api("PATCH", `/api/devices/${encodeURIComponent(d.device_id)}`, { enabled: e.target.checked }); await loadDevices(); renderDevices(root); }) }), " увімк."),
     h("span", { class: "muted" }, d.status !== "online" ? `${d.status}${d.last_seen ? " · " + hms(d.last_seen) : ""}`
-                                  : d.kind === "camera" ? (d.fps ? `${d.fps} FPS` : "старт…") : d.kind === "mic" ? (d.mic_state || "старт…") : "online")));
+                                  : d.kind === "camera" ? (d.fps ? `${d.fps} FPS` : "старт…") : d.kind === "mic" ? (d.mic_state || "старт…") : "online"),
+    d.kind === "mic" && d.status === "online" ? micSound(d.sound) : null));
   const st = store.status || {}, fmt = (v, unit = "") => (v === null || v === undefined ? "—" : v + unit);
   const system = h("div", { class: "status-kv" }, [
     ["CPU", fmt(st.cpu_percent, "%")], ["температура CPU", fmt(st.cpu_temp_c, " °C")],

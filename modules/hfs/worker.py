@@ -32,7 +32,7 @@ EVIDENCE_EVENTS = ["gas_reading", "motion", "object_detected", "person_identifie
 # A5 (TOD-45): device self-diagnostics (device_health) that make a device's data unusable — no counters, no graded
 # trust: the device is excluded until it reports healthy, its subsystem works with the rest (partial)
 EXCLUDING_CHECKS = ("no_frames", "frozen_frame", "lens_covered", "stuck_silence", "wrong_sample_rate",
-                    "sensor_error", "flat_readings", "out_of_range")
+                    "sensor_error", "flat_readings", "out_of_range", "no_signal", "open_failed")
 KIND_SUBSYSTEM = {"gas": "gas", "camera": "camera", "mic": "audio"}
 SEVERITY = {"critical": "critical", "high": "warning"}
 

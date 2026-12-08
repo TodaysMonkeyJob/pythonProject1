@@ -50,6 +50,28 @@ logger = init_logger()
 STANDBY, ACTIVE = "standby", "active"
 
 
+def speech_level_dbfs(audio: np.ndarray, frame: int = 480) -> float:
+    """:return: the level of the speech in a segment: the 90th percentile of its frame levels, dBFS"""
+    levels = sorted(rms_dbfs(audio[i:i + frame]) for i in range(0, max(1, audio.size - frame + 1), frame))
+    return levels[min(len(levels) - 1, int(0.9 * len(levels)))] if levels else -90.0
+
+
+def normalise_gain(audio: np.ndarray, target_dbfs: float = -20.0,
+                   max_gain_db: float = 40.0) -> Tuple[np.ndarray, float]:
+    """
+    TOD-66: raise a quiet speech segment to ``target_dbfs`` before Whisper (never lowers it, at most ``max_gain_db``).
+    A laptop microphone records speech at −50 … −65 dBFS; local Whisper then returns nothing or invents an English
+    sentence, the same audio raised to −20 dBFS is recognised.
+
+    :return: (int16 audio, gain in dB)
+    """
+    gain = min(float(max_gain_db), max(0.0, float(target_dbfs) - speech_level_dbfs(audio)))
+    if gain < 0.5:
+        return audio, 0.0
+    scaled = np.clip(audio.astype(np.float64) * 10 ** (gain / 20), -32768, 32767).astype(np.int16)
+    return scaled, round(gain, 1)
+
+
 def rms_dbfs(frame: np.ndarray) -> float:
     """
     :param frame: int16 samples
@@ -305,6 +327,18 @@ class MicController(BaseModule):
         self.health = None                      # MicHealth, created when the source is open (actual sample rate)
         self.health_publisher = HealthPublisher(self.emit, "mic", (health_cfg or {}).get("health", {}).get(
             "refresh_sec", 300)) if health_cfg is not None else None
+        # TOD-66: no silent failure — a microphone that cannot be opened or sends no audio is a device_health event,
+        # an error in the log and a state on the dashboard (heartbeat); the HFS excludes it (hfs.health.exclude)
+        self.signal_health = HealthPublisher(self.emit, "mic", 300)
+        self.no_signal_sec = float(cfg.get("no_signal_sec", 10))
+        self.signal = "starting"                    # ok | no_signal | open_failed | starting
+        self.signal_error: Optional[str] = None
+        self._last_frame_at: Optional[float] = None
+        self.asr_target_dbfs = float(cfg.get("asr_target_dbfs", -20))
+        self.asr_max_gain_db = float(cfg.get("asr_max_gain_db", 40))
+        self.last_text: Optional[str] = None
+        self.last_text_at: Optional[str] = None
+        self.intensity_db: Optional[float] = None
 
     @property
     def scene_active(self) -> bool:
@@ -326,7 +360,27 @@ class MicController(BaseModule):
             self.scene_by_camera.clear()  # re-learnt from the next scene_active of the new location
 
     def heartbeat_payload(self) -> Dict[str, Any]:
-        return {"mic_state": self.state.state, "microphone_ok": self._source_ok}
+        """the dashboard's microphone row: state, live loudness, the last recognised phrase, signal (TOD-66)"""
+        return {"mic_state": self.state.state, "microphone_ok": self._source_ok, "signal": self.signal,
+                "signal_error": self.signal_error,
+                "loudness_db": None if self.intensity_db is None else round(self.intensity_db, 1),
+                "last_text": self.last_text, "last_text_at": self.last_text_at}
+
+    def _set_signal(self, signal: str, error: Optional[str] = None) -> None:
+        """Signal state of the microphone → log + device_health (no_signal / open_failed) when it changes."""
+        if signal == self.signal and error == self.signal_error:
+            return
+        previous, self.signal, self.signal_error = self.signal, signal, error
+        if signal == "ok":
+            if previous in ("no_signal", "open_failed"):
+                logger.warning(f"{self.device_id}: microphone sound is back")
+                self.signal_health.publish({}, self.clock(), force=True)
+            return
+        text = {"no_signal": f"звук: немає сигналу понад {self.no_signal_sec:.0f} с",
+                "open_failed": f"мікрофон не відкривається: {error}"}[signal]
+        logger.error(f"{self.device_id}: {text}")
+        self.signal_health.publish({signal: {"value": error or self.no_signal_sec, "detail": text}}, self.clock(),
+                                   force=True)
 
     def setup(self) -> None:
         device = self.cfg.get("device")
@@ -397,14 +451,22 @@ class MicController(BaseModule):
         try:
             frames = self.frame_source.read()
         except Exception as e:
-            logger.error(f"Microphone read failed: {e}")
+            logger.error(f"{self.device_id}: microphone read failed: {e}")
             self._source_ok = False
             self._next_open = self.clock() + 10
+            self._set_signal("open_failed", f"{type(e).__name__}: {e}")
             return
+        now = self.clock()
         if not frames:
+            if self._last_frame_at is None:
+                self._last_frame_at = now
+            elif now - self._last_frame_at >= self.no_signal_sec:
+                self._set_signal("no_signal")
             self._update_state(False, False)
             time.sleep(0.01)
             return
+        self._last_frame_at = now
+        self._set_signal("ok")
         for frame in frames:
             self.process_frame(np.asarray(frame, dtype=np.int16))
 
@@ -423,6 +485,7 @@ class MicController(BaseModule):
         speech = bool(self.vad(frame))
         now = self.clock()
         intensity = self.background.update(db, now)
+        self.intensity_db = intensity if self.background.background is not None else None
         relative = self.background.relative(db)
         if self.calibration is not None:
             self.calibration.observe(db, speech, now)
@@ -583,6 +646,9 @@ class MicController(BaseModule):
 
             clean = wiener_denoise(segment, self.noise.psd, float(self.cfg.get("denoise_min_gain", 0.1)))
             segment = np.clip(clean * 32768.0, -32768, 32767).astype(np.int16)
+        segment, gain = normalise_gain(segment, self.asr_target_dbfs, self.asr_max_gain_db)    # TOD-66
+        if gain:
+            logger.debug(f"{self.device_id}: speech raised by {gain} dB before Whisper")
         try:
             result = self._get_transcriber()(segment, self.sample_rate)
         except Exception as e:
@@ -590,6 +656,8 @@ class MicController(BaseModule):
             return
         segments = whisper_segments(result, duration)
         if not segments:
+            logger.info(f"{self.device_id}: Whisper heard no speech in a {duration:.1f} s segment "
+                        f"(speech {speech_level_dbfs(raw):.0f} dBFS before the gain)")
             if self.health_publisher is not None:      # F23: the VAD sent a segment Whisper found no speech in
                 self.emit("trust_evidence", {"channel": "vad", "kind": "mic", "verdict": "refute",
                                              "reason": f"Whisper не почув мови у {duration:.1f} с сегменті"})
@@ -619,6 +687,7 @@ class MicController(BaseModule):
                 payload.update(person_id=who.person_id, speaker_name=who.name, speaker_score=who.score,
                                speaker_status=who.status)
             event = self.emit("speech", payload)
+            self.last_text, self.last_text_at = piece.text[:120], payload["end"]
             self._log_transcript(event)
 
     def _diarize(self, segment: np.ndarray, duration: float):
@@ -673,11 +742,14 @@ class MicController(BaseModule):
         try:
             self.frame_source.open()
             self._source_ok = True
-            logger.info("Microphone opened")
+            self._last_frame_at = self.clock()
+            logger.info(f"{self.device_id}: microphone opened ({self.cfg.get('device') or 'default input'})")
         except Exception as e:
             self._source_ok = False
             self._next_open = self.clock() + 10
-            logger.error(f"Cannot open microphone: {e}; retrying in 10 s")
+            logger.error(f"{self.device_id}: cannot open microphone {self.cfg.get('device') or 'default input'!r}: "
+                         f"{e}; retrying in 10 s")
+            self._set_signal("open_failed", f"{type(e).__name__}: {e}")
 
 
 def run(event_queue, control_queue, config):
