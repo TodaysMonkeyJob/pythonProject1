@@ -135,3 +135,57 @@ def test_inference_is_fast_enough_for_the_pi():
         engine.infer(inputs, uncertainty)                    # full rule base + the width explanation
     ms = (time.perf_counter() - started) * 10
     assert ms < 2.5, f"{ms:.2f} ms on this machine (Pi 5 ≈ 4× slower; budget 10 ms)"
+
+
+# --- TOD-71: a triangle with an uncertain centre c ± δ (Mendel 2017) -------------------------------------------------
+
+def _tri(x, a, c, b):
+    return max(0.0, min((x - a) / (c - a), (b - x) / (b - c)))
+
+
+def test_triangle_with_uncertain_centre_has_the_textbook_shape():
+    from core.fuzzy.it2 import term_interval
+    from core.fuzzy.membership import parse_term
+
+    a, c, b, d = 0.2, 0.5, 0.8, 0.1
+    parts = parse_term(["tri", a, c, b])
+
+    def lmf(x):
+        return term_interval(parts, x, d, 0.0, 1.0)[0]
+
+    def umf(x):
+        return term_interval(parts, x, d, 0.0, 1.0)[1]
+    for x in (c - d, c - d / 2, c, c + d / 2, c + d):               # flat top of the upper function on [c − δ, c + δ]
+        assert umf(x) == pytest.approx(1.0)
+    assert umf(c - d - 0.15) == pytest.approx(0.5) and umf(c + d + 0.15) == pytest.approx(0.5)   # original slopes
+    assert umf(a - d) == 0 and umf(b + d) == 0 and umf(a - d + 0.01) > 0
+    assert lmf(c) == pytest.approx(1 - d / (c - a)) and lmf(c) < 1      # apex at c, below 1
+    for x in (0.35, 0.45, 0.55, 0.65):                                    # min of the triangles shifted by ±δ
+        assert lmf(x) == pytest.approx(min(_tri(x, a - d, c - d, b - d), _tri(x, a + d, c + d, b + d)))
+    assert lmf(c - 0.01) < lmf(c) and lmf(c + 0.01) < lmf(c)
+    for k in range(101):                                                  # upper ≥ type 1 ≥ lower, symmetric
+        x = k / 100
+        assert umf(x) + 1e-12 >= _tri(x, a, c, b) >= lmf(x) - 1e-12
+        assert umf(x) == pytest.approx(umf(2 * c - x)) and lmf(x) == pytest.approx(lmf(2 * c - x))
+    for k in range(101):                                                  # δ = 0: both are the type-1 triangle
+        x = k / 100
+        assert term_interval(parts, x, 0.0, 0.0, 1.0) == pytest.approx((_tri(x, a, c, b),) * 2)
+
+
+def test_km_corridor_contains_the_type1_value_and_collapses_without_error():
+    import os
+
+    from core.fuzzy.table import TableFIS, infer_interval
+
+    v2 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "fuzzy", "v2")
+    fis = TableFIS.load(os.path.join(v2, "air_lower.yaml"))
+    for x, dyn in ((0.1, 0.0), (0.3, 0.2), (0.55, -0.1), (0.9, 0.4)):
+        values = {"concentration": x, "dynamics": dyn}
+        result = fis.infer(values)
+        none = infer_interval(fis, values, {"concentration": 0.0, "dynamics": 0.0}, result)
+        assert none["interval"] == [result["value"], result["value"]] and none["width"] == 0
+        some = infer_interval(fis, values, {"concentration": 0.05, "dynamics": 0.05}, result)
+        lo, hi = some["interval"]
+        assert lo <= result["value"] <= hi and hi - lo > 0
+        more = infer_interval(fis, values, {"concentration": 0.1, "dynamics": 0.1}, result)
+        assert more["width"] >= some["width"] - 1e-9                          # wider error, wider corridor

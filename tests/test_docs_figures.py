@@ -62,7 +62,7 @@ def test_the_worked_example_matches_the_document():
 
 
 @pytest.mark.parametrize("forbidden", ["TOD-", "було змінено", "було додано", "реалізовано", "У нас є", "V2",
-                                        "версі", "N_небезпечних"])
+                                        "версі", "N_небезпечних", "адаптивн", "Адаптивн", "адитивн", "Адитивн"])
 def test_the_document_follows_the_writing_rules(forbidden):
     assert forbidden not in open(DOC, encoding="utf-8").read()
 

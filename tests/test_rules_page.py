@@ -40,7 +40,7 @@ def test_every_rule_is_in_a_table_and_in_the_list():
 
 def test_the_active_top_table_comes_first():
     text = rp.page(V2, GASES)
-    supervisor, additive = text.index("R — таблиця керівника"), text.index("R — адитивна таблиця")
+    supervisor, additive = text.index("R — таблиця керівника"), text.index("R — таблиця суми рівнів")
     assert supervisor < additive < text.index('<span class="alt">')
 
 
