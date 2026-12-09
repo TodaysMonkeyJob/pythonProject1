@@ -14,6 +14,7 @@ python3 -m venv .venv && source .venv/bin/activate && pip install -r requirement
 python main.py                          # whole system → http://127.0.0.1:8000 (main.py --mode autonomous|multiagent)
 python -m pytest && ruff check core modules tests tools experiments agents dashboard drivers
 python -m tools.make_docs_figures --pdf # figures + PDF of the short documentation (docs/system_part1_uk.md)
+python -m tools.make_rules_page         # every rule table on one page → docs/rules.html (dashboard: /rules)
 python -m tools.v2_report               # rule printouts, surfaces, golden examples, metrics → reports/v2/
 python -m tools.top_compare             # supervisor vs additive top table: surfaces, differences, scenarios
 python -m experiments.hfs.run --seed 42 # Article 1 scenarios → reports/article1_<date>/
@@ -25,6 +26,7 @@ python -m experiments.agents.run --seed 42   # Article 2 comparison → reports/
 | Document | What |
 | -- | -- |
 | [`docs/system_part1_uk.md`](docs/system_part1_uk.md) (+ PDF) | short description of the autonomous system in Ukrainian: structure, rule matrices, threat cube, worked example |
+| [`docs/rules.html`](docs/rules.html) | every rule of the autonomous system on one page (tables, numbered Ukrainian rules, terms, safety rules), generated from the configs; live on the dashboard at `/rules` (`?location=<id>` marks the rules of the last decision) |
 | [`docs/logic/`](docs/logic/README.md) | full human documentation (Ukrainian): autonomous and multi-agent parts, formulas, sources |
 | [`docs/modes.md`](docs/modes.md), [`docs/agents.md`](docs/agents.md), [`docs/article2_architecture.md`](docs/article2_architecture.md) | modes and the multi-agent system |
 | [`docs/sensors.md`](docs/sensors.md), [`docs/calibration.md`](docs/calibration.md), [`docs/uncertainty.md`](docs/uncertainty.md) | gas sensors and drivers, persistent calibration, measured sensor uncertainty |

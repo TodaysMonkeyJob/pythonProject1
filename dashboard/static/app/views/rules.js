@@ -26,6 +26,8 @@ export async function renderRules(view) {
           data.registered ? `${data.rules.length} правил · зареєстрована` : "НЕ зареєстрована — зміна без схвалення?"),
         h("input", { type: "search", placeholder: "пошук", value: filter, "aria-label": "пошук правил",
                      oninput: (e) => { filter = e.target.value; draw(); } })),
+      h("p", { class: "muted small" }, "Таблиці правил автономної системи (R1, R2, R3, R) — ",
+        h("a", { href: "/rules", target: "_blank", rel: "noopener" }, "окрема сторінка /rules"), "."),
       h("p", { class: "muted small" }, "Зміни: python -m tools.rules propose <файл> → перевірка й регресійний гейт → approve --by --role --comment."),
       h("table", { class: "rules-table" },
         h("thead", {}, h("tr", {}, ["id", "розділ", "правило", "вага", "джерело", "обґрунтування", "додано",

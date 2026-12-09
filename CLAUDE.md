@@ -531,6 +531,17 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   additive ≥ supervisor everywhere, mean +0.07, max +0.32; 50 scenarios disagree only on x08). Experiment variant
   `v2_additive` (no `v2_conservative` / `v2_joint`). `docs/figures`: `threat_cube_slices_additive.png`,
   `top_difference.png`; `example.json` carries `up` (passed-up values) and `r_additive`.
+- V2-8 (TOD-70) rules page: `python -m tools.make_rules_page` → `docs/rules.html` (self-contained, no external
+  CSS / JS; also written by `tools/make_docs_figures.py`), generated only from `config/fuzzy/v2/*.yaml` +
+  `config/gases.yaml`: sections air lower (3 × 12, `TableFIS.instance`), R1 16, video 24 (8 common + 8 + 8, common
+  cells dashed), R3 9, top 64 + 64 (active table first, badge; 4 slices by R3), safety rules 2 (+ C_crit / LEL table);
+  per system coloured matrices, numbered Ukrainian rules (conditions in input order), membership mini-plots (inline
+  SVG), inference line; search + subsystem / level filters (vanilla JS). Each rule carries `match` = the English text
+  `TableFIS.infer` reports when it fires. Dashboard `GET /rules[?location=<id>]` (auth, read-only) renders it from the
+  live configs and highlights the rules of the location's latest `hfs_risk` (`DashboardState.hfs_last`;
+  `fired_rules_by_level` = R1 / R2 / R3 / top, first 5 each — the air lower nodes are not in it). Link from `#/rules`.
+  `tests/test_rules_page.py`: counts, list = matrix per system, a changed config cell changes the page, committed copy
+  fresh.
 - V2-9 (TOD-71): `core/fuzzy/it2.py` was already the textbook triangle with an uncertain centre (UMF = trapezoid with a
   flat top on [c − δ, c + δ], LMF = min of the ±δ-shifted triangles, apex at c below 1) — only the hand-made Fig. 17
   of `make_docs_figures.type2` was wrong; it now plots `term_interval` itself (`tests/test_it2.py`: shape, UMF ≥
