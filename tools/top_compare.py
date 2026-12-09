@@ -33,7 +33,7 @@ from modules.hfs.v2.top import INPUTS, TABLES, TopLevelV2  # noqa: E402
 OUT = os.path.join("reports", "v2", "top_compare")
 FIXED = (0.0, 0.25, 0.5, 0.75, 1.0)
 LABEL = {"r1": "R1 — повітря", "r2": "R2 — відео", "r3": "R3 — звук"}
-NAME_UK = {"supervisor": "таблиця керівника", "additive": "адитивна таблиця"}
+NAME_UK = {"supervisor": "таблиця керівника", "additive": "таблиця суми рівнів"}
 ORDER = {"L": 0, "M": 1, "H": 2, "HH": 3}
 LEVEL_ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 
@@ -96,7 +96,7 @@ def plot_difference(diff: Dict[float, np.ndarray], path: str, values: Optional[L
         ax.set_title(f"R3 = {v:g}", fontsize=10)
         ax.set_xlabel(LABEL["r1"], fontsize=9)
         ax.set_ylabel(LABEL["r2"], fontsize=9)
-    fig.colorbar(mesh, ax=axes[0].tolist(), label="R(адитивна) − R(керівника)", shrink=0.85)
+    fig.colorbar(mesh, ax=axes[0].tolist(), label="R(сума рівнів) − R(керівника)", shrink=0.85)
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return path
@@ -251,7 +251,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     diff = {v: z["additive"][v] - z["supervisor"][v] for v in FIXED}
     figures.append(os.path.basename(plot_difference(diff, os.path.join(args.out, "difference_r1_r2.png"))))
     figures.append(os.path.basename(plot_surfaces(diff, os.path.join(args.out, "difference_r1_r2_3d.png"),
-                                                  "R(адитивна) − R(керівника)", "ΔR", "RdBu_r", (-1, 1))))
+                                                  "R(сума рівнів) − R(керівника)", "ΔR", "RdBu_r", (-1, 1))))
     cells = {name: cube_cells(args.dir, name) for name in TABLES}
     for name in TABLES:
         figures.append(os.path.basename(cube_png(cells[name], args.out, f"cube_{name}",

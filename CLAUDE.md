@@ -531,6 +531,12 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   additive ≥ supervisor everywhere, mean +0.07, max +0.32; 50 scenarios disagree only on x08). Experiment variant
   `v2_additive` (no `v2_conservative` / `v2_joint`). `docs/figures`: `threat_cube_slices_additive.png`,
   `top_difference.png`; `example.json` carries `up` (passed-up values) and `r_additive`.
+- V2-9 (TOD-71): `core/fuzzy/it2.py` was already the textbook triangle with an uncertain centre (UMF = trapezoid with a
+  flat top on [c − δ, c + δ], LMF = min of the ±δ-shifted triangles, apex at c below 1) — only the hand-made Fig. 17
+  of `make_docs_figures.type2` was wrong; it now plots `term_interval` itself (`tests/test_it2.py`: shape, UMF ≥
+  type 1 ≥ LMF, KM corridor contains the type-1 value and collapses at δ = 0). No rule table changes at run time;
+  "adaptive" in the code is only the motion detector's background model. The Ukrainian name of the `additive` top
+  table is «таблиця суми рівнів» (the supervisor read «адитивна» as «адаптивна»; the docs test forbids both words).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

@@ -126,28 +126,36 @@ def membership(name: str, terms: TermSet, out: str) -> str:
 
 
 def type2(out: str) -> str:
-    """A triangular type-1 term and its interval type-2 footprint (feet and peak moved by ±δ)."""
+    """A triangular type-1 term and its interval type-2 set with an uncertain centre c ± δ (Mendel 2017), computed by
+    the engine's own ``core.fuzzy.it2.term_interval``: the upper function is a trapezoid with a flat top on
+    [c − δ, c + δ], the lower one the min of the triangles shifted by ±δ (apex at c, below 1)."""
+    from core.fuzzy.it2 import term_interval
+    from core.fuzzy.membership import parse_term
+
     x = np.linspace(0, 1, 601)
-    a, b, c, delta = 0.2, 0.5, 0.8, 0.07
-
-    def tri(left, peak, right):
-        return np.clip(np.minimum((x - left) / (peak - left), (right - x) / (right - peak)), 0, 1)
-
-    upper = np.maximum.reduce([tri(a - delta, b + s, c + delta) for s in (-delta, 0, delta)])
-    lower = tri(a + delta, b, c - delta) * (1 - delta / (c - a) * 2)
-    fig, axes = plt.subplots(1, 2, figsize=(9, 2.6), sharey=True)
-    axes[0].plot(x, tri(a, b, c), color="#333", lw=2)
-    axes[0].fill_between(x, tri(a, b, c), color=COLOURS["L"], alpha=0.4)
+    a, c, b, delta = 0.2, 0.5, 0.8, 0.1
+    parts = parse_term(["tri", a, c, b])
+    type1 = np.asarray(evaluate(parts, x), dtype=float)
+    lower, upper = (np.array(v) for v in zip(*(term_interval(parts, float(v), delta, 0.0, 1.0) for v in x),
+                                             strict=True))
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.0), sharey=True)
+    axes[0].plot(x, type1, color="#333", lw=2)
+    axes[0].fill_between(x, type1, color=COLOURS["L"], alpha=0.4)
     axes[0].set_title("тип 1: одна належність для кожного x", fontsize=9)
+    axes[0].set_xticks([a, c, b], ["a", "c", "b"])
     axes[1].fill_between(x, lower, upper, color=COLOURS["H"], alpha=0.35, label="слід невизначеності")
-    axes[1].plot(x, upper, color="#8b0000", lw=1.4, label="верхня межа")
-    axes[1].plot(x, lower, color="#333", lw=1.4, ls="--", label="нижня межа")
-    axes[1].set_title("інтервальний тип 2: проміжок [нижня, верхня]", fontsize=9)
-    axes[1].legend(fontsize=7, loc="upper right")
+    axes[1].plot(x, upper, color="#8b0000", lw=1.6, label="верхня функція")
+    axes[1].plot(x, lower, color="#333", lw=1.4, ls="--", label="нижня функція")
+    axes[1].plot(x, type1, color="#555", lw=0.8, ls=":", label="тип 1")
+    for v in (c - delta, c + delta):
+        axes[1].axvline(v, color="#888", lw=0.6, ls=":")
+    axes[1].set_xticks([c - delta, c, c + delta], ["c − δ", "c", "c + δ"])
+    axes[1].set_title("інтервальний тип 2: центр c відомий з точністю ±δ", fontsize=9)
+    axes[1].legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, frameon=False)
     for ax in axes:
-        ax.set_ylim(0, 1.05)
+        ax.set_ylim(0, 1.08)
+        ax.set_xlim(0, 1)
         ax.grid(alpha=0.3)
-        ax.set_xlabel("x")
     axes[0].set_ylabel("μ")
     path = os.path.join(out, "mf_type2.png")
     fig.savefig(path, dpi=200)
