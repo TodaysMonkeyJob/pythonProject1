@@ -13,6 +13,7 @@ tables and term sets of ``config/fuzzy/v2`` — never drawn by hand, so they alw
   4 × 4 × 4 level combinations of R1, R2, R3 (the supervisor's table), computed by the top level of the running
   system; ``threat_cube_slices_additive.png`` — the additive table, cells that differ marked;
   ``top_difference.png`` — R(additive) − R(supervisor) on continuous inputs (``tools/top_compare.py``);
+* ``docs/rules.html`` (next to the figures folder) — every rule table on one page (``tools/make_rules_page.py``);
 * ``example.json`` — the worked example of the document (sensor readings → R1, R2, R3 → R with the fired rules).
 
 ``--pdf`` also exports ``docs/system_part1_uk.pdf`` (headless Chrome, ``tools/logic_docs/render.py``).
@@ -432,6 +433,9 @@ def build(out: str = OUT, directory: str = V2_DIR) -> Dict[str, Any]:
     from tools.top_compare import difference_figure
 
     files.append(difference_figure(out, directory))
+    from tools.make_rules_page import write as rules_page
+
+    files.append(rules_page(os.path.join(os.path.dirname(out.rstrip(os.sep)) or ".", "rules.html"), directory))
     worked = example(directory)
     with open(os.path.join(out, "example.json"), "w", encoding="utf-8") as f:
         json.dump(worked, f, ensure_ascii=False, indent=1)

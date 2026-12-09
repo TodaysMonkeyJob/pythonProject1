@@ -147,6 +147,7 @@ class DashboardState:
         self.clients: Set[Any] = set()
         self.loop: Optional[asyncio.AbstractEventLoop] = None
         self.recent: Deque[str] = collections.deque(maxlen=500)
+        self.hfs_last: Dict[str, Dict[str, Any]] = {}        # location → the latest hfs_risk payload (TOD-70)
         self.registry = None  # core.identity.IdentityRegistry (F9), set by the module
         self.devices = None   # core.devices.DeviceRegistry (F11), set by the module
         self.locations = None      # core.locations.LocationRegistry (F12)
@@ -189,6 +190,8 @@ class DashboardState:
             device = event.payload.get("device_id") or event.device_id
             self.calibration[device] = {**event.payload, "device_id": device, "location_id": event.location_id,
                                         "at": event.timestamp}
+        if event.type == "hfs_risk":              # TOD-70: /rules?location= highlights the last decision's rules
+            self.hfs_last[event.location_id] = {**event.payload, "at": event.timestamp}
         if event.type == "device_health":         # TOD-68: device trust (health factor)
             self.health[event.payload.get("device_id") or event.device_id] = event.payload
         if event.type == "mic_state":
@@ -917,6 +920,25 @@ def create_app(state: DashboardState, config: Dict[str, Any]):
 
     # --- F26 (TOD-37): rule governance, read-only (changes go through python -m tools.rules approve) -------------
     rules_cfg = config.get("rules") or {}
+
+    @app.get("/rules", dependencies=[Depends(auth)])
+    async def rules_page(location: Optional[str] = None):
+        """TOD-70: every rule table of the autonomous system from the live configs (read-only); ``location`` marks
+        the rules that fired in that location's latest decision"""
+        from fastapi.responses import HTMLResponse
+
+        from tools.make_rules_page import fired_of, page
+
+        hfs = config.get("hfs") or {}
+        directory = (hfs.get("v2") or {}).get("dir", os.path.join("config", "fuzzy", "v2"))
+        gases = (hfs.get("gas") or {}).get("gases", os.path.join("config", "gases.yaml"))
+        last = state.hfs_last.get(location) if location else None
+        note = ""
+        if location:
+            note = (f"Локація {location}: підсвічено правила, що спрацювали в останньому рішенні ({last.get('at')}, "
+                    f"R = {last.get('level')})." if last else f"Локація {location}: рішень ще не було.")
+        text = await asyncio.to_thread(page, directory, gases, fired_of(last), " (живі налаштування системи)", note)
+        return HTMLResponse(text)
 
     @app.get("/api/rules", dependencies=[Depends(auth)])
     def api_rules():

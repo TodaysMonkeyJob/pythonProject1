@@ -31,6 +31,14 @@ Plain ES modules in `static/app/` — no build step, no CDN, works without inter
 * State colours always come with a text label; phones (< 900 px) stack the panels and may scroll.
 * Fonts: "IBM Plex Sans / Mono" when installed, otherwise the system font (not vendored — no extra downloads).
 
+## Rule tables of the autonomous system (TOD-70)
+
+`/rules` (behind the same auth, read-only) renders `tools/make_rules_page.py` from the live `config/fuzzy/v2/` and
+`config/gases.yaml`: every rule table as a coloured matrix and a numbered Ukrainian list, the terms of every input,
+the active top table, the safety rules; search and filters by subsystem / output level. `/rules?location=<id>`
+highlights the rules that fired in that location's latest `hfs_risk` (kept in `DashboardState.hfs_last`). The page
+«Правила» (`#/rules`, the rule base of the multiagent mode) links to it. Static copy: `docs/rules.html`.
+
 ## Довіра (F23 / TOD-34)
 
 `#/trust` lists the trust registry grouped location → device → channel: τ, u, h (↗ = recovering), prior status
