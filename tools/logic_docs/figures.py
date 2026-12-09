@@ -536,7 +536,7 @@ class Figures:
             "r1": (0.46, 0.68, 0.17, 0.2, f"R1 забруднення\nповітря\n{r['r1']} правил", light["mid"]),
             "r2": (0.46, 0.39, 0.17, 0.18, f"R2 відео\n{r['video']} правил, ACTIV", light["mid"]),
             "r3": (0.46, 0.10, 0.17, 0.18, f"R3 звук\n{r['acoustic']} правил", light["mid"]),
-            "top": (0.70, 0.36, 0.15, 0.26, f"Загальна загроза R\nR12 = T(R1, R2)\nR = T(R12, R3)\n"
+            "top": (0.70, 0.36, 0.15, 0.26, f"Загальна загроза R\nR1 × R2 × R3\n"
                                              f"{r['top']} правил", light["top"]),
             "out": (0.89, 0.40, 0.11, 0.18, "Рівень\nL / M / H / HH", light["out"]),
         }
@@ -559,9 +559,9 @@ class Figures:
                                  ("video", True, "R2 відео, ACTIV = true (людей очікують)"),
                                  ("video", False, "R2 відео, ACTIV = false (нікого не має бути)"),
                                  ("acoustic", None, "R3 звук: загроза слів × гучність"),
-                                 ("top", "additive", "Верхній рівень (адитивна таблиця)")):
+                                 ("top", "supervisor", "Загальна загроза R(R1, R2) при R3 = 0,5")):
             fis = systems[name]
-            table, xs, ys, z = surface(fis, 41, key)
+            table, xs, ys, z = surface(fis, 41, key, {"r3": 0.5} if name == "top" else None)
             gx, gy = np.meshgrid(xs, ys)
             fig = plt.figure(figsize=(5.6, 4.2))
             ax = fig.add_subplot(projection="3d")

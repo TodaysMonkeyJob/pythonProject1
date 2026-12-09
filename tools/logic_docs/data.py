@@ -643,10 +643,10 @@ class Facts:
         top = yaml.safe_load(open(os.path.join(directory, "top.yaml"), encoding="utf-8"))
         acoustic = yaml.safe_load(open(os.path.join(directory, "acoustic.yaml"), encoding="utf-8"))
         self.values["v2.rules"] = {name: fmt(len(fis.rules())) for name, fis in systems.items()}
-        self.values["v2.rules"]["top"] = fmt(len(systems["top"].rules(top.get("top_table", "additive"))))
-        self.values["v2.top_table"] = TOP_TABLE_UK[top.get("top_table", "additive")]
+        self.values["v2.rules"]["top"] = fmt(len(systems["top"].rules(top.get("top_table", "supervisor"))))
+        self.values["v2.top_table"] = TOP_TABLE_UK[top.get("top_table", "supervisor")]
         self.values["v2.window"] = fmt(float((hierarchy.get("air") or {}).get("window_sec", 60)))
-        self.values["v2.threat_mode"] = THREAT_MODE_UK[acoustic.get("threat_mode", "count")]
+        self.values["v2.threat_mode"] = THREAT_MODE_UK[acoustic.get("threat_mode", "weighted")]
         self.values["v2.acoustic_window"] = fmt(float(acoustic.get("window_sec", 30)))
 
         def term_rows(names):
@@ -665,8 +665,8 @@ class Facts:
         self.tables["v2_terms_acoustic"] = md_table(header, term_rows(["threat", "loudness"]))
         for name, key, table_name in (("air_lower", None, "v2_air_lower"), ("r1", None, "v2_r1"),
                                       ("video", "true", "v2_video_true"), ("video", "false", "v2_video_false"),
-                                      ("acoustic", None, "v2_acoustic"), ("top", "additive", "v2_top_additive"),
-                                      ("top", "conservative", "v2_top_conservative")):
+                                      ("acoustic", None, "v2_acoustic"), ("top", "supervisor", "v2_top_supervisor"),
+                                      ("top", "additive", "v2_top_additive")):
             self.tables[table_name] = v2_table(systems[name], key, bold_common=name == "video")
 
         default = GasTable.load(os.path.join(self.root, "config", "gases.yaml"))
@@ -721,7 +721,12 @@ def v2_table(fis, key=None, bold_common: bool = False) -> str:
     table = fis.table_for(key)
     rows = list(fis.inputs[table.rows].terms.terms)
     cols = list(fis.inputs[table.cols].terms.terms)
-    label = {name: (fis.inputs[name].label or name) for name in (table.rows, table.cols)}
+    label = {name: (fis.inputs[name].label or name) for name in table.axes}
+    if table.layers:       # three inputs: one row per term of the third input × term of the row input
+        out = [[f"{V2_TERM_UK.get(lt, lt)} · {V2_TERM_UK.get(rt, rt)}"] + table.slices[lt][r]
+               for lt in table.slices for r, rt in enumerate(rows)]
+        return md_table([f"{label[table.layers]} · {label[table.rows]} \\ {label[table.cols]}"]
+                        + [V2_TERM_UK.get(c, c) for c in cols], out)
     out = []
     for r, rt in enumerate(rows):
         cells = []
@@ -741,12 +746,11 @@ V2_SET_UK = {"risk": "ризик (усі виходи)", "concentration": "ча�
              "threat": "рівень загрози слів", "loudness": "гучність над фоном, дБ"}
 V2_SYSTEM_UK = {"as": "задушливі гази (R_AS)", "ir": "подразнювальні гази (R_IR)", "pm25": "тверді частинки (R_PM2.5)"}
 TERM_UK_V2 = {"L": "низький", "M": "помірний", "H": "високий", "HH": "критичний"}
-TOP_TABLE_UK = {"additive": "адитивна", "conservative": "обережна"}
+TOP_TABLE_UK = {"supervisor": "таблиця керівника", "additive": "адитивна таблиця"}
 THREAT_MODE_UK = {"count": "частка небезпечних слів", "weighted": "середній ступінь небезпеки слів"}
-REMOVED_UK = {"noise type": "тип фонового звуку", "speaker identity": "чий голос"}
+REMOVED_UK = {"noise type": "тип фонового звуку", "speaker identity": "чий голос", "danger word": "слово словника"}
 V2_METRIC_ROWS = {"v1_tri_it2": "V1 (робоча версія)", "v2": "V2 (за замовчуванням)",
-                  "v2_conservative": "V2, обережна таблиця верхнього рівня",
-                  "v2_joint": "V2, спільна система 64 правил",
+                  "v2_additive": "V2, адитивна таблиця верхнього рівня",
                   "v2_peaks": "V2, передавання центрів термів", "v2_centroid": "V2, передавання центру мас як є",
                   "v2 (original labels)": "V2 на старих мітках"}
 

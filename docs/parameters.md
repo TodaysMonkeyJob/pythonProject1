@@ -122,7 +122,7 @@ Rule base `config/fuzzy/top.yaml`: 32 rules, the complete table of `modules/hfs/
 | -- | -- | -- |
 | `hfs.enabled` | true
 ... | **design** — the module runs in both modes (forced on in autonomous mode) |
-| `hfs.version` | v1
+| `hfs.version` | v2
 ... | **requirement** — v1 = the A1–A9 system; v2 = the supervisor's spec of 2026-12-01 (TOD-56): rule-table subsystems air / video / acoustic and the top level (TOD-61) make hfs_risk; v2 autonomous drops the noise-type classifier and speaker identity (TOD-60) |
 | `hfs.it2` | true
 ... | **design** — corridor on / off; off = the type-1 system (the A6 type-1 configuration) |

@@ -27,12 +27,13 @@ def values_for(fis: TableFIS, name: str, x: float) -> Dict[str, float]:
     return {i.or_of[0]: x, **{m: 0.0 for m in i.or_of[1:]}} if i.or_of else {name: x}
 
 
-def surface(fis: TableFIS, points: int, switch: Any = None):
+def surface(fis: TableFIS, points: int, switch: Any = None, fixed: Optional[Dict[str, float]] = None):
+    """:param fixed: values of the inputs that are not on the axes (a 3-D table: its third input)"""
     table = fis.table_for(switch)
     cols, rows = fis.inputs[table.cols], fis.inputs[table.rows]
     xs = np.linspace(*cols.terms.universe, points)
     ys = np.linspace(*rows.terms.universe, points)
-    extra = {} if fis.switch_var is None else {fis.switch_var: switch}
+    extra = {**({} if fis.switch_var is None else {fis.switch_var: switch}), **(fixed or {})}
     z = np.array([[fis.infer({**values_for(fis, table.cols, x), **values_for(fis, table.rows, y), **extra})["value"]
                    for x in xs] for y in ys])
     return table, xs, ys, z
@@ -58,8 +59,9 @@ def levels_of(fis: TableFIS, z: np.ndarray) -> np.ndarray:
     return np.vectorize(lambda v: order[fis.output.dominant(float(v))])(z)
 
 
-def plot(fis: TableFIS, points: int, path: str, switch: Any = None) -> Dict[str, Any]:
-    table, xs, ys, z = surface(fis, points, switch)
+def plot(fis: TableFIS, points: int, path: str, switch: Any = None,
+         fixed: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
+    table, xs, ys, z = surface(fis, points, switch, fixed)
     gx, gy = np.meshgrid(xs, ys)
     fig = plt.figure(figsize=(6.4, 4.8))
     ax = fig.add_subplot(projection="3d")
@@ -68,13 +70,23 @@ def plot(fis: TableFIS, points: int, path: str, switch: Any = None) -> Dict[str,
     ax.set_ylabel(fis.inputs[table.rows].label or fis.input_label(table.rows))
     ax.set_zlabel(fis.output_name)
     ax.set_zlim(0, 1)
-    title = f"{fis.name}: {fis.output_name}" + ("" if switch is None else f" ({fis.switch_var} = {switch})")
+    title = f"{fis.name}: {fis.output_name}" + ("" if switch is None else f" ({fis.switch_var} = {switch})") + \
+        "".join(f", {k} = {v:g}" for k, v in (fixed or {}).items())
     ax.set_title(title, fontsize=9)
     ax.view_init(elev=28, azim=-130)
     fig.tight_layout()
     fig.savefig(path, dpi=110)
     plt.close(fig)
     return monotonicity(z, levels_of(fis, z))
+
+
+def surface_cases(fis: TableFIS) -> List[tuple]:
+    """:return: (switch, fixed inputs) of every surface of a system — a 3-D table: its third input at 0, ½ and 1"""
+    out = []
+    for switch in ([None] if fis.switch_var is None else list(fis.tables)):
+        layers = fis.table_for(switch).layers
+        out += [(switch, None)] if not layers else [(switch, {layers: v}) for v in (0.0, 0.5, 1.0)]
+    return out
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -95,9 +107,12 @@ def main(argv: Optional[List[str]] = None) -> int:
              "| System | Figure | Falls along x | Falls along y | Largest fall | Level drops x / y |",
              "| -- | -- | -- | -- | -- | -- |"]
     for name, fis in load_all(args.dir).items():
-        for switch in ([None] if fis.switch_var is None else list(fis.tables)):
-            figure = f"{name}.png" if switch is None else f"{name}_{fis.switch_var}_{switch}.png"
-            m = plot(fis, args.points, os.path.join(args.out, figure), switch)
+        for switch, fixed in surface_cases(fis):
+            figure = (f"{name}.png" if switch is None else f"{name}_{switch}.png" if fis.alternatives
+                      else f"{name}_{fis.switch_var}_{switch}.png")
+            if fixed:
+                figure = figure[:-4] + "".join(f"_{k}_{v:g}" for k, v in fixed.items()) + ".png"
+            m = plot(fis, args.points, os.path.join(args.out, figure), switch, fixed)
             worst = max(m["x"]["max_fall"], m["y"]["max_fall"])
             lines.append(f"| {name} | [{figure}]({figure}) | {m['x']['falls']} / {m['x']['steps']} | "
                          f"{m['y']['falls']} / {m['y']['steps']} | {worst:.4f} | "

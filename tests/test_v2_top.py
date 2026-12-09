@@ -1,4 +1,4 @@
-"""V2-5 (TOD-61): top level R from R1, R2, R3 (R1-style table, pairwise) and the V2 hierarchy in the HFS module."""
+"""Top level R from R1, R2, R3 (one system, three inputs, 64 rules) and the V2 hierarchy in the HFS module."""
 import itertools
 import os
 import random
@@ -8,12 +8,12 @@ import pytest
 
 from core.events import make_event
 from modules.hfs.v2.hierarchy import Hierarchy
-from modules.hfs.v2.top import TopLevelV2
+from modules.hfs.v2.top import CELL_RULES, TopLevelV2, supervisor_cell
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V2 = os.path.join(REPO, "config", "fuzzy", "v2")
 LEVELS = ["L", "M", "H", "HH"]
-POINT = {"L": 0.0, "M": 1 / 3, "H": 2 / 3, "HH": 1.0}        # pass_up peaks: a subsystem fully at a level
+POINT = {"L": 0.0, "M": 1 / 3, "H": 2 / 3, "HH": 1.0}        # pass_up: a subsystem fully at a level
 
 
 def top(**kwargs):
@@ -25,57 +25,82 @@ def nodes(*terms):
             for k, t in zip(("r1", "r2", "r3"), terms, strict=True)}
 
 
-@pytest.mark.parametrize("composition", ["chain", "joint"])
-def test_additive_order_free_on_all_64_combinations(composition):
-    t = top(top_table="additive", composition=composition)
-    for combo in itertools.product(LEVELS, repeat=3):
-        expected = LEVELS[min(3, sum(LEVELS.index(x) for x in combo))]          # add the levels, cap at HH
-        found = {t.combine(nodes(*p))["term"] for p in set(itertools.permutations(combo))}
-        assert found == {expected}, combo
+# the supervisor's slices (TOD-69, read by colour): rows R2 = HH, H, M, L top to bottom; columns R1 = L, M, H, HH
+SLICES = {
+    "L": ["HH HH HH HH", "H H HH HH", "M M H HH", "L M H HH"],
+    "M": ["HH HH HH HH", "H H HH HH", "M H H HH", "M M H HH"],
+    "H": ["HH HH HH HH", "HH HH HH HH", "H H HH HH", "H H HH HH"],
+    "HH": ["HH HH HH HH"] * 4,
+}
 
 
-def test_spec_checks():
+def test_one_system_with_three_inputs_and_64_rules():
     t = top()
-    assert t.table_name == "additive" and t.composition == "chain"              # defaults of top.yaml
-    assert t.combine(nodes("L", "L", "L"))["term"] == "L"
-    for i in range(3):                                                          # HH in any input → HH
-        terms = ["L", "L", "L"]
-        terms[i] = "HH"
-        assert t.combine(nodes(*terms))["term"] == "HH"
-    assert t.combine(nodes("M", "M", "M"))["term"] == "HH"                      # additive: M + M + M → HH
-    conservative = top(top_table="conservative")
-    assert conservative.combine(nodes("M", "M", "M"))["term"] == "M"            # documented: M + M stays M
-    assert conservative.combine(nodes("M", "M", "H"))["term"] == "HH"
-    assert conservative.combine(nodes("H", "L", "L"))["term"] == "H"
+    assert t.table_name == "supervisor"                                          # the default of top.yaml
+    assert set(t.fis.inputs) == {"r1", "r2", "r3"} and t.rules_count() == 64
+    rule = t.fis.rules("supervisor")[0]["text"]
+    assert rule.startswith("IF r1 IS L AND r2 IS L AND r3 IS L THEN r IS")
     with pytest.raises(ValueError):
-        top(top_table="strict")
+        top(top_table="conservative")
 
 
-def test_joint_is_symmetric_between_levels_chain_nearly():
-    chain, joint = top(), top(composition="joint")
+def test_supervisor_table_matches_the_slices_and_the_rule():
+    t = top(top_table="supervisor")
+    for r3, rows in SLICES.items():
+        for r2, row in zip(reversed(LEVELS), rows, strict=True):
+            for r1, expected in zip(LEVELS, row.split(), strict=True):
+                assert t.cell(r1, r2, r3) == expected == supervisor_cell(r1, r2, r3), (r1, r2, r3)
+
+
+@pytest.mark.parametrize("table", ["supervisor", "additive"])
+def test_tables_are_symmetric_and_follow_their_rule(table):
+    t = top(top_table=table)
+    rule = CELL_RULES[table]
+    for combo in itertools.product(LEVELS, repeat=3):
+        assert {t.cell(*p) for p in itertools.permutations(combo)} == {rule(*combo)}, combo
+        assert t.combine(nodes(*combo))["term"] == rule(*combo), combo
+
+
+def test_firing_strength_is_the_min_of_three_conditions():
+    t = top()
+    out = t.infer({"r1": 0.5, "r2": 0.2, "r3": 0.9})
+    degrees = {k: t.fis.output.degrees(v) for k, v in {"r1": 0.5, "r2": 0.2, "r3": 0.9}.items()}
+    for f in out["fired"]:
+        a, b, c = f["id"].split("/")
+        assert f["strength"] == pytest.approx(min(degrees["r1"][a], degrees["r2"][b], degrees["r3"][c]), abs=1e-4)
+    assert len(out["fired"]) == 8                                                 # 2 × 2 × 2 terms overlap
+
+
+def test_the_supervisor_table_is_milder_than_the_additive():
+    sup, add = top(top_table="supervisor"), top(top_table="additive")
+    assert sup.cell("M", "M", "L") == "M" and add.cell("M", "M", "L") == "H"
+    assert sup.cell("H", "M", "L") == "H" and add.cell("H", "M", "L") == "HH"
+    assert sup.cell("M", "M", "M") == "H" and add.cell("M", "M", "M") == "HH"
+    order = {t: i for i, t in enumerate(LEVELS)}
+    assert all(order[sup.cell(*c)] <= order[add.cell(*c)] for c in itertools.product(LEVELS, repeat=3))
+
+
+def test_symmetric_between_the_levels():
+    t = top()
     random.seed(7)
-    spread = {"chain": 0.0, "joint": 0.0}
-    for _ in range(200):
+    for _ in range(100):
         x = [random.random() for _ in range(3)]
-        for name, t in (("chain", chain), ("joint", joint)):
-            values = [t.combine({k: {"value": v, "term": "L", "value_up": v}
-                                 for k, v in zip(("r1", "r2", "r3"), p, strict=True)})["overall"]
-                      for p in itertools.permutations(x)]
-            spread[name] = max(spread[name], max(values) - min(values))
-    assert spread["joint"] < 1e-9 and spread["chain"] < 0.25
+        values = [t.combine({k: {"value": v, "term": "L", "value_up": v}
+                             for k, v in zip(("r1", "r2", "r3"), p, strict=True)})["overall"]
+                  for p in itertools.permutations(x)]
+        assert max(values) - min(values) < 1e-9
 
 
 def test_missing_partial_and_decision_record():
     t = top()
     assert t.combine(nodes(None, None, None)) is None
     out = t.combine(nodes("M", None, "H"))
-    assert out["partial"] and out["missing"] == ["r2"] and out["term"] == "HH"    # M + (none = L) + H
+    assert out["partial"] and out["missing"] == ["r2"] and out["term"] == "H"     # M, (none = L), H → H
     full = t.combine(nodes("M", "L", "H"))
-    assert full["r12"]["term"] == "M" and full["r"]["term"] == "HH" and full["level"] == "critical"
+    assert full["r"]["term"] == "H" and full["level"] == "high" and "r12" not in full
     text = full["chain_text"]
-    assert "повітря R1 — помірний" in text and "R12 = помірний" in text and "R = критичний" in text
-    assert full["fired"]["r12"] and full["fired"]["r"]
-    assert "без даних: відео R2" in out["chain_text"]
+    assert "повітря R1 — помірний" in text and "R = високий" in text and "R12" not in text
+    assert full["fired"]["r"] and "без даних: відео R2" in out["chain_text"]
 
 
 def test_safety_invariant_on_top():
@@ -121,7 +146,7 @@ def test_hfs_v2_publishes_the_chain():
     assert payload["level"] == "critical" and payload["overall"] == payload["v2"]["r"]["value"]
     assert payload["subsystems"]["camera"]["term"] == "HH"                         # strangers moving at night
     assert set(payload["fired_rules_by_level"]) == {"gas", "camera", "audio", "top"}
-    assert "R12" in payload["explanation"] and not payload["missing"]
+    assert "R = " in payload["explanation"] and "R12" not in payload["explanation"] and not payload["missing"]
     assert "escalation" not in payload                                             # TOD-51 is V1 only
     from modules.hfs.worker import rules_versions
     assert set(rules_versions(system)) == {"air_lower", "r1", "video", "acoustic", "top"}
@@ -158,3 +183,17 @@ def test_hfs_module_picks_the_version(monkeypatch):
         module = HFSModule(None, None, {"hfs": {"version": version, "it2": False}})
         module.setup()
         assert type(module.system) is cls, version
+
+
+def test_top_compare_pack(tmp_path):
+    import json
+
+    from tools.top_compare import main
+
+    assert main(["--out", str(tmp_path), "--points", "11", "--grid3", "6", "--no-scenarios"]) == 0
+    for name in ("README.md", "summary.json", "surface_supervisor_r1_r2.png", "surface_additive_r1_r2.png",
+                 "difference_r1_r2.png", "cube_supervisor.png", "slices_additive.png"):
+        assert (tmp_path / name).is_file(), name
+    summary = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
+    assert summary["differ"] == 13 and summary["symmetry"] == {"supervisor": 0.0, "additive": 0.0}
+    assert summary["difference"]["min"] >= 0 and summary["table_monotonic"] == {"supervisor": True, "additive": True}

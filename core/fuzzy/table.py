@@ -10,8 +10,12 @@ A system (``config/fuzzy/v2/<name>.yaml``)::
       - {name: r_pm25, terms: risk}                             # terms: a set of common.yaml, or {term: [shape…]}
     output: {name: r1, terms: risk}
     table: {rows: r_pm25, cols: r_as_or_ir, cells: [[L, M, H, HH], …]}
+    # three inputs: one 2-D table per term of the third input (``layers``), every cell one rule (top level: 64)
+    table: {rows: r2, cols: r1, layers: r3, cells: {L: [[…], …], M: […], H: […], HH: […]}}
     # or two tables chosen by a crisp condition (not fuzzified):
     switch: {var: activ, tables: {"true": {rows: …, cols: …, cells: …}, "false": {…}}}
+    # or alternative tables of one system chosen by configuration (``alternatives: true``: the variable is a setting,
+    # not a rule condition; the rule base is the active table — the top level's supervisor | additive)
 
 Inference — Mamdani as in the spec: AND = min, implication = min (each output term clipped at its rule's strength),
 aggregation = max, centroid R = ∫ μ(y)·y dy / ∫ μ(y) dy on a fine grid. ``infer`` returns the crisp value, the
@@ -87,7 +91,23 @@ class Input:
 class Table:
     rows: str
     cols: str
-    cells: List[List[str]]
+    cells: List[List[str]]                        # the 2-D table (a 3-D table: its first layer)
+    layers: Optional[str] = None                  # the third input of a 3-D table
+    slices: Dict[str, List[List[str]]] = field(default_factory=dict)    # layer term → 2-D table
+
+    @property
+    def axes(self) -> List[str]:
+        return [self.rows, self.cols] + ([self.layers] if self.layers else [])
+
+    def layer(self, term: str) -> "Table":
+        """:return: the 2-D table of one term of the third input (a 2-D table: itself)"""
+        return Table(self.rows, self.cols, self.slices[term]) if self.layers else self
+
+    def cell(self, terms: Dict[str, str], inputs: Dict[str, "Input"]) -> str:
+        """:param terms: {axis: term} :return: the output term of that cell"""
+        cells = self.slices[terms[self.layers]] if self.layers else self.cells
+        return cells[list(inputs[self.rows].terms.terms).index(terms[self.rows])][
+            list(inputs[self.cols].terms.terms).index(terms[self.cols])]
 
 
 class TableFIS:
@@ -117,7 +137,10 @@ class TableFIS:
         if "switch" in spec:
             self.switch_var: Optional[str] = spec["switch"]["var"]
             self.tables = {str(k).lower(): self._table(v) for k, v in spec["switch"]["tables"].items()}
+            self.alternatives = bool(spec["switch"].get("alternatives"))
+            self.default = str(spec.get(self.switch_var, next(iter(self.tables)))).lower()
         else:
+            self.alternatives, self.default = False, None
             self.switch_var = None
             self.tables = {"": self._table(spec["table"])}
 
@@ -142,18 +165,34 @@ class TableFIS:
         return other
 
     def _table(self, spec: Dict[str, Any]) -> Table:
-        table = Table(spec["rows"], spec["cols"], [[str(c) for c in row] for row in spec["cells"]])
+        layers = spec.get("layers")
+        if layers:
+            if layers not in self.inputs:
+                raise TableError(f"{self.name}: table axis {layers!r} is not an input")
+            raw = {str(k): v for k, v in (spec["cells"] or {}).items()}
+            if set(raw) != set(self.inputs[layers].terms.terms):
+                raise TableError(f"{self.name}: a 3-D table needs one layer per term of {layers}: "
+                                 f"{list(self.inputs[layers].terms.terms)}, got {sorted(raw)}")
+            slices = {t: [[str(c) for c in row] for row in raw[t]] for t in self.inputs[layers].terms.terms}
+            table = Table(spec["rows"], spec["cols"], next(iter(slices.values())), layers, slices)
+        else:
+            table = Table(spec["rows"], spec["cols"], [[str(c) for c in row] for row in spec["cells"]])
         for axis in (table.rows, table.cols):
             if axis not in self.inputs:
                 raise TableError(f"{self.name}: table axis {axis!r} is not an input")
         rows, cols = self.inputs[table.rows].terms.terms, self.inputs[table.cols].terms.terms
-        if len(table.cells) != len(rows) or any(len(r) != len(cols) for r in table.cells):
-            raise TableError(f"{self.name}: table must be {len(rows)} × {len(cols)} "
-                             f"({table.rows} × {table.cols}), got {[len(r) for r in table.cells]}")
-        bad = {c for r in table.cells for c in r} - set(self.output.terms)
-        if bad:
-            raise TableError(f"{self.name}: unknown output terms {sorted(bad)}")
+        for cells in (table.slices.values() if layers else [table.cells]):
+            if len(cells) != len(rows) or any(len(r) != len(cols) for r in cells):
+                raise TableError(f"{self.name}: table must be {len(rows)} × {len(cols)} "
+                                 f"({table.rows} × {table.cols}), got {[len(r) for r in cells]}")
+            bad = {c for r in cells for c in r} - set(self.output.terms)
+            if bad:
+                raise TableError(f"{self.name}: unknown output terms {sorted(bad)}")
         return table
+
+    def _conditions(self, table: Table) -> List[str]:
+        """:return: the axes in the order the rules name them (a 3-D table: the order of the inputs)"""
+        return [n for n in self.inputs if n in table.axes] if table.layers else table.axes
 
     # --- structure ------------------------------------------------------------------------------------------------
 
@@ -203,32 +242,41 @@ class TableFIS:
                        condition (``common: True``), the others once per table (video: 8 + 8 + 8 = 24)
         :return: IF–THEN rules (row-major)
         """
+        if self.alternatives and switch is None:          # the active table of the configuration
+            switch = self.default
         if self.switch_var is None or switch is not None:
             key = None if self.switch_var is None else str(switch).lower()
-            return [self._rule(key, r, c, common=self._common(r, c) if key is not None else None)
-                    for r, c in self._cells(self.table_for(switch))]
+            return [self._rule(key, t, common=self._common(t) if key is not None else None)
+                    for t in self._cells(self.table_for(switch))]
         first = next(iter(self.tables.values()))
-        out = [self._rule(None, r, c, common=True) for r, c in self._cells(first) if self._common(r, c)]
+        out = [self._rule(None, t, common=True) for t in self._cells(first) if self._common(t)]
         for key, table in self.tables.items():
-            out += [self._rule(key, r, c, common=False) for r, c in self._cells(table) if not self._common(r, c)]
+            out += [self._rule(key, t, common=False) for t in self._cells(table) if not self._common(t)]
         return out
 
-    def _cells(self, table: Table):
-        return [(r, c) for r in range(len(table.cells)) for c in range(len(table.cells[0]))]
+    def _cells(self, table: Table) -> List[Dict[str, str]]:
+        """:return: every cell as {axis: term}, row-major (a 3-D table: layer by layer)"""
+        import itertools
 
-    def _common(self, r: int, c: int) -> bool:
-        return len({t.cells[r][c] for t in self.tables.values()}) == 1
+        axes = ([table.layers] if table.layers else []) + [table.rows, table.cols]
+        return [dict(zip(axes, combo, strict=True))
+                for combo in itertools.product(*(list(self.inputs[a].terms.terms) for a in axes))]
 
-    def _rule(self, key: Optional[str], r: int, c: int, common: Optional[bool]) -> Dict[str, Any]:
+    def _common(self, terms: Dict[str, str]) -> bool:
+        return len({t.cell(terms, self.inputs) for t in self.tables.values()}) == 1
+
+    def _text(self, table: Table, terms: Dict[str, str], cond: str = "") -> str:
+        parts = [f"{self.input_label(a)} IS {terms[a]}" for a in self._conditions(table)]
+        return f"IF {cond}{' AND '.join(parts)} THEN {self.output_name} IS {table.cell(terms, self.inputs)}"
+
+    def _rule(self, key: Optional[str], terms: Dict[str, str], common: Optional[bool]) -> Dict[str, Any]:
         table = self.tables[""] if self.switch_var is None else self.tables[key or next(iter(self.tables))]
-        rt = list(self.inputs[table.rows].terms.terms)[r]
-        ct = list(self.inputs[table.cols].terms.terms)[c]
-        term = table.cells[r][c]
-        cond = "" if key is None or self.switch_var is None else f"{self.switch_var} IS {key} AND "
-        rule = {"id": f"{self.name}:{'' if not cond else f'{self.switch_var}={key}:'}{rt}/{ct}",
-                "text": f"IF {cond}{self.input_label(table.rows)} IS {rt} AND {self.input_label(table.cols)} IS {ct} "
-                        f"THEN {self.output_name} IS {term}", "term": term}
-        if self.switch_var is not None:
+        term = table.cell(terms, self.inputs)
+        cond = "" if key is None or self.switch_var is None or self.alternatives else f"{self.switch_var} IS {key} AND "
+        ident = "/".join(terms[a] for a in self._conditions(table))
+        rule = {"id": f"{self.name}:{'' if not cond else f'{self.switch_var}={key}:'}{ident}",
+                "text": self._text(table, terms, cond), "term": term}
+        if self.switch_var is not None and not self.alternatives:
             rule["switch"] = key
             rule["common"] = bool(common)
         return rule
@@ -242,30 +290,27 @@ class TableFIS:
         :return: {value, term, fired [{id, text, term, strength}], degrees, partial, missing} or None when no
                  input of the table is known
         """
-        table = self.table_for(values.get(self.switch_var) if self.switch_var else None)
+        table = self.table_for(values.get(self.switch_var, self.default) if self.switch_var else None)
         degrees, missing = {}, []
-        for name in (table.rows, table.cols):
+        for name in table.axes:
             d = self.inputs[name].degrees(values)
             if d is None:
                 missing.append(name)
                 d = self.inputs[name].degrees({**values, **{v: 0.0 for v in (self.inputs[name].or_of or [name])}})
             degrees[name] = d
-        if len(missing) == 2:
+        if len(missing) == len(table.axes):
             return None
-        row_terms = list(self.inputs[table.rows].terms.terms)
-        col_terms = list(self.inputs[table.cols].terms.terms)
+        conditions = self._conditions(table)
         aggregated = np.zeros_like(self.grid)
         fired = []
-        for r, rt in enumerate(row_terms):
-            for c, ct in enumerate(col_terms):
-                strength = min(degrees[table.rows][rt], degrees[table.cols][ct])          # AND = min
-                if strength <= 0:
-                    continue
-                term = table.cells[r][c]
-                aggregated = np.maximum(aggregated, np.minimum(strength, self._mf[term]))  # min / max
-                fired.append({"id": f"{rt}/{ct}", "term": term, "strength": round(float(strength), 4),
-                              "text": f"IF {self.input_label(table.rows)} IS {rt} AND "
-                                      f"{self.input_label(table.cols)} IS {ct} THEN {self.output_name} IS {term}"})
+        for terms in self._cells(table):
+            strength = min(degrees[a][terms[a]] for a in table.axes)                     # AND = min
+            if strength <= 0:
+                continue
+            term = table.cell(terms, self.inputs)
+            aggregated = np.maximum(aggregated, np.minimum(strength, self._mf[term]))      # min / max
+            fired.append({"id": "/".join(terms[a] for a in conditions), "term": term,
+                          "strength": round(float(strength), 4), "text": self._text(table, terms)})
         if aggregated.sum() <= 0:
             value = float(self.output.universe[0])
         else:
@@ -304,7 +349,7 @@ def infer_interval(fis: "TableFIS", values: Dict[str, Any], deltas: Dict[str, fl
     centroids = fis.term_centroids()
     per_input: Dict[str, Dict[str, tuple]] = {}
     used: Dict[str, float] = {}
-    for name in (table.rows, table.cols):
+    for name in table.axes:
         i = fis.inputs[name]
         members = i.or_of or [name]
         known = [(float(values[m]), m) for m in members if values.get(m) is not None]
@@ -315,18 +360,17 @@ def infer_interval(fis: "TableFIS", values: Dict[str, Any], deltas: Dict[str, fl
         x = min(high, max(low, x))
         per_input[name] = {t: term_interval(p, x, delta, low, high) for t, p in i.terms.terms.items()}
     ys, lower, upper, point = [], [], [], []
-    rows, cols = list(fis.inputs[table.rows].terms.terms), list(fis.inputs[table.cols].terms.terms)
-    degrees = {name: fis.inputs[name].degrees(values) or {} for name in (table.rows, table.cols)}
-    for r, rt in enumerate(rows):
-        for c, ct in enumerate(cols):
-            lo = min(per_input[table.rows][rt][0], per_input[table.cols][ct][0])
-            hi = min(per_input[table.rows][rt][1], per_input[table.cols][ct][1])
-            if hi <= 0:
-                continue
-            ys.append(centroids[table.cells[r][c]])
-            lower.append(lo)
-            upper.append(hi)
-            point.append(min(degrees[table.rows].get(rt, 0.0), degrees[table.cols].get(ct, 0.0)))
+    degrees = {name: fis.inputs[name].degrees(values) or fis.inputs[name].degrees({name: 0.0}) or {}
+               for name in table.axes}
+    for terms in fis._cells(table):
+        lo = min(per_input[a][terms[a]][0] for a in table.axes)
+        hi = min(per_input[a][terms[a]][1] for a in table.axes)
+        if hi <= 0:
+            continue
+        ys.append(centroids[table.cell(terms, fis.inputs)])
+        lower.append(lo)
+        upper.append(hi)
+        point.append(min(degrees[a].get(terms[a], 0.0) for a in table.axes))
     cos = cos_interval(ys, lower, upper) if ys else None
     centre = cos_interval(ys, point, point) if ys and sum(point) > 0 else None
     value = result["value"]
@@ -352,6 +396,14 @@ def load_all(directory: str = V2_DIR) -> Dict[str, TableFIS]:
 def markdown_table(fis: TableFIS, switch: Any = None) -> str:
     """:return: the rule table as markdown, as it appears in the article (common cells in bold for switch tables)"""
     table = fis.table_for(switch)
+    if table.layers:       # one table per term of the third input
+        return "\n\n".join(f"{fis.input_label(table.layers)} IS {t}:\n\n"
+                            + _markdown_2d(fis, table.layer(t), bold_common=False)
+                            for t in fis.inputs[table.layers].terms.terms)
+    return _markdown_2d(fis, table, bold_common=fis.switch_var is not None)
+
+
+def _markdown_2d(fis: TableFIS, table: Table, bold_common: bool) -> str:
     row_terms = list(fis.inputs[table.rows].terms.terms)
     col_terms = list(fis.inputs[table.cols].terms.terms)
     lines = [f"| {fis.input_label(table.rows)} \\ {fis.input_label(table.cols)} | " + " | ".join(col_terms) + " |",
@@ -360,7 +412,7 @@ def markdown_table(fis: TableFIS, switch: Any = None) -> str:
         cells = []
         for c in range(len(col_terms)):
             term = table.cells[r][c]
-            common = fis.switch_var is not None and len({t.cells[r][c] for t in fis.tables.values()}) == 1
+            common = bold_common and len({t.cells[r][c] for t in fis.tables.values()}) == 1
             cells.append(f"**{term}**" if common else term)
         lines.append(f"| {rt} | " + " | ".join(cells) + " |")
     return "\n".join(lines)

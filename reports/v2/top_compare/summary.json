@@ -1,0 +1,122 @@
+{
+ "cells": {
+  "supervisor": {
+   "L": 1,
+   "M": 6,
+   "H": 13,
+   "HH": 44
+  },
+  "additive": {
+   "L": 1,
+   "M": 3,
+   "H": 6,
+   "HH": 54
+  }
+ },
+ "differ": 13,
+ "table_monotonic": {
+  "supervisor": true,
+  "additive": true
+ },
+ "symmetry": {
+  "supervisor": 0.0,
+  "additive": 0.0
+ },
+ "difference": {
+  "mean": 0.0691,
+  "max": 0.323,
+  "min": 0.0,
+  "share_005": 0.4787
+ },
+ "monotonicity": {
+  "supervisor": {
+   "r1": {
+    "falls": 2313,
+    "steps": 16900,
+    "max_fall": 0.0392,
+    "level_drops": 24
+   },
+   "r2": {
+    "falls": 2313,
+    "steps": 16900,
+    "max_fall": 0.0392,
+    "level_drops": 24
+   },
+   "r3": {
+    "falls": 2313,
+    "steps": 16900,
+    "max_fall": 0.0392,
+    "level_drops": 24
+   }
+  },
+  "additive": {
+   "r1": {
+    "falls": 2614,
+    "steps": 16900,
+    "max_fall": 0.0351,
+    "level_drops": 9
+   },
+   "r2": {
+    "falls": 2614,
+    "steps": 16900,
+    "max_fall": 0.0351,
+    "level_drops": 9
+   },
+   "r3": {
+    "falls": 2614,
+    "steps": 16900,
+    "max_fall": 0.0351,
+    "level_drops": 9
+   }
+  }
+ },
+ "scenarios": {
+  "n": 50,
+  "summary": {
+   "supervisor": {
+    "high": 10,
+    "critical": 12,
+    "high_or_critical": 0.44,
+    "accuracy": 0.9,
+    "macro_f1": 0.8993,
+    "false_alarms": 1,
+    "missed": 4,
+    "missed_critical": 1,
+    "n": 50
+   },
+   "additive": {
+    "high": 11,
+    "critical": 12,
+    "high_or_critical": 0.46,
+    "accuracy": 0.92,
+    "macro_f1": 0.9203,
+    "false_alarms": 1,
+    "missed": 3,
+    "missed_critical": 1,
+    "n": 50
+   }
+  },
+  "disagree": [
+   {
+    "id": "x08",
+    "label": "high",
+    "supervisor": "medium",
+    "additive": "high",
+    "subsystems": {
+     "gas": [
+      "M",
+      0.4081
+     ],
+     "camera": [
+      "M",
+      0.3334
+     ],
+     "audio": [
+      "L",
+      0.128
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -12,13 +12,17 @@ DOC = os.path.join(REPO, "docs", "system_part1_uk.md")
 LEVEL = {"L": 0, "M": 1, "H": 2, "HH": 3}
 
 
-def test_the_cube_is_the_top_level_of_the_running_system():
-    cells = figures.cube_cells()
+@pytest.mark.parametrize("table", ["supervisor", "additive"])
+def test_the_cube_is_the_top_level_of_the_running_system(table):
+    from modules.hfs.v2.top import CELL_RULES
+
+    cells = figures.cube_cells(table=table)
     assert len(cells) == 64 and len({(c["r1"], c["r2"], c["r3"]) for c in cells}) == 64
-    for c in cells:   # the additive table applied twice: levels add, capped at HH
-        assert LEVEL[c["r"]] == min(3, LEVEL[c["r1"]] + LEVEL[c["r2"]] + LEVEL[c["r3"]]), c
-        assert LEVEL[c["r12"]] == min(3, LEVEL[c["r1"]] + LEVEL[c["r2"]])
+    for c in cells:   # each subsystem fully at its level → the term of that rule
+        assert c["r"] == CELL_RULES[table](c["r1"], c["r2"], c["r3"]), c
+        assert "r12" not in c
     assert {c["r"] for c in cells} == set(LEVEL)
+    assert figures.cube_cells() == figures.cube_cells(table="supervisor")             # the default table
 
 
 def test_the_four_colours_differ_in_greyscale():
@@ -36,24 +40,29 @@ def test_all_figures_regenerate_with_one_command(tmp_path):
     result = figures.build(str(tmp_path))
     names = {os.path.basename(f) for f in result["files"]}
     for expected in ("hierarchy.png", "threat_cube.png", "threat_cube_slices.png", "threat_cube.html",
-                     "mf_type2.png", "rules_r1.png", "rules_video_true.png", "rules_top.png", "example.json"):
+                     "threat_cube_slices_additive.png", "top_difference.png", "mf_type2.png", "rules_r1.png",
+                     "rules_video_true.png", "example.json"):
         assert expected in names
     html = (tmp_path / "threat_cube.html").read_text(encoding="utf-8")
     cells = json.loads(re.search(r"const CELLS = (\[.*?\]), COL", html).group(1))
-    assert len(cells) == 64 and "R12" in html and "<script src" not in html          # self-contained
+    assert len(cells) == 64 and "R12" not in html and "<script src" not in html      # self-contained
 
 
 def test_the_worked_example_matches_the_document():
     example = figures.example()
     text = open(DOC, encoding="utf-8").read()
-    for key in ("r1", "r2", "r3", "r12", "r"):
+    for key in ("r1", "r2", "r3", "r", "r_additive"):
         value = f"{example[key]['value']:.2f}".replace(".", ",")
         assert value in text, (key, value)
-    assert example["r"]["term"] == "HH" and example["r12"]["term"] == "HH"
+    for key in ("r1", "r2", "r3"):                                             # passed up to the top level
+        assert f"{example['up'][key]['value']:.2f}".replace(".", ",") in text, key
+    assert f"{example['threat']:.3f}".replace(".", ",") in text
+    assert example["r"]["term"] == "H" and example["r_additive"]["term"] == "HH"
+    assert "R12" not in text and "T(R1, R2)" not in text
 
 
 @pytest.mark.parametrize("forbidden", ["TOD-", "було змінено", "було додано", "реалізовано", "У нас є", "V2",
-                                        "версі"])
+                                        "версі", "N_небезпечних"])
 def test_the_document_follows_the_writing_rules(forbidden):
     assert forbidden not in open(DOC, encoding="utf-8").read()
 

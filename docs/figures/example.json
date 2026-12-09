@@ -13,7 +13,7 @@
    "term": "M"
   },
   "r_ir": {
-   "value": 0.403,
+   "value": 0.414,
    "term": "M"
   },
   "r_pm25": {
@@ -21,12 +21,12 @@
    "term": "M"
   },
   "r1": {
-   "value": 0.456,
+   "value": 0.458,
    "term": "M"
   }
  },
  "r1": {
-  "value": 0.456,
+  "value": 0.458,
   "term": "M",
   "fired": [
    {
@@ -39,7 +39,7 @@
    },
    {
     "rule": "IF r_pm25 IS L AND (r_as OR r_ir) IS H THEN r1 IS H",
-    "strength": 0.17
+    "strength": 0.2
    }
   ]
  },
@@ -57,44 +57,71 @@
    }
   ]
  },
- "threat": 0.3333,
+ "threat": 0.0833,
  "words": 3,
  "dangerous": 1.0,
  "r3": {
-  "value": 0.557,
-  "term": "H",
+  "value": 0.319,
+  "term": "M",
   "fired": [
    {
-    "rule": "IF threat IS M AND loudness IS H THEN r3 IS H",
+    "rule": "IF threat IS L AND loudness IS H THEN r3 IS M",
     "strength": 0.7
    },
    {
-    "rule": "IF threat IS M AND loudness IS M THEN r3 IS M",
+    "rule": "IF threat IS L AND loudness IS M THEN r3 IS L",
+    "strength": 0.3
+   }
+  ]
+ },
+ "up": {
+  "r1": {
+   "value": 0.532,
+   "degrees": {
+    "M": 0.4,
+    "H": 0.6
+   }
+  },
+  "r2": {
+   "value": 0.734,
+   "degrees": {
+    "H": 0.8,
+    "HH": 0.2
+   }
+  },
+  "r3": {
+   "value": 0.233,
+   "degrees": {
+    "L": 0.3,
+    "M": 0.7
+   }
+  }
+ },
+ "r": {
+  "value": 0.725,
+  "term": "H",
+  "fired": [
+   {
+    "rule": "IF r1 IS H AND r2 IS H AND r3 IS M THEN r IS HH",
+    "strength": 0.6
+   },
+   {
+    "rule": "IF r1 IS M AND r2 IS H AND r3 IS M THEN r IS H",
+    "strength": 0.4
+   },
+   {
+    "rule": "IF r1 IS M AND r2 IS H AND r3 IS L THEN r IS H",
     "strength": 0.3
    },
    {
-    "rule": "IF threat IS H AND loudness IS M THEN r3 IS HH",
-    "strength": 0.11
+    "rule": "IF r1 IS H AND r2 IS H AND r3 IS L THEN r IS HH",
+    "strength": 0.3
    }
   ]
  },
- "r12": {
-  "value": 0.875,
+ "r_additive": {
+  "value": 0.876,
   "term": "HH"
  },
- "r": {
-  "value": 0.886,
-  "term": "HH",
-  "fired": [
-   {
-    "rule": "IF b IS H AND a IS HH THEN r IS HH",
-    "strength": 0.83
-   },
-   {
-    "rule": "IF b IS M AND a IS HH THEN r IS HH",
-    "strength": 0.17
-   }
-  ]
- },
- "chain": "повітря R1 — помірний (0,46); відео R2 — високий (0,67); звук R3 — високий (0,56) → R12 = критичний (0,87) → загальна загроза R = критичний (0,89)"
+ "chain": "повітря R1 — помірний (0,46); відео R2 — високий (0,67); звук R3 — помірний (0,32) → загальна загроза R = високий (0,72)"
 }

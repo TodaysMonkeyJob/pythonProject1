@@ -4,9 +4,10 @@
 # 9 rules — a proposal, to confirm with the supervisor; replace the table here, no code change.
 name: acoustic
 description: "Акустика R3: гучність над фоном мікрофона × рівень загрози фрагмента мовлення"
-# threat_mode: count (t = N_dangerous / N_total, the spec's basic variant) | weighted (t = Σ danger degree / N_total:
-# «Пожежа!» outweighs «пожежа» inside a long calm sentence, and «ой» counts less than «вибух»)
-threat_mode: count
+# threat_mode: weighted (default, the supervisor's review: t = Σ d_i / N_total, d_i = the lexicon's danger degree of
+# word i, 0 for an ordinary word — «Пожежа!» alone → d(пожежа), one danger word in 17 → d / 17) | count
+# (t = N_dangerous / N_total, kept only for comparison)
+threat_mode: weighted
 window_sec: 30          # speech fragments of the last 30 s count (= hfs.audio.window_sec): the riskiest one
 inputs:
   - {name: threat, terms: threat, label: "Рівень загрози фрагмента"}

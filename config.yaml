@@ -361,10 +361,11 @@ aggregator:                 # F5: JSON snapshots for GPT + CSV of all events
 
 hfs:                        # A1 (TOD-41): hierarchical fuzzy system — rule bases config/fuzzy/{gas,camera,audio,top}.yaml
   enabled: true             # one hfs_risk event per location on change (python -m modules.hfs --check / explain)
-  version: v1               # v1 | v2 (TOD-56, supervisor's spec of 2026-12-01, config/fuzzy/v2). v2: the V2 hierarchy
-                            # makes hfs_risk (modules/hfs/v2/system.py, TOD-61; no TOD-50 / TOD-51 escalation, corridor
-                            # off until V2-6) and, in autonomous mode, the noise-type classifier and speaker
-                            # identification of the microphones are off (TOD-60, core/mode.py)
+  version: v2               # v1 | v2 (TOD-56, supervisor's spec of 2026-12-01, config/fuzzy/v2). v2: the V2 hierarchy
+                            # makes hfs_risk (modules/hfs/v2/system.py, TOD-61; no TOD-50 / TOD-51 escalation; IT2
+                            # corridor: config/fuzzy/v2/hierarchy.yaml) and, in autonomous mode, the noise-type
+                            # classifier and speaker identification of the microphones are off (TOD-60, core/mode.py).
+                            # v1 = the three-subsystem rule bases of config/fuzzy/{gas,camera,audio,top}.yaml
   it2: true                 # A5 (TOD-45): corridor [y_l, y_r] from measured input errors (false = type-1 only)
   uncertainty: config/uncertainty.yaml   # python -m tools.fit_uncertainty (sources + dates of every δ)
   health:                   # device_health checks that exclude a device (offline is always excluded)

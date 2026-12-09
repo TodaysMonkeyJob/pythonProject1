@@ -22,13 +22,16 @@ def render(fis, if_then_only: bool = False) -> str:
             members = f" = max({', '.join(i.or_of)})" if i.or_of else ""
             out.append(f"- input {label}{members}: {describe_terms(i.terms)}")
         out += [f"- output {fis.output_name}: {describe_terms(fis.output)}", ""]
-        keys = [None] if fis.switch_var is None else list(fis.tables)
+        keys = [None] if fis.switch_var is None else [fis.default] if fis.alternatives else list(fis.tables)
         for key in keys:
             if key is not None:
                 out += [f"**{fis.switch_var} = {key}**", ""]
             out += [markdown_table(fis, key), ""]
     rules = fis.rules()
-    if fis.switch_var:
+    if fis.alternatives:
+        out.append(f"{len(rules)} rules ({fis.switch_var} = {fis.default}; other tables: "
+                   f"{', '.join(k for k in fis.tables if k != fis.default)}):")
+    elif fis.switch_var:
         common = sum(r["common"] for r in rules)
         per = {k: sum(r["switch"] == k for r in rules) for k in fis.tables}
         out.append(f"{len(rules)} rules: {common} common (both tables, no {fis.switch_var} condition) + "
