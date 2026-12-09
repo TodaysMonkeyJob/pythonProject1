@@ -72,12 +72,13 @@ class DangerWords:
         scan = self.lexicon.scan(text, loudness_db)
         return scan.tokens, self.lexicon.token_weights(scan)[1]
 
-    def threat(self, text: str, mode: str = "count", loudness_db: Optional[float] = None) -> Dict[str, Any]:
+    def threat(self, text: str, mode: str = "weighted", loudness_db: Optional[float] = None) -> Dict[str, Any]:
         """
-        V2-4 (TOD-60) threat level of one speech fragment (one VAD segment):
+        Threat level of one speech fragment (one VAD segment):
 
-        * ``count`` — t = N_dangerous / N_total (2 dangerous of 8 words → 0.25; «Пожежа!» → 1.0);
-        * ``weighted`` — t = Σ danger_degree_i / N_total.
+        * ``weighted`` (default) — t = Σ d_i / N_total, d_i = the danger degree of word i (0 for an ordinary word):
+          «Пожежа!» → d(пожежа); one danger word among 17 → d / 17;
+        * ``count`` (for comparison) — t = N_dangerous / N_total (2 dangerous of 8 words → 0.25; «Пожежа!» → 1.0).
 
         :return: {threat, words, dangerous, degree_sum, t_basic, t_weighted, exclaimed, matches}; empty → threat 0
         """

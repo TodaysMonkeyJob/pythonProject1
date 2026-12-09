@@ -39,7 +39,7 @@ Inputs: share = 1.0, intensity = 0.25, activ = False
 
 ## 4. Звук: «Допоможіть, пожежа!», 28 дБ над фоном
 
-Inputs: threat = 1.0, loudness = 28.0, words = 2, dangerous = 2.0
+Inputs: threat = 0.6472, loudness = 28.0, words = 2, dangerous = 2.0
 
   - IF threat IS H AND loudness IS H THEN r3 IS HH — сила 1
 
@@ -47,11 +47,13 @@ Inputs: threat = 1.0, loudness = 28.0, words = 2, dangerous = 2.0
 
 ## 5. Верхній рівень: NH₃ 90 ppm (0,3 C_крит); удень відвідувач із працівником (частка 0,5, рух 0,05); «Здається, там дим» 12 дБ над фоном
 
-повітря R1 — помірний (0,40); відео R2 — помірний (0,29); звук R3 — помірний (0,39) → R12 = високий (0,51) → загальна загроза R = високий (0,75)
+повітря R1 — помірний (0,41); відео R2 — помірний (0,29); звук R3 — помірний (0,32) → загальна загроза R = помірний (0,50)
 
-  - IF b IS M AND a IS H THEN r IS HH — сила 0.639
-  - IF b IS H AND a IS H THEN r IS HH — сила 0.361
-  - IF b IS M AND a IS M THEN r IS H — сила 0.28
-  - IF b IS H AND a IS M THEN r IS HH — сила 0.28
+  - IF r1 IS M AND r2 IS L AND r3 IS M THEN r IS M — сила 0.5
+  - IF r1 IS M AND r2 IS M AND r3 IS M THEN r IS H — сила 0.5
+  - IF r1 IS M AND r2 IS L AND r3 IS L THEN r IS M — сила 0.301
+  - IF r1 IS M AND r2 IS M AND r3 IS L THEN r IS M — сила 0.301
+  - IF r1 IS H AND r2 IS L AND r3 IS L THEN r IS H — сила 0.2
+  - IF r1 IS H AND r2 IS M AND r3 IS L THEN r IS H — сила 0.2
 
-**R = 0.7487 (H, високий)**
+**R = 0.5 (M, помірний)**

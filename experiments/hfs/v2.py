@@ -10,7 +10,7 @@ import copy
 import datetime as dt
 import os
 import shutil
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Sequence
 
 import numpy as np
 import yaml
@@ -22,8 +22,7 @@ from modules.hfs.v2.system import HierarchicalFuzzySystemV2
 ORDER = {level: i for i, level in enumerate(M.LEVELS)}
 V2_VARIANTS = {   # name → changes of config/fuzzy/v2 (hierarchy.yaml / top.yaml keys)
     "v2": {},
-    "v2_conservative": {"top.yaml": {"top_table": "conservative"}},
-    "v2_joint": {"top.yaml": {"top_composition": "joint"}},
+    "v2_additive": {"top.yaml": {"top_table": "additive"}},
     "v2_peaks": {"hierarchy.yaml": {"pass_up": "peaks"}},
     "v2_centroid": {"hierarchy.yaml": {"pass_up": "centroid"}},
 }
@@ -81,11 +80,15 @@ def score(results: Dict[str, Dict[str, Any]], truth: Dict[str, str]) -> Dict[str
 
 
 def run_all(scenarios: List[Dict[str, Any]], base: Dict[str, Any], seed: int, out_dir: str,
-            source: str = os.path.join("config", "fuzzy", "v2")) -> Dict[str, Dict[str, Dict[str, Any]]]:
+            source: str = os.path.join("config", "fuzzy", "v2"),
+            names: Optional[Sequence[str]] = None) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """:param names: the variants to run (default: every one of ``V2_VARIANTS``)"""
     config = {"hfs": {**copy.deepcopy(base.get("hfs") or {}), "version": "v2", "it2": False},
               "identity": base.get("identity", {}), "gas": base.get("gas", {})}
     out = {}
     for name, changes in V2_VARIANTS.items():
+        if names is not None and name not in names:
+            continue
         directory = variant_dir(out_dir, name, changes, source)
         out[name] = {s["id"]: run_v2(s, config, seed + i, directory) for i, s in enumerate(scenarios)}
     return out

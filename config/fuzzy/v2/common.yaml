@@ -21,7 +21,7 @@ concentration:    # x = C_g / C_g^cr: the group's mixture index Σ c / c_crit (1
   terms:
     safe: [trap, 0, 0, 0, 0.25]           # безпечна
     moderate: [tri, 0.02, 0.25, 0.5]      # помірна
-    dangerous: [tri, 0.25, 0.55, 1.0]     # небезпечна
+    dangerous: [tri, 0.25, 0.5, 1.0]      # небезпечна (peak 0.5: the supervisor's review)
     critical: [trap, 0.5, 1.0, 1.2, 1.2]  # критична: 1 from the critical level up
 dynamics:         # d = x(t) − x(t − Δt): change of the mixture index over Δt, in units of the critical level
   universe: [-1, 1]
@@ -54,7 +54,7 @@ loudness:         # dB above this microphone's background (audio_level; backgrou
     L: [trap, 0, 0, 5, 15]        # < 10 dB above the background: below a perceived doubling of loudness (+10 dB)
     M: [tri, 5, 15, 25]           # a voice or a noise clearly above the room
     H: [trap, 15, 25, 40, 40]     # ≥ 25 dB: a shout / a bang in an ordinary room (raised voice ≈ +20 dB over speech)
-threat:           # t = N_dangerous / N_total (or Σ degree / N_total) of one VAD speech fragment
+threat:           # t = Σ danger degree / N_total of one VAD speech fragment (threat_mode: count → N_dangerous / N_total)
   universe: [0, 1]
   terms:
     L: [trap, 0, 0, 0.1, 0.3]     # one danger word in a sentence of ~10 words or more

@@ -3,7 +3,7 @@ V2-5 (TOD-61) the whole V2 hierarchy as the HFS module's decision system (``conf
 air (R_AS / R_IR / R_PM2.5 → R1), video (R2), acoustic (R3) → top level R, one ``hfs_risk`` per location in the V1
 payload shape (risk1..3, overall, level low / medium / high / critical, partial, missing gas / camera / audio,
 subsystems, fired_rules_by_level), so the location state, the agents and the dashboard read it unchanged, plus
-``hfs_version: v2`` and ``v2`` = the decision record (R1, R2, R3 → R12 → R, ``chain_text``).
+``hfs_version: v2`` and ``v2`` = the decision record (R1, R2, R3 → R, ``chain_text``).
 
 The V1 cross-subsystem escalation (TOD-51, ``top_escalation.py``) and multi-gas escalation (TOD-50) are not used:
 the R1 and top-level tables replace them. Device exclusion (offline / failing health checks) and the publication
@@ -105,7 +105,7 @@ class HierarchicalFuzzySystemV2(HierarchicalFuzzySystem):
         self.video = VideoSubsystem.from_files(directory, config, rules=rules, clock=clock, **camera_kwargs)
         self.acoustic = AcousticSubsystem.from_files(directory, config)
         self.hierarchy = Hierarchy(directory)
-        self.top = TopLevelV2(self.hierarchy, directory, v2.get("top_table"), v2.get("top_composition"))
+        self.top = TopLevelV2(self.hierarchy, directory, v2.get("top_table"))
         self.top.update_sec = float((cfg.get("top") or {}).get("update_sec", 2.0))
         self.subsystems = {"gas": _Air(self.air), "camera": _Video(self.video), "audio": _Acoustic(self.acoustic)}
         self.rules, self.names = rules, names
@@ -152,8 +152,7 @@ class HierarchicalFuzzySystemV2(HierarchicalFuzzySystem):
                    "partial": decision["partial"] or any(s.get("partial") for s in subsystems.values()),
                    "missing": missing, "subsystems": subsystems, "fired_rules_by_level": fired,
                    "explanation": decision["chain_text"], "hfs_version": "v2",
-                   "v2": {k: decision[k] for k in ("r1", "r2", "r3", "r12", "r", "top_table", "composition",
-                                                   "safety_applied")},
+                   "v2": {k: decision[k] for k in ("r1", "r2", "r3", "r", "top_table", "safety_applied")},
                    "excluded": self.excluded_in(location_id)}
         if decision.get("safety"):
             payload.update(safety=decision["safety"], explosive=decision["explosive"])

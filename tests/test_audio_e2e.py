@@ -122,7 +122,8 @@ def test_audio_file_through_the_full_pipeline_gives_r3(dbfs, level):
     for event in produced:
         acoustic.observe(event, 1.0)
     result = acoustic.evaluate(speech.location_id, 1.0)
-    assert result["inputs"]["t_threat"] == 1.0 and result["inputs"]["l_loudness"] > 0
+    assert result["inputs"]["t_threat"] == pytest.approx(0.818, abs=1e-3)   # d(пожежа)
+    assert result["inputs"]["l_loudness"] > 0
     assert speech.payload["loudness_db"] > (30 if level == "HH" else 10)
     assert result["r3"]["term"] == level, result
 

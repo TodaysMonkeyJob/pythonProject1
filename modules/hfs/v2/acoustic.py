@@ -7,7 +7,8 @@ V2-4 (TOD-60) acoustic subsystem of the V2 hierarchy, simplified: microphone eve
   keeps adapting), the loudest fresh microphone of the location; without them the loudest ``sound`` event's
   ``relative_db`` of the window;
 * ``t_threat`` — the threat level of a speech fragment (one VAD segment = one ``speech`` event):
-  t = N_dangerous / N_total (``threat_mode: count``) or Σ danger degree / N_total (``weighted``), words of
+  t = Σ danger degree / N_total (``threat_mode: weighted``, default: an ordinary word adds 0) or N_dangerous /
+  N_total (``count``, kept for comparison), words of
   the L1 (TOD-63) danger-word lexicon (``modules/audio/lexicon.py``: d = α·S + (1 − α)·I, words and phrases on
   lemmas); the riskiest fragment of the last ``window_sec``.
 
@@ -31,7 +32,7 @@ EVENT_TYPES = ("audio_level", "sound", "speech")
 class AcousticInputs:
     """Per-location loudness and threat level from the microphone events."""
 
-    def __init__(self, words: DangerWords, threat_mode: str = "count", window_sec: float = 30.0,
+    def __init__(self, words: DangerWords, threat_mode: str = "weighted", window_sec: float = 30.0,
                  level_stale_sec: float = 10.0, stale_sec: float = 30.0):
         if threat_mode not in THREAT_MODES:
             raise ValueError(f"threat_mode must be one of {THREAT_MODES}, got {threat_mode!r}")
@@ -118,7 +119,7 @@ class AcousticSubsystem:
             spec = yaml.safe_load(f) or {}
         kwargs.setdefault("window_sec", spec.get("window_sec", 30.0))
         words = words or DangerWords.load(lexicon)
-        inputs = AcousticInputs(words, threat_mode or spec.get("threat_mode", "count"), **kwargs)
+        inputs = AcousticInputs(words, threat_mode or spec.get("threat_mode", "weighted"), **kwargs)
         return cls(Hierarchy(directory), inputs)
 
     def observe(self, event: Event, now: float) -> None:

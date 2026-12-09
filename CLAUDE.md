@@ -437,13 +437,11 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   `window_sec` (`DangerWords.threat`: `threat_mode` count = N_dangerous / N_total | weighted = Σ degree / N_total;
   entries may carry `degree`). `modules/hfs/v2/acoustic.py`. `config.yaml` `hfs.version: v1 | v2`; v2 + autonomous →
   `apply_mode` sets `audio.mic.sound_type_classifier` and `speaker_id` false (kept for multiagent).
-  V2-5 (TOD-61) top level (`top.yaml`: `top_table` additive (levels add, cap HH) | conservative (M + M → M);
-  `top_composition` chain (R12 = T(R1, R2), R = T(R12, R3)) | joint (64 rules derived from the table, exactly
-  symmetric; chain differs by order ≤ ≈ 0.2 between levels)) in `modules/hfs/v2/top.py` (TOD-53 safety → HH,
-  `chain_text` Ukrainian decision record). `pass_up: peaks` (shipped; `Hierarchy.pass_value`): each term's centroid →
+  V2-5 (TOD-61) top level in `modules/hfs/v2/top.py` (TOD-53 safety → HH, `chain_text` Ukrainian decision
+  record); since TOD-69 one 3-input system (see V2-7). `pass_up: peaks` (shipped; `Hierarchy.pass_value`): each term's centroid →
   its point (L 0, M ⅓, H ⅔, HH 1), so a level stays that level upward. `modules/hfs/v2/system.py`
   `HierarchicalFuzzySystemV2` (V1 interface + device exclusion / publication policy) makes `hfs_risk` in the V1 shape
-  + `hfs_version: v2`, `v2` chain, `explanation` when `hfs.version: v2` (`HFSModule.setup`); no TOD-50 / TOD-51.
+  + `hfs_version: v2`, `v2` chain, `explanation` when `hfs.version: v2` (`HFSModule.setup`); no TOD-50 / TOD-51. `config.yaml` ships `hfs.version: v2` (the V2 hierarchy decides by default; v1 still selectable).
   V2-6 (TOD-62): `pass_up: activations` (shipped) = Σ term activation · term point / Σ activation (`TableFIS.infer`
   returns `activations`): no defuzzify-and-reread drift (centroid of L 0.8 + M 0.2 = 0.22 = M); scenarios 0.86 vs
   0.76 (peaks) / 0.46 (centroid). `corridor: it2` works: `core.fuzzy.table.infer_interval` (TOD-45 FOU ±δ, KM spread
@@ -521,6 +519,18 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   running V2 systems (`tests/test_docs_figures.py` checks the document's numbers against it). Colours L / M / H / HH
   `#7fcdbb #ffeda0 #e6550d #8b0000` (colour-blind safe, L* ≥ 10 apart). PDF via `tools/logic_docs/render.py`
   (sections run on, figures 78 %).
+- V2-7 (TOD-69) supervisor's review of the Part 1 document: `common.yaml` concentration «dangerous» peak 0.5;
+  acoustic `threat_mode: weighted` default (t = Σ d_i / N_total; `DangerWords.threat` default too; `count` kept for
+  comparison); top level = ONE Mamdani system R(R1, R2, R3), 64 rules, firing = min of three memberships — no R12
+  anywhere. `core/fuzzy/table.py` 3-D tables (`layers: r3`, `cells: {term: 2-D table}`, `Table.axes` / `cell` /
+  `layer`) and `switch.alternatives: true` (the switch is a setting, not a rule condition; `rules()` = the active
+  table). `top.yaml` `top_table: supervisor` (default; `supervisor_cell`: the highest level, ≥ 2 inputs at H+ → HH,
+  all M → H, any HH → HH; symmetric, checked against the issue's slices) | `additive` (sum capped at HH); both
+  written out cell by cell. `python -m tools.top_compare` → `reports/v2/top_compare/` (R(R1, R2) at R3 = 0 … 1,
+  51 × 51, difference maps, cubes + slices, symmetry, 3-D monotonicity grid, scenarios: 13 of 64 cells differ,
+  additive ≥ supervisor everywhere, mean +0.07, max +0.32; 50 scenarios disagree only on x08). Experiment variant
+  `v2_additive` (no `v2_conservative` / `v2_joint`). `docs/figures`: `threat_cube_slices_additive.png`,
+  `top_difference.png`; `example.json` carries `up` (passed-up values) and `r_additive`.
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

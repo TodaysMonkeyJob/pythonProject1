@@ -3,7 +3,7 @@ V2-6 (TOD-62) verification pack of the V2 system (supervisor's spec of 2026-12-0
 
     python -m tools.v2_report [--out reports/v2] [--seed 42] [--no-scenarios]
 
-* ``rules.md`` — every rule-table system in the spec's form (air lower ×3, R1, video 24, acoustic 9, top 16);
+* ``rules.md`` — every rule-table system in the spec's form (air lower ×3, R1, video 24, acoustic 9, top 64);
 * ``surfaces/`` + ``monotonicity.md`` — a surface per system and table; the table check (output terms never fall
   along a row / column of a table) and the numeric check (falls of the crisp output on a grid);
 * ``golden.md`` — the supervisor's R1 example and one worked example per subsystem and the top level (inputs → fired
@@ -74,7 +74,7 @@ def golden(directory: str = V2_DIR, gases: str = os.path.join("config", "gases.y
                        "inputs": {"threat": threat["threat"], "loudness": 28.0, "words": threat["words"],
                                   "dangerous": threat["dangerous"]}, "result": acoustic}
 
-    # the top level on three moderate subsystems (the chain is visible: M + M → H, H + M → HH)
+    # the top level on three moderate subsystems (supervisor: all three M → H)
     hierarchy = Hierarchy(directory)
     top = TopLevelV2(hierarchy, directory)
     calm_air = AirPollution(Hierarchy(directory), GasTable.load(gases))
@@ -149,14 +149,21 @@ def table_monotonic(fis: TableFIS) -> Dict[str, Any]:
     out = {}
     for key, table in fis.tables.items():
         falls = []
-        for r, row in enumerate(table.cells):
-            for c, cell in enumerate(row):
-                if c + 1 < len(row) and order[row[c + 1]] < order[cell]:
-                    falls.append(f"row {r}, col {c}→{c + 1}")
-                if r + 1 < len(table.cells) and order[table.cells[r + 1][c]] < order[cell]:
-                    falls.append(f"col {c}, row {r}→{r + 1}")
+        layers = list(table.slices) if table.layers else [None]
+        for i, layer in enumerate(layers):
+            cells = table.slices[layer] if layer else table.cells
+            where = f"{table.layers} {layer}, " if layer else ""
+            for r, row in enumerate(cells):
+                for c, cell in enumerate(row):
+                    if c + 1 < len(row) and order[row[c + 1]] < order[cell]:
+                        falls.append(f"{where}row {r}, col {c}→{c + 1}")
+                    if r + 1 < len(cells) and order[cells[r + 1][c]] < order[cell]:
+                        falls.append(f"{where}col {c}, row {r}→{r + 1}")
+                    if layer and i + 1 < len(layers) and order[table.slices[layers[i + 1]][r][c]] < order[cell]:
+                        falls.append(f"row {r}, col {c}, {table.layers} {layer}→{layers[i + 1]}")
         out[key or "table"] = falls
     return out
+
 
 
 def monotonicity_md(surfaces_dir: str, directory: str = V2_DIR) -> str:
@@ -243,8 +250,8 @@ def scenarios(out_dir: str, seed: int) -> Dict[str, Any]:
 
 
 NAMES = {"v1_tri_it2": "V1 (deployed: triangular, IT2)", "v1_tri_type1": "V1 type-1",
-         "v2": "V2 shipped (additive, chain, pass_up activations)", "v2_conservative": "V2 conservative top table",
-         "v2_joint": "V2 joint top (64 derived rules)", "v2_centroid": "V2 pass_up centroid (the spec literally)",
+         "v2": "V2 shipped (supervisor top table, pass_up activations)",
+         "v2_additive": "V2 additive top table", "v2_centroid": "V2 pass_up centroid (the spec literally)",
          "v2_peaks": "V2 pass_up peaks (TOD-61)", "v2 (original labels)": "V2 shipped on the original labels"}
 
 

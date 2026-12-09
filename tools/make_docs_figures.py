@@ -10,7 +10,9 @@ tables and term sets of ``config/fuzzy/v2`` — never drawn by hand, so they alw
 * ``rules_<system>.png`` — the rule tables as coloured matrices (the four risk colours);
 * ``surface_<system>.png`` — output surfaces (copied from ``reports/v2/surfaces`` when present);
 * ``threat_cube.png`` (300 dpi), ``threat_cube_slices.png``, ``threat_cube.html`` — the overall threat R for all
-  4 × 4 × 4 level combinations of R1, R2, R3, computed by the top level of the running system;
+  4 × 4 × 4 level combinations of R1, R2, R3 (the supervisor's table), computed by the top level of the running
+  system; ``threat_cube_slices_additive.png`` — the additive table, cells that differ marked;
+  ``top_difference.png`` — R(additive) − R(supervisor) on continuous inputs (``tools/top_compare.py``);
 * ``example.json`` — the worked example of the document (sensor readings → R1, R2, R3 → R with the fired rules).
 
 ``--pdf`` also exports ``docs/system_part1_uk.pdf`` (headless Chrome, ``tools/logic_docs/render.py``).
@@ -20,7 +22,7 @@ import itertools
 import json
 import os
 import shutil
-from typing import Any, Dict, List, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 import matplotlib
 
@@ -92,7 +94,7 @@ def hierarchy(out: str) -> str:
     box(10.6, 3.95, 2.3, 0.75, "R3 — звук\n(9 правил)", COLOURS["M"])
     arrow(8.0, 1.38, 8.0, 3.55)
     arrow(10.6, 1.38, 10.6, 3.55)
-    box(7.0, 5.5, 5.4, 0.8, "R — загальна загроза\nR12 = T(R1, R2);  R = T(R12, R3)  (16 правил)", COLOURS["H"])
+    box(7.0, 5.5, 5.4, 0.8, "R — загальна загроза\nодна система: R1 × R2 × R3  (64 правила)", COLOURS["H"])
     for x in (3.4, 8.0, 10.6):
         arrow(x, 4.35, 7.0 + (x - 7.0) * 0.45, 5.08)
     path = os.path.join(out, "hierarchy.png")
@@ -193,24 +195,25 @@ def surfaces(out: str, source: str = os.path.join("reports", "v2", "surfaces")) 
 
 # --- the threat cube -------------------------------------------------------------------------------------------------
 
-def cube_cells(directory: str = V2_DIR) -> List[Dict[str, str]]:
+def cube_cells(directory: str = V2_DIR, table: Optional[str] = None) -> List[Dict[str, str]]:
     """:return: the overall threat for every level of R1, R2, R3 — the running top level (``TopLevelV2.combine``)
-    with each subsystem fully at its level"""
+    with each subsystem fully at its level; ``table``: supervisor | additive (default: the one of top.yaml)"""
     from modules.hfs.v2.hierarchy import Hierarchy
     from modules.hfs.v2.top import TopLevelV2
 
-    top = TopLevelV2(Hierarchy(directory), directory)
+    top = TopLevelV2(Hierarchy(directory), directory, table)
     points = top.fis.term_points()
     cells = []
     for r1, r2, r3 in itertools.product(LEVELS, repeat=3):
         nodes = {k: {"value": points[t], "term": t, "value_up": points[t]} for k, t in (("r1", r1), ("r2", r2),
                                                                                         ("r3", r3))}
         decision = top.combine(nodes)
-        cells.append({"r1": r1, "r2": r2, "r3": r3, "r12": decision["r12"]["term"], "r": decision["term"]})
+        cells.append({"r1": r1, "r2": r2, "r3": r3, "r": decision["term"]})
     return cells
 
 
-def cube_png(cells: Sequence[Dict[str, str]], out: str) -> str:
+def cube_png(cells: Sequence[Dict[str, str]], out: str, name: str = "threat_cube",
+             title: str = "Куб загрози: R для всіх 64 поєднань рівнів R1, R2, R3") -> str:
     """64 semi-transparent cubes with gaps, coloured by the overall threat R; three-quarter view"""
     gap = 0.4                                   # wide gaps: the inner cells stay visible
     fig = plt.figure(figsize=(9.5, 7.5))
@@ -234,23 +237,33 @@ def cube_png(cells: Sequence[Dict[str, str]], out: str) -> str:
     ax.set_box_aspect((1, 1, 1))
     fig.legend(handles=[Patch(facecolor=COLOURS[t], edgecolor="#333", label=LEVEL_UK[t]) for t in LEVELS],
                title="загальна загроза R", loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=4, fontsize=9)
-    ax.set_title("Куб загрози: R для всіх 64 поєднань рівнів R1, R2, R3", fontsize=11)
-    path = os.path.join(out, "threat_cube.png")
+    ax.set_title(title, fontsize=11)
+    path = os.path.join(out, f"{name}.png")
     fig.savefig(path, dpi=300)
     plt.close(fig)
     return path
 
 
-def cube_slices(cells: Sequence[Dict[str, str]], out: str) -> str:
+def cube_slices(cells: Sequence[Dict[str, str]], out: str, name: str = "threat_cube_slices",
+                against: Optional[Sequence[Dict[str, str]]] = None) -> str:
+    """Four 4 × 4 slices (one per level of R3); ``against``: cells of another table — where it differs, its term is
+    written under this one's"""
     by = {(c["r1"], c["r2"], c["r3"]): c["r"] for c in cells}
+    other = {(c["r1"], c["r2"], c["r3"]): c["r"] for c in against or []}
     fig, axes = plt.subplots(1, 4, figsize=(14, 4.2), gridspec_kw={"wspace": 0.45})
     for ax, r3 in zip(axes, LEVELS, strict=True):
         for i, r1 in enumerate(LEVELS):
             for j, r2 in enumerate(LEVELS):
                 term = by[(r1, r2, r3)]
                 ax.add_patch(plt.Rectangle((i, j), 0.95, 0.95, color=COLOURS[term]))
-                ax.text(i + 0.475, j + 0.475, term, ha="center", va="center", fontsize=10, fontweight="bold",
-                        color=TEXT_ON[term])
+                differs = other and other[(r1, r2, r3)] != term
+                ax.text(i + 0.475, j + (0.6 if differs else 0.475), term, ha="center", va="center", fontsize=10,
+                        fontweight="bold", color=TEXT_ON[term])
+                if differs:
+                    ax.text(i + 0.475, j + 0.25, f"S: {other[(r1, r2, r3)]}", ha="center", va="center",
+                            fontsize=7.5, color=TEXT_ON[term])
+                    ax.add_patch(plt.Rectangle((i + 0.03, j + 0.03), 0.89, 0.89, fill=False, ec="black", lw=1.6,
+                                               ls="--"))
         ax.set_xlim(0, 4)
         ax.set_ylim(0, 4)
         ax.set_xticks([t + 0.475 for t in range(4)], LEVELS)
@@ -263,7 +276,7 @@ def cube_slices(cells: Sequence[Dict[str, str]], out: str) -> str:
             side.set_visible(False)
     fig.legend(handles=[Patch(facecolor=COLOURS[t], edgecolor="#333", label=LEVEL_UK[t]) for t in LEVELS],
                loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.16), frameon=False)
-    path = os.path.join(out, "threat_cube_slices.png")
+    path = os.path.join(out, f"{name}.png")
     fig.savefig(path, dpi=200)
     plt.close(fig)
     return path
@@ -276,7 +289,7 @@ CUBE_HTML = """<!DOCTYPE html>
 display:none;border-radius:4px}.legend span{display:inline-block;width:14px;height:14px;margin:0 4px 0 12px;
 border:1px solid #333;vertical-align:middle}</style></head><body>
 <h3>Куб загрози: R для всіх 64 поєднань рівнів R1 (повітря), R2 (відео), R3 (звук)</h3>
-<p>Перетягніть мишею, щоб обертати; наведіть на кубик, щоб побачити R1, R2, R3 → R12 → R.</p>
+<p>Перетягніть мишею, щоб обертати; наведіть на кубик, щоб побачити R1, R2, R3 → R.</p>
 <div class="legend">__LEGEND__</div>
 <canvas id="c" width="760" height="620"></canvas><div id="tip"></div>
 <script>
@@ -321,18 +334,18 @@ cv.onmousemove=e=>{const r=cv.getBoundingClientRect();
     drag=[e.clientX,e.clientY];}
   hover = pick(e.clientX-r.left,e.clientY-r.top);
   if(hover!==null){const c=CELLS[hover]; tip.style.display="block"; tip.style.left=(e.pageX+12)+"px";
-    tip.style.top=(e.pageY+12)+"px"; tip.textContent=`R1=${c.r1}, R2=${c.r2}, R3=${c.r3} → R12=${c.r12} → R=${c.r}`;}
+    tip.style.top=(e.pageY+12)+"px"; tip.textContent=`R1=${c.r1}, R2=${c.r2}, R3=${c.r3} → R=${c.r}`;}
   else tip.style.display="none"; draw();};
 draw();
 </script></body></html>
 """
 
 
-def cube_html(cells: Sequence[Dict[str, str]], out: str) -> str:
+def cube_html(cells: Sequence[Dict[str, str]], out: str, name: str = "threat_cube") -> str:
     legend = "".join(f'<span style="background:{COLOURS[t]}"></span>{LEVEL_UK[t]}' for t in LEVELS)
     html = (CUBE_HTML.replace("__CELLS__", json.dumps(list(cells))).replace("__COLOURS__", json.dumps(COLOURS))
             .replace("__LEGEND__", legend))
-    path = os.path.join(out, "threat_cube.html")
+    path = os.path.join(out, f"{name}.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
     return path
@@ -374,7 +387,8 @@ def example(directory: str = V2_DIR) -> Dict[str, Any]:
         return {**result, "value_up": hierarchy.pass_value(systems[name], result["value"], result)}
 
     nodes = {"r1": air_result["r1"], "r2": up("video", video), "r3": up("acoustic", sound)}
-    top = TopLevelV2(hierarchy, directory).combine(nodes)
+    top = TopLevelV2(hierarchy, directory, "supervisor").combine(nodes)
+    additive = TopLevelV2(hierarchy, directory, "additive").combine(nodes)
 
     def fired(result, n=3):
         return [{"rule": f["text"], "strength": round(f["strength"], 2)} for f in (result.get("fired") or [])[:n]]
@@ -387,8 +401,13 @@ def example(directory: str = V2_DIR) -> Dict[str, Any]:
             "r2": {"value": round(video["value"], 3), "term": video["term"], "fired": fired(video)},
             "threat": threat["threat"], "words": threat["words"], "dangerous": threat["dangerous"],
             "r3": {"value": round(sound["value"], 3), "term": sound["term"], "fired": fired(sound)},
-            "r12": {"value": round(top["r12"]["value"], 3), "term": top["r12"]["term"]},
-            "r": {"value": round(top["overall"], 3), "term": top["term"], "fired": fired({"fired": top["fired"]["r"]})},
+            "up": {k: {"value": round(nodes[k]["value_up"], 3),
+                       "degrees": {t: round(v, 2) for t, v in
+                                   systems["top"].output.degrees(nodes[k]["value_up"]).items() if v > 0}}
+                   for k in ("r1", "r2", "r3")},
+            "r": {"value": round(top["overall"], 3), "term": top["term"],
+                  "fired": fired({"fired": top["fired"]["r"]}, 4)},
+            "r_additive": {"value": round(additive["overall"], 3), "term": additive["term"]},
             "chain": top["chain_text"]}
 
 
@@ -404,10 +423,15 @@ def build(out: str = OUT, directory: str = V2_DIR) -> Dict[str, Any]:
               matrix(systems["video"], out, "video_true", "true", title="R2, ACTIV = так (людей очікують)"),
               matrix(systems["video"], out, "video_false", "false", title="R2, ACTIV = ні (нікого не має бути)"),
               matrix(systems["acoustic"], out, "acoustic", title="R3 — звук (9 правил)"),
-              matrix(systems["top"], out, "top", "additive", title="Верхній рівень T(A, B) (16 правил)")]
+              ]
     files += surfaces(out)
-    cells = cube_cells(directory)
-    files += [cube_png(cells, out), cube_slices(cells, out), cube_html(cells, out)]
+    cells = cube_cells(directory, "supervisor")
+    additive = cube_cells(directory, "additive")
+    files += [cube_png(cells, out), cube_slices(cells, out), cube_html(cells, out),
+              cube_slices(additive, out, "threat_cube_slices_additive", against=cells)]
+    from tools.top_compare import difference_figure
+
+    files.append(difference_figure(out, directory))
     worked = example(directory)
     with open(os.path.join(out, "example.json"), "w", encoding="utf-8") as f:
         json.dump(worked, f, ensure_ascii=False, indent=1)

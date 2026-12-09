@@ -31,8 +31,10 @@ def test_worked_example_per_subsystem(examples):
     assert examples["acoustic"]["result"]["term"] == "HH"                        # «Допоможіть, пожежа!» loud
     top = examples["top"]["result"]
     assert [top[k]["term"] for k in ("r1", "r2", "r3")] == ["M", "M", "M"]
-    assert top["r12"]["term"] == "H" and top["term"] in ("H", "HH")
-    assert "R12" in top["chain_text"]
+    assert top["overall"] == pytest.approx(0.5, abs=0.02)                        # between M and H: M, M, M → H
+    assert {f["term"] for f in top["fired"]["r"] if f["text"].startswith("IF r1 IS M AND r2 IS M AND r3 IS M")} \
+        == {"H"}
+    assert "R12" not in top["chain_text"] and "загальна загроза R" in top["chain_text"]
 
 
 def test_every_table_is_monotonic():
@@ -62,7 +64,7 @@ def test_report_pack(tmp_path):
         assert (tmp_path / name).is_file(), name
     rules = (tmp_path / "rules.md").read_text(encoding="utf-8")
     assert "| video | 24 |" in rules and "| acoustic | 9 |" in rules and "| air_lower | 12 × 3 |" in rules
-    assert "| r1 | 16 |" in rules and "| top | 17 |" in rules                  # 15 common + additive / conservative
+    assert "| r1 | 16 |" in rules and "| top | 64 |" in rules                  # the active table: 4 × 4 × 4
 
 
 def test_relabel_list_matches_the_scenarios():
@@ -86,7 +88,7 @@ def test_v2_scenario_run_and_scores(tmp_path):
     chosen = [s for s in spec["scenarios"] if s["id"] in ("g04", "g16", "a01", "a09")]
     relabel = {"a09": {"from": "low", "to": "medium"}}
     results = run_all(chosen, {"hfs": {}}, 42, str(tmp_path), V2)
-    assert set(results) == {"v2", "v2_conservative", "v2_joint", "v2_peaks", "v2_centroid"}
+    assert set(results) == {"v2", "v2_additive", "v2_peaks", "v2_centroid"}
     v2 = results["v2"]
     assert v2["g04"]["level"] == "critical" and v2["a01"]["level"] == "low"     # NH₃ at its IDLH; quiet room
     assert v2["g16"]["level"] == "critical" and v2["g16"]["explosive"]            # 5 vol % acetone ≥ LEL

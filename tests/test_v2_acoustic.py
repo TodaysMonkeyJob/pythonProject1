@@ -40,16 +40,18 @@ def test_two_inputs_nine_rules_from_config():
 
 def test_threat_level_of_a_fragment():
     words = DangerWords.load(LEXICON)
-    assert words.threat("Пожежа!")["threat"] == 1.0                             # 1 of 1
-    three_of_nine = words.threat("Я кажу тобі що тут ніж і зброя є")         # «тут ніж» (phrase) + зброя
+    fire = 0.818                                                                   # d(пожежа), danger_words.csv
+    assert words.threat("Пожежа!")["threat"] == pytest.approx(fire, abs=1e-3)     # alone: t = d(пожежа)
+    calm = words.threat(CALM)                                                      # one danger word in 17
+    assert calm["words"] == 17 and calm["dangerous"] == 1
+    assert calm["threat"] == pytest.approx(fire / 17, abs=1e-3)
+    three_of_nine = words.threat("Я кажу тобі що тут ніж і зброя є", "count")  # «тут ніж» (phrase) + зброя
     assert three_of_nine["dangerous"] == 3 and three_of_nine["threat"] == pytest.approx(3 / 9, abs=1e-3)
     assert words.threat("")["threat"] == 0
-    calm = words.threat(CALM)
-    assert calm["dangerous"] == 1 and calm["threat"] < 0.1
     # weighted: Σ degree / N — «тікайте» (level L) weighs less than «вибух» (level HH), d = (S + I) / 2
     run, blast = words.threat("тікайте", "weighted")["threat"], words.threat("вибух", "weighted")["threat"]
     assert run < 0.5 < blast and blast == pytest.approx((1.0 + 0.879) / 2, abs=1e-3)     # NRC fear «explosion»
-    assert words.threat("тікайте", "count")["threat"] == 1.0
+    assert words.threat("тікайте", "count")["threat"] == 1.0 and words.threat("Пожежа!", "count")["threat"] == 1.0
     assert words.threat("викличте поліцію")["dangerous"] == 2                 # a phrase marks each of its tokens
     with pytest.raises(ValueError):
         words.threat("x", "max")
@@ -61,8 +63,9 @@ def test_spec_cases():
     assert heard(CALM, 4)["r3"]["term"] in ("L", "M")                               # one word in a calm sentence
     assert heard(CALM, 4)["r3"]["term"] == "L"
     assert heard("Пожежа!", 4)["r3"]["term"] == "H"                                  # said quietly
-    weighted = heard("тікайте", 30, threat_mode="weighted")
+    weighted = heard("тікайте", 30)                                                   # the default: Σ d / N
     assert weighted["inputs"]["t_threat"] < 0.5 and weighted["r3"]["term"] in ("M", "H")
+    assert heard("тікайте", 30, threat_mode="count")["inputs"]["t_threat"] == 1.0
 
 
 def test_loudness_relative_to_the_background_and_missing_microphone():
@@ -82,7 +85,7 @@ def test_riskiest_fragment_of_the_window():
     a = acoustic()
     a.observe(ev("speech", {"text": "Пожежа!"}), 0)
     a.observe(ev("speech", {"text": "Добрий день"}), 5)
-    assert a.evaluate("lab", 6)["inputs"]["t_threat"] == 1.0
+    assert a.evaluate("lab", 6)["inputs"]["t_threat"] == pytest.approx(0.818, abs=1e-3)   # d(пожежа)
     assert a.evaluate("lab", 6)["inputs"]["fragment"]["text"] == "Пожежа!"
     assert a.evaluate("lab", 34)["inputs"]["t_threat"] == 0                      # 30 s window passed
 

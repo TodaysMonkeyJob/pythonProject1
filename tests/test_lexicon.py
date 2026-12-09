@@ -275,8 +275,10 @@ def test_acoustic_subsystem_takes_the_loudness_of_the_fragment():
                              device_id="m"), 0)
     a.observe(make_event("audio", "audio_level", {"intensity_db": 30.0}, location_id="c", device_id="m"), 0)
     a.observe(make_event("audio", "speech", {"text": "Ніж!"}, location_id="c", device_id="m"), 0)   # level fallback
-    assert a.evaluate("a", 1)["inputs"]["t_threat"] == 1.0 and a.evaluate("b", 1)["inputs"]["t_threat"] == 0
-    assert a.evaluate("c", 1)["inputs"]["t_threat"] == 1.0
+    shout = a.inputs.words.threat("Поліція!", loudness_db=32.0)["degree_sum"]          # t = d(поліція) / 1
+    assert shout > 0 and a.evaluate("a", 1)["inputs"]["t_threat"] == pytest.approx(shout)
+    assert a.evaluate("b", 1)["inputs"]["t_threat"] == 0
+    assert a.evaluate("c", 1)["inputs"]["t_threat"] > 0
 
 
 def test_store_adds_a_shout_word(tmp_path):
