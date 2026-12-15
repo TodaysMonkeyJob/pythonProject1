@@ -1,0 +1,34 @@
+id: s_gas_092
+set: semi
+description_uk: slow_rise ammonia до 367.9 ppm (1.23 C_cr), шум 5.0%, повільний сенсор
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 180.0
+event_start_s: 21.211976865264894
+expected_level: HH
+source: generated
+tags: [gas, slow_rise, band_HH]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: slow_rise, base: 3.0, value: 367.93477527221165, start: 21.211976865264894, tau: 57.15883800272377}
+  noise: 0.05
+  sample_s: 5.0
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.056}
+audio:
+  loudness: {kind: const, value: 6.7}
+  speech:
+  - {t: 23.58946023903795, text: 'Добрий ранок, як справи?', loudness_db: 8}

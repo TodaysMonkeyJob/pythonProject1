@@ -135,7 +135,7 @@ with the categories — a smoke test) and that routine talk is not flagged (`tes
 ## 9. Open points
 
 * Every entry is a **draft** (`reviewed_by: draft (not reviewed)`): the categories, levels and words need a review by
-  a philologist / the supervisor; the dashboard records who changed what.
+  a philologist / a domain expert; the dashboard records who changed what.
 * Article sanctions, ДК 019:2010 codes and the МОЗ / КМУ documents: verify against the official texts.
 * The KNU dictionaries would add the philologists' Ukrainian vocabulary — request them.
 * Implicit threats ("you know where I live") are beyond any word list (ThreatCore recall).

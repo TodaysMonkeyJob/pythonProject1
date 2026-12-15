@@ -5,7 +5,7 @@
 - acoustic / table: monotonic
 - air_lower / table: monotonic
 - r1 / table: monotonic
-- top / supervisor: monotonic
+- top / non_overestimating: monotonic
 - top / additive: monotonic
 - video / true: monotonic
 - video / false: monotonic
@@ -14,16 +14,16 @@
 
 | System | Figure | Falls along x | Falls along y | Largest fall | Level drops x / y |
 | -- | -- | -- | -- | -- | -- |
-| acoustic | [acoustic.png](acoustic.png) | 383 / 3660 | 0 / 3660 | 0.0449 | 3 / 0 |
-| air_lower | [air_lower.png](air_lower.png) | 232 / 3660 | 354 / 3660 | 0.0276 | 1 / 2 |
-| r1 | [r1.png](r1.png) | 466 / 3660 | 466 / 3660 | 0.0302 | 3 / 3 |
-| top | [top_supervisor_r3_0.png](top_supervisor_r3_0.png) | 429 / 3660 | 429 / 3660 | 0.0301 | 3 / 3 |
-| top | [top_supervisor_r3_0.5.png](top_supervisor_r3_0.5.png) | 0 / 3660 | 0 / 3660 | 0.0000 | 0 / 0 |
-| top | [top_supervisor_r3_1.png](top_supervisor_r3_1.png) | 942 / 3660 | 942 / 3660 | 0.0185 | 0 / 0 |
-| top | [top_additive_r3_0.png](top_additive_r3_0.png) | 466 / 3660 | 466 / 3660 | 0.0302 | 3 / 3 |
-| top | [top_additive_r3_0.5.png](top_additive_r3_0.5.png) | 26 / 3660 | 26 / 3660 | 0.0107 | 0 / 0 |
-| top | [top_additive_r3_1.png](top_additive_r3_1.png) | 942 / 3660 | 942 / 3660 | 0.0185 | 0 / 0 |
-| video | [video_activ_true.png](video_activ_true.png) | 220 / 3660 | 278 / 3660 | 0.0366 | 0 / 4 |
-| video | [video_activ_false.png](video_activ_false.png) | 106 / 3660 | 381 / 3660 | 0.0430 | 0 / 4 |
+| acoustic | [acoustic.png](acoustic.png) | 16419 / 160400 | 0 / 160400 | 0.0450 | 18 / 0 |
+| air_lower | [air_lower.png](air_lower.png) | 9720 / 160400 | 14836 / 160400 | 0.0303 | 4 / 17 |
+| r1 | [r1.png](r1.png) | 20005 / 160400 | 20005 / 160400 | 0.0303 | 18 / 18 |
+| top | [top_non_overestimating_r3_0.png](top_non_overestimating_r3_0.png) | 16729 / 160400 | 16729 / 160400 | 0.0302 | 18 / 18 |
+| top | [top_non_overestimating_r3_0.5.png](top_non_overestimating_r3_0.5.png) | 0 / 160400 | 0 / 160400 | 0.0000 | 0 / 0 |
+| top | [top_non_overestimating_r3_1.png](top_non_overestimating_r3_1.png) | 40258 / 160400 | 40258 / 160400 | 0.0185 | 0 / 0 |
+| top | [top_additive_r3_0.png](top_additive_r3_0.png) | 20005 / 160400 | 20005 / 160400 | 0.0303 | 18 / 18 |
+| top | [top_additive_r3_0.5.png](top_additive_r3_0.5.png) | 917 / 160400 | 917 / 160400 | 0.0108 | 0 / 0 |
+| top | [top_additive_r3_1.png](top_additive_r3_1.png) | 40258 / 160400 | 40258 / 160400 | 0.0185 | 0 / 0 |
+| video | [video_activ_true.png](video_activ_true.png) | 7834 / 160400 | 10210 / 160400 | 0.0396 | 3 / 28 |
+| video | [video_activ_false.png](video_activ_false.png) | 2747 / 160400 | 14051 / 160400 | 0.0462 | 2 / 28 |
 
 The falls are ≤ 0.045 of the risk scale; level drops happen only next to a level boundary. Exact monotonicity would need product / sum inference (as V1) — the spec prescribes min / max.

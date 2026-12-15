@@ -26,7 +26,7 @@ def test_table_expands_into_if_then_rules():
     assert "| r_pm25 \\ (r_as OR r_ir) | L | M | H | HH |" in markdown_table(r1())
 
 
-def test_supervisor_r1_example():
+def test_spec_r1_example():
     """Spec page (1 Dec 2026): R_AS 0.1, R_IR 0.05, R_PM2.5 0.25 → R1 ≈ 0.4 by hand. Exact value with the common
     terms of config/fuzzy/v2/common.yaml (evenly spaced triangles read from the spec figure): 0.4344."""
     result = r1().infer({"r_as": 0.1, "r_ir": 0.05, "r_pm25": 0.25})

@@ -1,0 +1,14 @@
+id: e_word_fragment
+set: edge
+description_uk: Фрагмент мовлення «Пож» на 30 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: 40
+expected_level: null
+source: generated
+tags: [edge, speech, 'allowed:L,M,H']
+audio:
+  loudness: {kind: pulse, base: 2, value: 30, start: 40, end: 44}
+  speech:
+  - {t: 41, text: Пож, loudness_db: 30}

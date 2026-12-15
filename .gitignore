@@ -57,3 +57,6 @@ data/lexicon/danger_words.sqlite*
 reports/lexicon/candidates_*.csv
 # TOD-66: rejected speech segments kept for diagnostics (audio.mic.debug_dir) — recordings of the room
 data/audio_debug/
+# TOD-72 test campaign: downloaded public data sets (fetched by tests/campaign/public_data/download.py) and audio
+data/campaign/raw/
+data/campaign/audio/

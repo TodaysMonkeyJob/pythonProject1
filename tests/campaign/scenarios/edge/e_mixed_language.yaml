@@ -1,0 +1,14 @@
+id: e_mixed_language
+set: edge
+description_uk: Фрагмент мовлення «Help, тут пожежа!» на 28 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: 40
+expected_level: HH
+source: generated
+tags: [edge, speech, 'allowed:HH']
+audio:
+  loudness: {kind: pulse, base: 2, value: 28, start: 40, end: 44}
+  speech:
+  - {t: 41, text: 'Help, тут пожежа!', loudness_db: 28}

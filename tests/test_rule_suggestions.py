@@ -213,7 +213,7 @@ def test_send_to_approval_creates_a_proposal_without_changing_the_rule_base(tmp_
     assert item["gate_report"]["passed"] and (rules_dir / "proposals" / proposal["proposal"] / "gate.md").is_file()
     candidate = yaml.safe_load((rules_dir / "proposals" / proposal["proposal"] / "candidate.yaml").read_text())
     assert any(r["id"] == f"GS{sid}" for r in candidate["rules"])
-    RuleStore(str(rules_dir), str(path)).approve(proposal["proposal"], "Supervisor", "supervisor", "covers crowds")
+    RuleStore(str(rules_dir), str(path)).approve(proposal["proposal"], "Reviewer", "reviewer", "covers crowds")
     assert review.mark_approved(store, str(rules_dir)) == 1 and store.get(sid)["status"] == "approved"
 
 

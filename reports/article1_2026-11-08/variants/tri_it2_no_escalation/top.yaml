@@ -150,7 +150,7 @@ rules:
 - id: T000
   rule: IF max_risk IS low AND second_risk IS none AND third_risk IS none THEN risk IS low
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: &id001 2026-11-07
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -159,7 +159,7 @@ rules:
 - id: T001
   rule: IF max_risk IS low AND second_risk IS none AND third_risk IS active THEN risk IS low
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -168,7 +168,7 @@ rules:
 - id: T010
   rule: IF max_risk IS low AND second_risk IS low AND third_risk IS none THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -177,7 +177,7 @@ rules:
 - id: T011
   rule: IF max_risk IS low AND second_risk IS low AND third_risk IS active THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -186,7 +186,7 @@ rules:
 - id: T020
   rule: IF max_risk IS low AND second_risk IS medium AND third_risk IS none THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -195,7 +195,7 @@ rules:
 - id: T021
   rule: IF max_risk IS low AND second_risk IS medium AND third_risk IS active THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -204,7 +204,7 @@ rules:
 - id: T030
   rule: IF max_risk IS low AND second_risk IS high AND third_risk IS none THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -213,7 +213,7 @@ rules:
 - id: T031
   rule: IF max_risk IS low AND second_risk IS high AND third_risk IS active THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -222,7 +222,7 @@ rules:
 - id: T100
   rule: IF max_risk IS medium AND second_risk IS none AND third_risk IS none THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -231,7 +231,7 @@ rules:
 - id: T101
   rule: IF max_risk IS medium AND second_risk IS none AND third_risk IS active THEN risk IS medium
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -240,7 +240,7 @@ rules:
 - id: T110
   rule: IF max_risk IS medium AND second_risk IS low AND third_risk IS none THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -249,7 +249,7 @@ rules:
 - id: T111
   rule: IF max_risk IS medium AND second_risk IS low AND third_risk IS active THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -258,7 +258,7 @@ rules:
 - id: T120
   rule: IF max_risk IS medium AND second_risk IS medium AND third_risk IS none THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -267,7 +267,7 @@ rules:
 - id: T121
   rule: IF max_risk IS medium AND second_risk IS medium AND third_risk IS active THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -276,7 +276,7 @@ rules:
 - id: T130
   rule: IF max_risk IS medium AND second_risk IS high AND third_risk IS none THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -285,7 +285,7 @@ rules:
 - id: T131
   rule: IF max_risk IS medium AND second_risk IS high AND third_risk IS active THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -294,7 +294,7 @@ rules:
 - id: T200
   rule: IF max_risk IS high AND second_risk IS none AND third_risk IS none THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -303,7 +303,7 @@ rules:
 - id: T201
   rule: IF max_risk IS high AND second_risk IS none AND third_risk IS active THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -312,7 +312,7 @@ rules:
 - id: T210
   rule: IF max_risk IS high AND second_risk IS low AND third_risk IS none THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -321,7 +321,7 @@ rules:
 - id: T211
   rule: IF max_risk IS high AND second_risk IS low AND third_risk IS active THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -330,7 +330,7 @@ rules:
 - id: T220
   rule: IF max_risk IS high AND second_risk IS medium AND third_risk IS none THEN risk IS high
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -339,7 +339,7 @@ rules:
 - id: T221
   rule: IF max_risk IS high AND second_risk IS medium AND third_risk IS active THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -348,7 +348,7 @@ rules:
 - id: T230
   rule: IF max_risk IS high AND second_risk IS high AND third_risk IS none THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -357,7 +357,7 @@ rules:
 - id: T231
   rule: IF max_risk IS high AND second_risk IS high AND third_risk IS active THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -366,7 +366,7 @@ rules:
 - id: T300
   rule: IF max_risk IS critical AND second_risk IS none AND third_risk IS none THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -375,7 +375,7 @@ rules:
 - id: T301
   rule: IF max_risk IS critical AND second_risk IS none AND third_risk IS active THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -384,7 +384,7 @@ rules:
 - id: T310
   rule: IF max_risk IS critical AND second_risk IS low AND third_risk IS none THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -393,7 +393,7 @@ rules:
 - id: T311
   rule: IF max_risk IS critical AND second_risk IS low AND third_risk IS active THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -402,7 +402,7 @@ rules:
 - id: T320
   rule: IF max_risk IS critical AND second_risk IS medium AND third_risk IS none THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -411,7 +411,7 @@ rules:
 - id: T321
   rule: IF max_risk IS critical AND second_risk IS medium AND third_risk IS active THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -420,7 +420,7 @@ rules:
 - id: T330
   rule: IF max_risk IS critical AND second_risk IS high AND third_risk IS none THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place
@@ -429,7 +429,7 @@ rules:
 - id: T331
   rule: IF max_risk IS critical AND second_risk IS high AND third_risk IS active THEN risk IS critical
   meta:
-    source: TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()
+    source: TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()
     author: TodaysMonkeyJob
     added: *id001
     rationale: The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place

@@ -1,0 +1,393 @@
+{
+ "record": {
+  "task": "T4",
+  "seed": 42,
+  "git_commit": "2a8911acfb88+changes",
+  "config_hash": "c15eec2a8bf5",
+  "date": "2026-12-15 01:29"
+ },
+ "fragments": 365,
+ "with_danger_words": 157,
+ "subset": 80,
+ "tables": {
+  "by_language": [
+   {
+    "language": "en",
+    "n": 95,
+    "wer": 0.1386,
+    "recall": 0.7925,
+    "precision": 0.9767,
+    "danger_words": 53,
+    "false_find_rate": 0.0159,
+    "r3_asr_eq_ref": 0.9474,
+    "r3_asr_eq_expected": 0.9053,
+    "rtf_median": 0.133
+   },
+   {
+    "language": "uk",
+    "n": 270,
+    "wer": 0.4225,
+    "recall": 0.234,
+    "precision": 0.9167,
+    "danger_words": 188,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.7333,
+    "r3_asr_eq_expected": 0.7185,
+    "rtf_median": 0.165
+   }
+  ],
+  "by_source": [
+   {
+    "source": "fleurs",
+    "kind": "calm",
+    "n": 225,
+    "wer": 0.2851,
+    "recall": 0.7419,
+    "precision": 0.9583,
+    "danger_words": 31,
+    "false_find_rate": 0.0051,
+    "r3_asr_eq_ref": 0.9911,
+    "r3_asr_eq_expected": 0.9911,
+    "rtf_median": 0.138
+   },
+   {
+    "source": "fleurs+tts",
+    "kind": "mixed",
+    "n": 30,
+    "wer": 0.4434,
+    "recall": 0.3143,
+    "precision": 1.0,
+    "danger_words": 35,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.9667,
+    "r3_asr_eq_expected": 1.0,
+    "rtf_median": 0.13
+   },
+   {
+    "source": "tts",
+    "kind": "danger",
+    "n": 110,
+    "wer": 0.6556,
+    "recall": 0.2971,
+    "precision": 0.9286,
+    "danger_words": 175,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.3273,
+    "r3_asr_eq_expected": 0.2455,
+    "rtf_median": 0.766
+   }
+  ],
+  "by_speech": [
+   {
+    "speech": "far",
+    "language": "uk",
+    "n": 30,
+    "wer": 0.8298,
+    "recall": 0.0233,
+    "precision": 0.5,
+    "danger_words": 43,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.1333,
+    "r3_asr_eq_expected": 0.1667,
+    "rtf_median": 0.552
+   },
+   {
+    "speech": "normal",
+    "language": "en",
+    "n": 85,
+    "wer": 0.1323,
+    "recall": 0.8387,
+    "precision": 0.963,
+    "danger_words": 31,
+    "false_find_rate": 0.0159,
+    "r3_asr_eq_ref": 0.9765,
+    "r3_asr_eq_expected": 0.9765,
+    "rtf_median": 0.129
+   },
+   {
+    "speech": "normal",
+    "language": "uk",
+    "n": 210,
+    "wer": 0.3989,
+    "recall": 0.3608,
+    "precision": 0.9722,
+    "danger_words": 97,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.8905,
+    "r3_asr_eq_expected": 0.8857,
+    "rtf_median": 0.149
+   },
+   {
+    "speech": "shout",
+    "language": "en",
+    "n": 10,
+    "wer": 0.4103,
+    "recall": 0.7273,
+    "precision": 1.0,
+    "danger_words": 22,
+    "false_find_rate": null,
+    "r3_asr_eq_ref": 0.7,
+    "r3_asr_eq_expected": 0.3,
+    "rtf_median": 1.144
+   },
+   {
+    "speech": "shout",
+    "language": "uk",
+    "n": 30,
+    "wer": 0.8617,
+    "recall": 0.1667,
+    "precision": 0.8,
+    "danger_words": 48,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.2333,
+    "r3_asr_eq_expected": 0.1,
+    "rtf_median": 1.018
+   }
+  ],
+  "by_category": [
+   {
+    "category": "civil",
+    "n": 24,
+    "wer": 0.5089,
+    "recall": 0.2727,
+    "precision": 0.9231,
+    "danger_words": 44,
+    "false_find_rate": null,
+    "r3_asr_eq_ref": 0.4167,
+    "r3_asr_eq_expected": 0.375,
+    "rtf_median": 0.625
+   },
+   {
+    "category": "crime",
+    "n": 53,
+    "wer": 0.5459,
+    "recall": 0.1948,
+    "precision": 1.0,
+    "danger_words": 77,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.4528,
+    "r3_asr_eq_expected": 0.434,
+    "rtf_median": 0.735
+   },
+   {
+    "category": "fire",
+    "n": 22,
+    "wer": 0.4722,
+    "recall": 0.3667,
+    "precision": 1.0,
+    "danger_words": 30,
+    "false_find_rate": null,
+    "r3_asr_eq_ref": 0.4545,
+    "r3_asr_eq_expected": 0.4545,
+    "rtf_median": 0.54
+   },
+   {
+    "category": "help",
+    "n": 20,
+    "wer": 0.5468,
+    "recall": 0.3333,
+    "precision": 0.7692,
+    "danger_words": 30,
+    "false_find_rate": null,
+    "r3_asr_eq_ref": 0.55,
+    "r3_asr_eq_expected": 0.4,
+    "rtf_median": 0.63
+   },
+   {
+    "category": "medical",
+    "n": 21,
+    "wer": 0.488,
+    "recall": 0.5172,
+    "precision": 1.0,
+    "danger_words": 29,
+    "false_find_rate": null,
+    "r3_asr_eq_ref": 0.4762,
+    "r3_asr_eq_expected": 0.3333,
+    "rtf_median": 0.623
+   }
+  ],
+  "by_noise": [
+   {
+    "condition": "babble_0dB",
+    "n": 80,
+    "wer": 1.1522,
+    "recall": 0.1231,
+    "precision": 0.5714,
+    "danger_words": 65,
+    "false_find_rate": 0.05,
+    "r3_asr_eq_ref": 0.675,
+    "r3_asr_eq_expected": 0.6625,
+    "rtf_median": 0.646
+   },
+   {
+    "condition": "babble_10dB",
+    "n": 80,
+    "wer": 0.5182,
+    "recall": 0.2769,
+    "precision": 0.8571,
+    "danger_words": 65,
+    "false_find_rate": 0.075,
+    "r3_asr_eq_ref": 0.7625,
+    "r3_asr_eq_expected": 0.7625,
+    "rtf_median": 0.188
+   },
+   {
+    "condition": "babble_20dB",
+    "n": 80,
+    "wer": 0.3455,
+    "recall": 0.3692,
+    "precision": 0.9231,
+    "danger_words": 65,
+    "false_find_rate": 0.05,
+    "r3_asr_eq_ref": 0.7625,
+    "r3_asr_eq_expected": 0.75,
+    "rtf_median": 0.175
+   },
+   {
+    "condition": "babble_5dB",
+    "n": 80,
+    "wer": 0.76,
+    "recall": 0.2308,
+    "precision": 0.75,
+    "danger_words": 65,
+    "false_find_rate": 0.075,
+    "r3_asr_eq_ref": 0.725,
+    "r3_asr_eq_expected": 0.7125,
+    "rtf_median": 0.253
+   },
+   {
+    "condition": "clean",
+    "n": 80,
+    "wer": 0.3175,
+    "recall": 0.3385,
+    "precision": 0.9167,
+    "danger_words": 65,
+    "false_find_rate": 0.025,
+    "r3_asr_eq_ref": 0.775,
+    "r3_asr_eq_expected": 0.7625,
+    "rtf_median": 0.17
+   },
+   {
+    "condition": "white_0dB",
+    "n": 80,
+    "wer": 1.084,
+    "recall": 0.0923,
+    "precision": 0.8571,
+    "danger_words": 65,
+    "false_find_rate": 0.025,
+    "r3_asr_eq_ref": 0.675,
+    "r3_asr_eq_expected": 0.675,
+    "rtf_median": 0.592
+   },
+   {
+    "condition": "white_10dB",
+    "n": 80,
+    "wer": 0.7077,
+    "recall": 0.1846,
+    "precision": 0.7059,
+    "danger_words": 65,
+    "false_find_rate": 0.075,
+    "r3_asr_eq_ref": 0.7125,
+    "r3_asr_eq_expected": 0.7125,
+    "rtf_median": 0.203
+   }
+  ],
+  "by_model": [
+   {
+    "model": "base",
+    "n": 80,
+    "wer": 0.3175,
+    "recall": 0.3385,
+    "precision": 0.9167,
+    "danger_words": 65,
+    "false_find_rate": 0.025,
+    "r3_asr_eq_ref": 0.775,
+    "r3_asr_eq_expected": 0.7625,
+    "rtf_median": 0.17
+   },
+   {
+    "model": "small",
+    "n": 80,
+    "wer": 0.2045,
+    "recall": 0.4923,
+    "precision": 0.9697,
+    "danger_words": 65,
+    "false_find_rate": 0.0,
+    "r3_asr_eq_ref": 0.8125,
+    "r3_asr_eq_expected": 0.8,
+    "rtf_median": 0.419
+   },
+   {
+    "model": "tiny",
+    "n": 80,
+    "wer": 0.4379,
+    "recall": 0.2308,
+    "precision": 0.9375,
+    "danger_words": 65,
+    "false_find_rate": 0.025,
+    "r3_asr_eq_ref": 0.725,
+    "r3_asr_eq_expected": 0.725,
+    "rtf_median": 0.122
+   }
+  ]
+ },
+ "lexicon_gaps": [
+  "Грабіжник у магазині!"
+ ],
+ "attribution": {
+  "lexicon_gap": 1,
+  "recognition": 106,
+  "false_find_on_calm": 1
+ },
+ "sources": [
+  {
+   "source": "fleurs",
+   "licence": "CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",
+   "n": 225
+  },
+  {
+   "source": "tts",
+   "licence": "synthetic: macOS text-to-speech, generated for this test (not redistributed)",
+   "n": 110
+  },
+  {
+   "source": "fleurs+tts",
+   "licence": "CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",
+   "n": 30
+  }
+ ],
+ "confusion_r3": {
+  "order": [
+   "L",
+   "M",
+   "H",
+   "HH"
+  ],
+  "rows_expected_cols_asr": [
+   [
+    259,
+    3,
+    0,
+    0
+   ],
+   [
+    17,
+    8,
+    1,
+    0
+   ],
+   [
+    24,
+    17,
+    10,
+    0
+   ],
+   [
+    0,
+    13,
+    10,
+    3
+   ]
+  ]
+ }
+}

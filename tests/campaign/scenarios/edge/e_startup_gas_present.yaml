@@ -1,0 +1,24 @@
+id: e_startup_gas_present
+set: edge
+description_uk: Хаб стартує, коли аміак уже 150 ppm (без передісторії)
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: null
+expected_level: null
+preroll_s: 0.0
+source: generated
+tags: [edge, startup, 'allowed:H,HH']
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 150.0}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03

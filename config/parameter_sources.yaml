@@ -8,7 +8,7 @@
 parameters:
   # --- HFS module (config.yaml hfs) ---------------------------------------------------------------------------------
   hfs.enabled: {kind: design, text: "the module runs in both modes (forced on in autonomous mode)"}
-  hfs.version: {kind: requirement, text: "v1 = the A1–A9 system; v2 = the supervisor's spec of 2026-12-01 (TOD-56): rule-table subsystems air / video / acoustic and the top level (TOD-61) make hfs_risk; v2 autonomous drops the noise-type classifier and speaker identity (TOD-60)"}
+  hfs.version: {kind: requirement, text: "v1 = the A1–A9 system; v2 = the the spec of 2026-12-01 (TOD-56): rule-table subsystems air / video / acoustic and the top level (TOD-61) make hfs_risk; v2 autonomous drops the noise-type classifier and speaker identity (TOD-60)"}
   hfs.it2: {kind: design, text: "corridor on / off; off = the type-1 system (the A6 type-1 configuration)"}
   hfs.uncertainty: {kind: design, text: "path of the measured input errors (config/uncertainty.yaml)"}
   hfs.health.exclude: {kind: design, text: "device_health checks meaning the data is unusable (no frames, frozen, covered, stuck, wrong rate, sensor error, flat, out of range); softer checks do not exclude — docs/uncertainty.md"}
@@ -20,7 +20,7 @@ parameters:
   hfs.gas.min_samples: {kind: design, text: "a least-squares slope needs at least 3 points"}
   hfs.gas.min_span_sec: {kind: expert, text: "no trend from less than 10 s of data (the first readings after a start)"}
   hfs.camera.activity_hours: {kind: expert, text: "default schedule 08:00–19:00 for a location without object_type / activity_hours (an office day)"}
-  hfs.camera.schedules: {kind: requirement, text: "the four object types of the supervisor (TOD-43): apartment 07–23 every day (the night is sensitive), office 08–19 Mon–Fri, warehouse two shifts 06–22 Mon–Sat, factory three shifts 24/7"}
+  hfs.camera.schedules: {kind: requirement, text: "the four object types of the requirements (TOD-43): apartment 07–23 every day (the night is sensitive), office 08–19 Mon–Fri, warehouse two shifts 06–22 Mon–Sat, factory three shifts 24/7"}
   hfs.camera.unidentified_after_sec: {kind: expert, text: "identification runs at 2 fps (identity.identity_fps) and needs 3 good faces (identity.min_good_faces_for_unknown): 10 s is enough for ≥ 3 tries; a face still undecided after that is treated as unknown (a hidden face is no reason to trust)"}
   hfs.camera.motion_level_stale_sec: {kind: design, text: "motion_level arrives every 2 s while it changes; 10 s without one = the level stopped changing"}
   hfs.camera.identification_report: {kind: design, text: "path of the face evaluation (reports/identity_eval_lfw.json) behind p"}
@@ -49,9 +49,9 @@ parameters:
   vision.motion_noise_k: {kind: measured, text: "3 × a cell's noise level: foliage false motion 1.8 % → 0.4 % with all six crossings still detected"}
   vision.motion_persist_frames: {kind: measured, text: "2 of 3 frames: single-frame flicker removed, one frame of latency"}
   audio_types.min_confidence: {kind: expert, text: "a sound type below 0.5 probability is 'unknown' (more likely wrong than right)"}
-  audio_types.danger: {kind: requirement, text: "the supervisor's examples (TOD-44): keyboard 0, walking 0.1, fan 0, scream 0.8, unknown 0.3; impact 0.6, glass / alarm 0.9 by analogy (expert)"}
+  audio_types.danger: {kind: requirement, text: "the requirement examples (TOD-44): keyboard 0, walking 0.1, fan 0, scream 0.8, unknown 0.3; impact 0.6, glass / alarm 0.9 by analogy (expert)"}
   lexicon.levels: {kind: normative, text: "order of the levels from the official scales (103 call categories, КК ст. 12, ДСНС / ДК 019:2010); equal spacing = the centres of the risk terms L / M / H / HH (assumption, sensitivity in reports/lexicon/eval.md) — TOD-63"}
   lexicon.alpha: {kind: design, text: "d = α·S + (1 − α)·I with equal weights: no source gives a reason to weight one part more (TOD-63); α = 0.3 / 0.5 / 0.7 compared in reports/lexicon/eval.md"}
-  lexicon.v1_grades: {kind: requirement, text: "the supervisor's graded dictionary of TOD-44 (alarming 0.4, dangerous 0.7, critical 1.0) — lexicon levels L, M → alarming, H → dangerous, HH → critical, so the V1 keyword_danger terms stay"}
+  lexicon.v1_grades: {kind: requirement, text: "the graded dictionary of the requirements of TOD-44 (alarming 0.4, dangerous 0.7, critical 1.0) — lexicon levels L, M → alarming, H → dangerous, HH → critical, so the V1 keyword_danger terms stay"}
   lexicon.shout_db: {kind: design, text: "25 dB above the background = the start of the H (shout) plateau of the V2 loudness term (config/fuzzy/v2/common.yaml: a raised voice is ≈ +20 dB over speech); shout-only words count only above it (TOD-63)"}
   lexicon.negation_factor: {kind: requirement, text: "0.3 for a negated danger word (TOD-63), off by default (lexicon.negation)"}

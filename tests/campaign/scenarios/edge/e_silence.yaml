@@ -1,0 +1,11 @@
+id: e_silence
+set: edge
+description_uk: Мікрофон онлайн, повна тиша, жодної події
+location: {camera: false, gas: false, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: null
+expected_level: null
+source: generated
+tags: [edge, empty, 'allowed:L,M']
+audio: {loudness: null}

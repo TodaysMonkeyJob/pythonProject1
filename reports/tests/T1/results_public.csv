@@ -1,0 +1,316 @@
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
+id,set,group,expected,event_start_s,description_uk,non_overestimating_max,non_overestimating_sustained,non_overestimating_final,non_overestimating_peak_r,non_overestimating_delay_s,non_overestimating_changes,additive_max,additive_sustained,additive_final,additive_peak_r,additive_delay_s,additive_changes
+p_airq_00,public,uci_air_quality,L,,"Міська вулиця 2004-03-13 06:00: CO 1.2–4.1 мг/м³, NO₂ 161 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_01,public,uci_air_quality,L,,"Міська вулиця 2004-03-22 06:00: CO 0.6–3.7 мг/м³, NO₂ 116 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_02,public,uci_air_quality,L,,"Міська вулиця 2004-04-06 09:00: CO 1.6–4.4 мг/м³, NO₂ 131 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_03,public,uci_air_quality,L,,"Міська вулиця 2004-04-07 11:00: CO 1.2–2.3 мг/м³, NO₂ 110 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_04,public,uci_air_quality,L,,"Міська вулиця 2004-04-25 15:00: CO 0.9–2.7 мг/м³, NO₂ 101 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_05,public,uci_air_quality,L,,"Міська вулиця 2004-04-30 10:00: CO 2.6–4.0 мг/м³, NO₂ 121 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_06,public,uci_air_quality,L,,"Міська вулиця 2004-05-03 18:00: CO 1.1–4.2 мг/м³, NO₂ 130 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_07,public,uci_air_quality,L,,"Міська вулиця 2004-05-12 17:00: CO 1.3–3.4 мг/м³, NO₂ 123 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_08,public,uci_air_quality,L,,"Міська вулиця 2004-06-09 07:00: CO 2.8–6.4 мг/м³, NO₂ 174 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_09,public,uci_air_quality,L,,"Міська вулиця 2004-06-12 08:00: CO 1.2–2.1 мг/м³, NO₂ 101 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_10,public,uci_air_quality,L,,"Міська вулиця 2004-06-13 13:00: CO 0.5–1.0 мг/м³, NO₂ 72 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_11,public,uci_air_quality,L,,"Міська вулиця 2004-06-15 16:00: CO 2.0–3.6 мг/м³, NO₂ 158 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_12,public,uci_air_quality,L,,"Міська вулиця 2004-06-25 16:00: CO 2.1–3.4 мг/м³, NO₂ 140 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_13,public,uci_air_quality,L,,"Міська вулиця 2004-06-25 20:00: CO 0.9–3.4 мг/м³, NO₂ 140 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_14,public,uci_air_quality,L,,"Міська вулиця 2004-07-04 13:00: CO 0.4–1.6 мг/м³, NO₂ 103 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_15,public,uci_air_quality,L,,"Міська вулиця 2004-07-06 14:00: CO 1.8–4.4 мг/м³, NO₂ 194 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_16,public,uci_air_quality,L,,"Міська вулиця 2004-07-10 13:00: CO 0.5–0.9 мг/м³, NO₂ 78 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_17,public,uci_air_quality,L,,"Міська вулиця 2004-07-18 13:00: CO 0.1–0.6 мг/м³, NO₂ 70 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_18,public,uci_air_quality,L,,"Міська вулиця 2004-07-25 18:00: CO 1.2–1.6 мг/м³, NO₂ 110 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_19,public,uci_air_quality,L,,"Міська вулиця 2004-08-18 19:00: CO 0.9–1.7 мг/м³, NO₂ 74 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_20,public,uci_air_quality,L,,"Міська вулиця 2004-09-01 20:00: CO 0.8–3.0 мг/м³, NO₂ 126 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_21,public,uci_air_quality,L,,"Міська вулиця 2004-09-09 09:00: CO 1.7–3.5 мг/м³, NO₂ 171 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_22,public,uci_air_quality,L,,"Міська вулиця 2004-09-20 11:00: CO 2.4–5.0 мг/м³, NO₂ 184 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_23,public,uci_air_quality,L,,"Міська вулиця 2004-09-22 11:00: CO 2.2–5.0 мг/м³, NO₂ 218 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_24,public,uci_air_quality,L,,"Міська вулиця 2004-09-24 13:00: CO 2.2–4.6 мг/м³, NO₂ 153 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_25,public,uci_air_quality,L,,"Міська вулиця 2004-10-11 06:00: CO 1.1–4.6 мг/м³, NO₂ 91 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_26,public,uci_air_quality,L,,"Міська вулиця 2004-11-06 17:00: CO 1.6–3.6 мг/м³, NO₂ 113 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_27,public,uci_air_quality,L,,"Міська вулиця 2004-11-08 12:00: CO 1.2–5.9 мг/м³, NO₂ 183 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_28,public,uci_air_quality,L,,"Міська вулиця 2004-11-10 16:00: CO 2.2–4.6 мг/м³, NO₂ 193 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_airq_29,public,uci_air_quality,L,,"Міська вулиця 2004-11-22 06:00: CO 0.1–3.1 мг/м³, NO₂ 239 мкг/м³",L,L,L,0.1109,,0,L,L,L,0.1109,,0
+p_antwerp_00,public,senseurcity,L,,"Антверпен, вулиця 2020-04-04 11:23: CO 0.17 ppm, CO₂ 441 ppm, PM2.5 14 мкг/м³ (еталонна станція)",M,M,M,0.2155,,0,M,M,M,0.2155,,0
+p_antwerp_01,public,senseurcity,L,,"Антверпен, вулиця 2020-04-05 17:29: CO 0.28 ppm, CO₂ 455 ppm, PM2.5 13 мкг/м³ (еталонна станція)",M,M,M,0.21,,0,M,M,M,0.21,,0
+p_antwerp_02,public,senseurcity,L,,"Антверпен, вулиця 2020-04-07 10:42: CO 0.13 ppm, CO₂ 433 ppm, PM2.5 13 мкг/м³ (еталонна станція)",M,M,L,0.2107,,11,M,M,L,0.2107,,11
+p_antwerp_03,public,senseurcity,M,,"Антверпен, вулиця 2020-04-08 06:21: CO 0.28 ppm, CO₂ 485 ppm, PM2.5 41 мкг/м³ (еталонна станція)",M,M,M,0.3211,,0,M,M,M,0.3211,,0
+p_antwerp_04,public,senseurcity,L,,"Антверпен, вулиця 2020-04-10 14:27: CO 0.14 ppm, CO₂ 427 ppm, PM2.5 14 мкг/м³ (еталонна станція)",M,M,L,0.2155,,1,M,M,L,0.2155,,1
+p_antwerp_05,public,senseurcity,L,,"Антверпен, вулиця 2020-04-12 11:57: CO 0.22 ppm, CO₂ 437 ppm, PM2.5 20 мкг/м³ (еталонна станція)",M,M,M,0.2544,,0,M,M,M,0.2544,,0
+p_antwerp_06,public,senseurcity,L,,"Антверпен, вулиця 2020-04-22 22:35: CO 0.27 ppm, CO₂ 443 ppm, PM2.5 16 мкг/м³ (еталонна станція)",M,M,M,0.2337,,0,M,M,M,0.2337,,0
+p_antwerp_07,public,senseurcity,L,,"Антверпен, вулиця 2020-04-23 00:40: CO 0.26 ppm, CO₂ 451 ppm, PM2.5 16 мкг/м³ (еталонна станція)",M,M,M,0.2313,,0,M,M,M,0.2313,,0
+p_antwerp_08,public,senseurcity,M,,"Антверпен, вулиця 2020-04-24 03:16: CO 0.24 ppm, CO₂ 459 ppm, PM2.5 65 мкг/м³ (еталонна станція)",M,M,M,0.3986,,0,M,M,M,0.3986,,0
+p_antwerp_09,public,senseurcity,L,,"Антверпен, вулиця 2020-04-26 09:53: CO 0.14 ppm, CO₂ 424 ppm, PM2.5 17 мкг/м³ (еталонна станція)",M,M,M,0.2358,,0,M,M,M,0.2358,,0
+p_antwerp_10,public,senseurcity,L,,"Антверпен, вулиця 2020-04-26 12:30: CO 0.08 ppm, CO₂ 423 ppm, PM2.5 19 мкг/м³ (еталонна станція)",M,M,M,0.2484,,0,M,M,M,0.2484,,0
+p_antwerp_11,public,senseurcity,L,,"Антверпен, вулиця 2020-04-27 15:05: CO 0.13 ppm, CO₂ 426 ppm, PM2.5 28 мкг/м³ (еталонна станція)",M,M,M,0.29,,0,M,M,M,0.29,,0
+p_antwerp_12,public,senseurcity,L,,"Антверпен, вулиця 2020-04-28 16:00: CO 0.27 ppm, CO₂ 442 ppm, PM2.5 28 мкг/м³ (еталонна станція)",M,M,M,0.2886,,0,M,M,M,0.2886,,0
+p_antwerp_13,public,senseurcity,L,,"Антверпен, вулиця 2020-04-29 01:16: CO 0.20 ppm, CO₂ 436 ppm, PM2.5 12 мкг/м³ (еталонна станція)",M,M,M,0.1972,,6,M,M,M,0.1972,,6
+p_antwerp_14,public,senseurcity,L,,"Антверпен, вулиця 2020-04-30 18:32: CO 0.15 ppm, CO₂ 426 ppm, PM2.5 3 мкг/м³ (еталонна станція)",L,L,L,0.1121,,0,L,L,L,0.1121,,0
+p_antwerp_15,public,senseurcity,L,,"Антверпен, вулиця 2020-05-03 02:50: CO 0.17 ppm, CO₂ 467 ppm, PM2.5 15 мкг/м³ (еталонна станція)",M,M,M,0.2279,,0,M,M,M,0.2279,,0
+p_antwerp_16,public,senseurcity,L,,"Антверпен, вулиця 2020-05-06 01:55: CO 0.16 ppm, CO₂ 457 ppm, PM2.5 10 мкг/м³ (еталонна станція)",M,M,M,0.1844,,18,M,M,M,0.1844,,18
+p_antwerp_17,public,senseurcity,L,,"Антверпен, вулиця 2020-05-06 17:44: CO 0.17 ppm, CO₂ 439 ppm, PM2.5 17 мкг/м³ (еталонна станція)",M,M,M,0.2365,,0,M,M,M,0.2365,,0
+p_antwerp_18,public,senseurcity,L,,"Антверпен, вулиця 2020-05-07 13:33: CO 0.14 ppm, CO₂ 427 ppm, PM2.5 17 мкг/м³ (еталонна станція)",M,M,M,0.2358,,0,M,M,M,0.2358,,0
+p_antwerp_19,public,senseurcity,L,,"Антверпен, вулиця 2020-05-13 15:52: CO 0.26 ppm, CO₂ 432 ppm, PM2.5 5 мкг/м³ (еталонна станція)",L,L,L,0.1166,,0,L,L,L,0.1166,,0
+p_drift_acetone_1000_0,public,uci_drift,HH,30.0,Лабораторна подача: acetone 1000 ppm (крок з чистого повітря на 30 с),H,H,H,0.6842,0.0,0,H,H,H,0.6842,0.0,0
+p_drift_acetone_100_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 100 ppm (крок з чистого повітря на 30 с),M,M,M,0.2339,,0,M,M,M,0.2339,,0
+p_drift_acetone_10_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 10 ppm (крок з чистого повітря на 30 с),L,L,L,0.1169,,0,L,L,L,0.1169,,0
+p_drift_acetone_110_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 110 ppm (крок з чистого повітря на 30 с),M,M,M,0.2433,,0,M,M,M,0.2433,,0
+p_drift_acetone_120_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 120 ppm (крок з чистого повітря на 30 с),M,M,M,0.2518,,0,M,M,M,0.2518,,0
+p_drift_acetone_125_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 125 ppm (крок з чистого повітря на 30 с),M,M,M,0.2559,,0,M,M,M,0.2559,,0
+p_drift_acetone_12_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 12 ppm (крок з чистого повітря на 30 с),L,L,L,0.118,,0,L,L,L,0.118,,0
+p_drift_acetone_130_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 130 ppm (крок з чистого повітря на 30 с),M,M,M,0.2597,,0,M,M,M,0.2597,,0
+p_drift_acetone_140_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 140 ppm (крок з чистого повітря на 30 с),M,M,M,0.2667,,0,M,M,M,0.2667,,0
+p_drift_acetone_150_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 150 ppm (крок з чистого повітря на 30 с),M,M,M,0.2731,,0,M,M,M,0.2731,,0
+p_drift_acetone_160_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 160 ppm (крок з чистого повітря на 30 с),M,M,M,0.279,,0,M,M,M,0.279,,0
+p_drift_acetone_170_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 170 ppm (крок з чистого повітря на 30 с),M,M,M,0.2844,,0,M,M,M,0.2844,,0
+p_drift_acetone_175_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 175 ppm (крок з чистого повітря на 30 с),M,M,M,0.2869,,0,M,M,M,0.2869,,0
+p_drift_acetone_180_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 180 ppm (крок з чистого повітря на 30 с),M,M,M,0.2893,,0,M,M,M,0.2893,,0
+p_drift_acetone_190_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 190 ppm (крок з чистого повітря на 30 с),M,M,M,0.2938,,0,M,M,M,0.2938,,0
+p_drift_acetone_200_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 200 ppm (крок з чистого повітря на 30 с),M,M,M,0.298,,0,M,M,M,0.298,,0
+p_drift_acetone_210_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 210 ppm (крок з чистого повітря на 30 с),M,M,M,0.3018,,0,M,M,M,0.3018,,0
+p_drift_acetone_220_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 220 ppm (крок з чистого повітря на 30 с),M,M,M,0.3053,,0,M,M,M,0.3053,,0
+p_drift_acetone_225_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 225 ppm (крок з чистого повітря на 30 с),M,M,M,0.307,,0,M,M,M,0.307,,0
+p_drift_acetone_230_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 230 ppm (крок з чистого повітря на 30 с),M,M,M,0.3085,,0,M,M,M,0.3085,,0
+p_drift_acetone_240_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 240 ppm (крок з чистого повітря на 30 с),M,M,M,0.3115,,0,M,M,M,0.3115,,0
+p_drift_acetone_250_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 250 ppm (крок з чистого повітря на 30 с),M,M,M,0.3142,,0,M,M,M,0.3142,,0
+p_drift_acetone_25_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 25 ppm (крок з чистого повітря на 30 с),L,L,L,0.1259,,0,L,L,L,0.1259,,0
+p_drift_acetone_260_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 260 ppm (крок з чистого повітря на 30 с),M,M,M,0.3167,,0,M,M,M,0.3167,,0
+p_drift_acetone_270_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 270 ppm (крок з чистого повітря на 30 с),M,M,M,0.319,,0,M,M,M,0.319,,0
+p_drift_acetone_275_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 275 ppm (крок з чистого повітря на 30 с),M,M,M,0.32,,0,M,M,M,0.32,,0
+p_drift_acetone_280_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 280 ppm (крок з чистого повітря на 30 с),M,M,M,0.321,,0,M,M,M,0.321,,0
+p_drift_acetone_290_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 290 ppm (крок з чистого повітря на 30 с),M,M,M,0.3229,,0,M,M,M,0.3229,,0
+p_drift_acetone_300_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 300 ppm (крок з чистого повітря на 30 с),M,M,M,0.3246,,0,M,M,M,0.3246,,0
+p_drift_acetone_30_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 30 ppm (крок з чистого повітря на 30 с),L,L,L,0.1288,,0,L,L,L,0.1288,,0
+p_drift_acetone_350_0,public,uci_drift,M,30.0,Лабораторна подача: acetone 350 ppm (крок з чистого повітря на 30 с),M,M,M,0.3306,,0,M,M,M,0.3306,,0
+p_drift_acetone_38_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 38 ppm (крок з чистого повітря на 30 с),L,L,L,0.1334,,0,L,L,L,0.1334,,0
+p_drift_acetone_400_0,public,uci_drift,M,30.0,Лабораторна подача: acetone 400 ppm (крок з чистого повітря на 30 с),M,M,M,0.3332,,0,M,M,M,0.3332,,0
+p_drift_acetone_40_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 40 ppm (крок з чистого повітря на 30 с),L,L,L,0.1346,,0,L,L,L,0.1346,,0
+p_drift_acetone_450_0,public,uci_drift,M,30.0,Лабораторна подача: acetone 450 ppm (крок з чистого повітря на 30 с),M,M,M,0.3625,,0,M,M,M,0.3625,,0
+p_drift_acetone_500_0,public,uci_drift,M,30.0,Лабораторна подача: acetone 500 ppm (крок з чистого повітря на 30 с),M,M,M,0.4025,,0,M,M,M,0.4025,,0
+p_drift_acetone_50_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 50 ppm (крок з чистого повітря на 30 с),L,L,L,0.1404,,0,L,L,L,0.1404,,0
+p_drift_acetone_55_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 55 ppm (крок з чистого повітря на 30 с),L,L,L,0.154,,0,L,L,L,0.154,,0
+p_drift_acetone_600_0,public,uci_drift,M,30.0,Лабораторна подача: acetone 600 ppm (крок з чистого повітря на 30 с),M,M,M,0.4794,,0,M,M,M,0.4794,,0
+p_drift_acetone_60_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 60 ppm (крок з чистого повітря на 30 с),L,L,L,0.1665,,0,L,L,L,0.1665,,0
+p_drift_acetone_62_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 62 ppm (крок з чистого повітря на 30 с),M,M,L,0.1712,,1,M,M,L,0.1712,,1
+p_drift_acetone_70_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 70 ppm (крок з чистого повітря на 30 с),M,M,L,0.1882,,1,M,M,L,0.1882,,1
+p_drift_acetone_75_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 75 ppm (крок з чистого повітря на 30 с),M,M,L,0.1977,,1,M,M,L,0.1977,,1
+p_drift_acetone_800_0,public,uci_drift,H,30.0,Лабораторна подача: acetone 800 ppm (крок з чистого повітря на 30 с),H,H,M,0.6375,0.0,1,H,H,M,0.6375,0.0,1
+p_drift_acetone_80_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 80 ppm (крок з чистого повітря на 30 с),M,M,L,0.2066,,1,M,M,L,0.2066,,1
+p_drift_acetone_88_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 88 ppm (крок з чистого повітря на 30 с),M,M,L,0.2194,,1,M,M,L,0.2194,,1
+p_drift_acetone_90_0,public,uci_drift,L,30.0,Лабораторна подача: acetone 90 ppm (крок з чистого повітря на 30 с),M,M,L,0.2224,,1,M,M,L,0.2224,,1
+p_drift_ammonia_1000_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 1000 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_100_0,public,uci_drift,H,30.0,Лабораторна подача: ammonia 100 ppm (крок з чистого повітря на 30 с),H,H,M,0.6662,0.0,1,H,H,M,0.6662,0.0,1
+p_drift_ammonia_10_0,public,uci_drift,L,30.0,Лабораторна подача: ammonia 10 ppm (крок з чистого повітря на 30 с),M,M,L,0.212,,1,M,M,L,0.212,,1
+p_drift_ammonia_110_0,public,uci_drift,H,30.0,Лабораторна подача: ammonia 110 ppm (крок з чистого повітря на 30 с),H,H,M,0.6707,0.0,1,H,H,M,0.6707,0.0,1
+p_drift_ammonia_120_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 120 ppm (крок з чистого повітря на 30 с),H,H,H,0.6842,0.0,0,H,H,H,0.6842,0.0,0
+p_drift_ammonia_125_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 125 ppm (крок з чистого повітря на 30 с),H,H,H,0.6957,0.0,0,H,H,H,0.6957,0.0,0
+p_drift_ammonia_130_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 130 ppm (крок з чистого повітря на 30 с),H,H,H,0.7115,0.0,0,H,H,H,0.7115,0.0,0
+p_drift_ammonia_140_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 140 ppm (крок з чистого повітря на 30 с),H,H,H,0.7648,0.0,0,H,H,H,0.7648,0.0,0
+p_drift_ammonia_150_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 150 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_160_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 160 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_175_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 175 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_180_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 180 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_190_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 190 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_200_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 200 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_20_0,public,uci_drift,L,30.0,Лабораторна подача: ammonia 20 ppm (крок з чистого повітря на 30 с),M,M,M,0.2827,,0,M,M,M,0.2827,,0
+p_drift_ammonia_210_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 210 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_220_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 220 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_225_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 225 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_230_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 230 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_240_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 240 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_250_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 250 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_25_0,public,uci_drift,L,30.0,Лабораторна подача: ammonia 25 ppm (крок з чистого повітря на 30 с),M,M,M,0.3012,,0,M,M,M,0.3012,,0
+p_drift_ammonia_260_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 260 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_270_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 270 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_275_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 275 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_280_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 280 ppm (крок з чистого повітря на 30 с),HH,HH,H,0.8893,0.0,1,HH,HH,H,0.8893,0.0,1
+p_drift_ammonia_290_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 290 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_2_5,public,uci_drift,L,30.0,Лабораторна подача: ammonia 2.5 ppm (крок з чистого повітря на 30 с),L,L,L,0.1233,,0,L,L,L,0.1233,,0
+p_drift_ammonia_300_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 300 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_350_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 350 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_400_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 400 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_40_0,public,uci_drift,M,30.0,Лабораторна подача: ammonia 40 ppm (крок з чистого повітря на 30 с),M,M,M,0.329,,0,M,M,M,0.329,,0
+p_drift_ammonia_450_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 450 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_500_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 500 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_50_0,public,uci_drift,M,30.0,Лабораторна подача: ammonia 50 ppm (крок з чистого повітря на 30 с),M,M,M,0.3338,,0,M,M,M,0.3338,,0
+p_drift_ammonia_5_0,public,uci_drift,L,30.0,Лабораторна подача: ammonia 5 ppm (крок з чистого повітря на 30 с),L,L,L,0.1356,,0,L,L,L,0.1356,,0
+p_drift_ammonia_600_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 600 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_60_0,public,uci_drift,M,30.0,Лабораторна подача: ammonia 60 ppm (крок з чистого повітря на 30 с),M,M,M,0.4025,,0,M,M,M,0.4025,,0
+p_drift_ammonia_700_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 700 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_70_0,public,uci_drift,M,30.0,Лабораторна подача: ammonia 70 ppm (крок з чистого повітря на 30 с),M,M,M,0.4662,,0,M,M,M,0.4662,,0
+p_drift_ammonia_75_0,public,uci_drift,M,30.0,Лабораторна подача: ammonia 75 ppm (крок з чистого повітря на 30 с),M,M,M,0.5,,0,M,M,M,0.5,,0
+p_drift_ammonia_800_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 800 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_900_0,public,uci_drift,HH,30.0,Лабораторна подача: ammonia 900 ppm (крок з чистого повітря на 30 с),HH,HH,HH,0.8893,0.0,0,HH,HH,HH,0.8893,0.0,0
+p_drift_ammonia_90_0,public,uci_drift,H,30.0,Лабораторна подача: ammonia 90 ppm (крок з чистого повітря на 30 с),H,H,M,0.5975,0.0,1,H,H,M,0.5975,0.0,1
+p_drift_ethanol_100_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 100 ppm (крок з чистого повітря на 30 с),M,M,L,0.1992,,1,M,M,L,0.1992,,1
+p_drift_ethanol_10_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 10 ppm (крок з чистого повітря на 30 с),L,L,L,0.1153,,0,L,L,L,0.1153,,0
+p_drift_ethanol_110_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 110 ppm (крок з чистого повітря на 30 с),M,M,L,0.212,,1,M,M,L,0.212,,1
+p_drift_ethanol_120_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 120 ppm (крок з чистого повітря на 30 с),M,M,L,0.2238,,1,M,M,L,0.2238,,1
+p_drift_ethanol_125_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 125 ppm (крок з чистого повітря на 30 с),M,M,L,0.2284,,1,M,M,L,0.2284,,1
+p_drift_ethanol_130_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 130 ppm (крок з чистого повітря на 30 с),M,M,M,0.2323,,0,M,M,M,0.2323,,0
+p_drift_ethanol_140_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 140 ppm (крок з чистого повітря на 30 с),M,M,M,0.2396,,0,M,M,M,0.2396,,0
+p_drift_ethanol_150_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 150 ppm (крок з чистого повітря на 30 с),M,M,M,0.2466,,0,M,M,M,0.2466,,0
+p_drift_ethanol_160_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 160 ppm (крок з чистого повітря на 30 с),M,M,M,0.2529,,0,M,M,M,0.2529,,0
+p_drift_ethanol_170_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 170 ppm (крок з чистого повітря на 30 с),M,M,M,0.2587,,0,M,M,M,0.2587,,0
+p_drift_ethanol_175_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 175 ppm (крок з чистого повітря на 30 с),M,M,M,0.2615,,0,M,M,M,0.2615,,0
+p_drift_ethanol_180_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 180 ppm (крок з чистого повітря на 30 с),M,M,M,0.2641,,0,M,M,M,0.2641,,0
+p_drift_ethanol_190_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 190 ppm (крок з чистого повітря на 30 с),M,M,M,0.2693,,0,M,M,M,0.2693,,0
+p_drift_ethanol_200_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 200 ppm (крок з чистого повітря на 30 с),M,M,M,0.274,,0,M,M,M,0.274,,0
+p_drift_ethanol_20_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 20 ppm (крок з чистого повітря на 30 с),L,L,L,0.12,,0,L,L,L,0.12,,0
+p_drift_ethanol_210_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 210 ppm (крок з чистого повітря на 30 с),M,M,M,0.2784,,0,M,M,M,0.2784,,0
+p_drift_ethanol_220_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 220 ppm (крок з чистого повітря на 30 с),M,M,M,0.2827,,0,M,M,M,0.2827,,0
+p_drift_ethanol_225_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 225 ppm (крок з чистого повітря на 30 с),M,M,M,0.2846,,0,M,M,M,0.2846,,0
+p_drift_ethanol_230_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 230 ppm (крок з чистого повітря на 30 с),M,M,M,0.2865,,0,M,M,M,0.2865,,0
+p_drift_ethanol_240_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 240 ppm (крок з чистого повітря на 30 с),M,M,M,0.2901,,0,M,M,M,0.2901,,0
+p_drift_ethanol_250_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 250 ppm (крок з чистого повітря на 30 с),M,M,M,0.2936,,0,M,M,M,0.2936,,0
+p_drift_ethanol_25_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 25 ppm (крок з чистого повітря на 30 с),L,L,L,0.1222,,0,L,L,L,0.1222,,0
+p_drift_ethanol_275_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 275 ppm (крок з чистого повітря на 30 с),M,M,M,0.3012,,0,M,M,M,0.3012,,0
+p_drift_ethanol_2_5,public,uci_drift,L,30.0,Лабораторна подача: ethanol 2.5 ppm (крок з чистого повітря на 30 с),L,L,L,0.1118,,0,L,L,L,0.1118,,0
+p_drift_ethanol_30_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 30 ppm (крок з чистого повітря на 30 с),L,L,L,0.1246,,0,L,L,L,0.1246,,0
+p_drift_ethanol_40_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 40 ppm (крок з чистого повітря на 30 с),L,L,L,0.129,,0,L,L,L,0.129,,0
+p_drift_ethanol_500_0,public,uci_drift,M,30.0,Лабораторна подача: ethanol 500 ppm (крок з чистого повітря на 30 с),M,M,M,0.3325,,0,M,M,M,0.3325,,0
+p_drift_ethanol_50_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 50 ppm (крок з чистого повітря на 30 с),L,L,L,0.1334,,0,L,L,L,0.1334,,0
+p_drift_ethanol_5_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 5 ppm (крок з чистого повітря на 30 с),L,L,L,0.113,,0,L,L,L,0.113,,0
+p_drift_ethanol_600_0,public,uci_drift,M,30.0,Лабораторна подача: ethanol 600 ppm (крок з чистого повітря на 30 с),M,M,M,0.3662,,0,M,M,M,0.3662,,0
+p_drift_ethanol_60_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 60 ppm (крок з чистого повітря на 30 с),L,L,L,0.1378,,0,L,L,L,0.1378,,0
+p_drift_ethanol_70_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 70 ppm (крок з чистого повітря на 30 с),L,L,L,0.1487,,0,L,L,L,0.1487,,0
+p_drift_ethanol_75_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 75 ppm (крок з чистого повітря на 30 с),L,L,L,0.1584,,0,L,L,L,0.1584,,0
+p_drift_ethanol_80_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 80 ppm (крок з чистого повітря на 30 с),M,M,L,0.1676,,1,M,M,L,0.1676,,1
+p_drift_ethanol_90_0,public,uci_drift,L,30.0,Лабораторна подача: ethanol 90 ppm (крок з чистого повітря на 30 с),M,M,L,0.1845,,1,M,M,L,0.1845,,1
+p_drift_toluene_100_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 100 ppm (крок з чистого повітря на 30 с),M,M,M,0.4025,,0,M,M,M,0.4025,,0
+p_drift_toluene_10_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 10 ppm (крок з чистого повітря на 30 с),L,L,L,0.1404,,0,L,L,L,0.1404,,0
+p_drift_toluene_110_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 110 ppm (крок з чистого повітря на 30 с),M,M,M,0.4407,,0,M,M,M,0.4407,,0
+p_drift_toluene_120_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 120 ppm (крок з чистого повітря на 30 с),M,M,M,0.4794,,0,M,M,M,0.4794,,0
+p_drift_toluene_130_0,public,uci_drift,H,30.0,Лабораторна подача: toluene 130 ppm (крок з чистого повітря на 30 с),H,H,M,0.5206,0.0,1,H,H,M,0.5206,0.0,1
+p_drift_toluene_140_0,public,uci_drift,H,30.0,Лабораторна подача: toluene 140 ppm (крок з чистого повітря на 30 с),H,H,M,0.5593,0.0,1,H,H,M,0.5593,0.0,1
+p_drift_toluene_150_0,public,uci_drift,H,30.0,Лабораторна подача: toluene 150 ppm (крок з чистого повітря на 30 с),H,H,M,0.5975,0.0,1,H,H,M,0.5975,0.0,1
+p_drift_toluene_15_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 15 ppm (крок з чистого повітря на 30 с),M,M,L,0.1977,,1,M,M,L,0.1977,,1
+p_drift_toluene_160_0,public,uci_drift,H,30.0,Лабораторна подача: toluene 160 ppm (крок з чистого повітря на 30 с),H,H,M,0.6375,0.0,1,H,H,M,0.6375,0.0,1
+p_drift_toluene_180_0,public,uci_drift,H,30.0,Лабораторна подача: toluene 180 ppm (крок з чистого повітря на 30 с),H,H,M,0.6692,0.0,1,H,H,M,0.6692,0.0,1
+p_drift_toluene_190_0,public,uci_drift,HH,30.0,Лабораторна подача: toluene 190 ppm (крок з чистого повітря на 30 с),H,H,H,0.6748,0.0,0,H,H,H,0.6748,0.0,0
+p_drift_toluene_1_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 1 ppm (крок з чистого повітря на 30 с),L,L,L,0.1137,,0,L,L,L,0.1137,,0
+p_drift_toluene_20_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 20 ppm (крок з чистого повітря на 30 с),M,M,M,0.2339,,0,M,M,M,0.2339,,0
+p_drift_toluene_220_0,public,uci_drift,HH,30.0,Лабораторна подача: toluene 220 ppm (крок з чистого повітря на 30 с),H,H,H,0.7194,0.0,0,H,H,H,0.7194,0.0,0
+p_drift_toluene_230_0,public,uci_drift,HH,30.0,Лабораторна подача: toluene 230 ppm (крок з чистого повітря на 30 с),H,H,H,0.7508,0.0,0,H,H,H,0.7508,0.0,0
+p_drift_toluene_25_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 25 ppm (крок з чистого повітря на 30 с),M,M,M,0.2559,,0,M,M,M,0.2559,,0
+p_drift_toluene_2_5,public,uci_drift,L,30.0,Лабораторна подача: toluene 2.5 ppm (крок з чистого повітря на 30 с),L,L,L,0.1184,,0,L,L,L,0.1184,,0
+p_drift_toluene_30_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 30 ppm (крок з чистого повітря на 30 с),M,M,M,0.2731,,0,M,M,M,0.2731,,0
+p_drift_toluene_35_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 35 ppm (крок з чистого повітря на 30 с),M,M,M,0.2869,,0,M,M,M,0.2869,,0
+p_drift_toluene_40_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 40 ppm (крок з чистого повітря на 30 с),M,M,M,0.298,,0,M,M,M,0.298,,0
+p_drift_toluene_45_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 45 ppm (крок з чистого повітря на 30 с),M,M,M,0.307,,0,M,M,M,0.307,,0
+p_drift_toluene_50_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 50 ppm (крок з чистого повітря на 30 с),M,M,M,0.3142,,0,M,M,M,0.3142,,0
+p_drift_toluene_55_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 55 ppm (крок з чистого повітря на 30 с),M,M,M,0.32,,0,M,M,M,0.32,,0
+p_drift_toluene_5_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 5 ppm (крок з чистого повітря на 30 с),L,L,L,0.1259,,0,L,L,L,0.1259,,0
+p_drift_toluene_60_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 60 ppm (крок з чистого повітря на 30 с),M,M,M,0.3246,,0,M,M,M,0.3246,,0
+p_drift_toluene_65_0,public,uci_drift,L,30.0,Лабораторна подача: toluene 65 ppm (крок з чистого повітря на 30 с),M,M,M,0.3281,,0,M,M,M,0.3281,,0
+p_drift_toluene_70_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 70 ppm (крок з чистого повітря на 30 с),M,M,M,0.3306,,0,M,M,M,0.3306,,0
+p_drift_toluene_75_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 75 ppm (крок з чистого повітря на 30 с),M,M,M,0.3323,,0,M,M,M,0.3323,,0
+p_drift_toluene_80_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 80 ppm (крок з чистого повітря на 30 с),M,M,M,0.3332,,0,M,M,M,0.3332,,0
+p_drift_toluene_85_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 85 ppm (крок з чистого повітря на 30 с),M,M,M,0.3411,,0,M,M,M,0.3411,,0
+p_drift_toluene_90_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 90 ppm (крок з чистого повітря на 30 с),M,M,M,0.3625,,0,M,M,M,0.3625,,0
+p_drift_toluene_95_0,public,uci_drift,M,30.0,Лабораторна подача: toluene 95 ppm (крок з чистого повітря на 30 с),M,M,M,0.3829,,0,M,M,M,0.3829,,0
+p_dublin_00,public,iscape,L,,"Дублін, міський фон 2018-11-01 12:45: CO 0.21–0.54 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_01,public,iscape,L,,"Дублін, міський фон 2018-11-03 00:30: CO 0.20–0.20 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_02,public,iscape,L,,"Дублін, міський фон 2018-11-07 13:00: CO 0.23–0.48 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_03,public,iscape,L,,"Дублін, міський фон 2018-11-09 14:15: CO 0.04–0.53 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_04,public,iscape,L,,"Дублін, міський фон 2018-11-11 17:00: CO 0.09–0.17 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_05,public,iscape,L,,"Дублін, міський фон 2018-11-12 09:15: CO 0.00–1.39 ppm (еталон міської ради)",L,L,L,0.1109,,0,L,L,L,0.1109,,0
+p_dublin_06,public,iscape,L,,"Дублін, міський фон 2018-11-13 00:30: CO 0.00–0.02 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_07,public,iscape,L,,"Дублін, міський фон 2018-11-14 11:30: CO 0.13–0.30 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_08,public,iscape,L,,"Дублін, міський фон 2018-11-15 17:45: CO 0.21–0.53 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dublin_09,public,iscape,L,,"Дублін, міський фон 2018-11-24 05:00: CO 0.30–0.61 ppm (еталон міської ради)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_00,public,uci_dynamic,L,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–0 ppm)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_01,public,uci_dynamic,HH,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–533 ppm)",H,H,L,0.7253,,6,H,H,L,0.7253,,6
+p_dynamic_02,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–307 ppm)",H,H,L,0.5117,,4,H,H,L,0.5117,,4
+p_dynamic_03,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–320 ppm)",M,M,L,0.364,,1,M,M,L,0.364,,1
+p_dynamic_04,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 267–267 ppm)",M,M,M,0.3312,,0,M,M,M,0.3312,,0
+p_dynamic_05,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–307 ppm)",H,H,M,0.5117,,2,H,H,M,0.5117,,2
+p_dynamic_06,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–307 ppm)",M,M,L,0.3442,,1,M,M,L,0.3442,,1
+p_dynamic_07,public,uci_dynamic,HH,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–533 ppm)",H,H,L,0.7253,,7,H,H,L,0.7253,,7
+p_dynamic_08,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–347 ppm)",H,H,M,0.5761,,4,H,H,M,0.5761,,4
+p_dynamic_09,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–360 ppm)",H,H,L,0.5975,,4,H,H,L,0.5975,,4
+p_dynamic_10,public,uci_dynamic,L,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–0 ppm)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_11,public,uci_dynamic,L,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–0 ppm)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_12,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–347 ppm)",H,H,M,0.5761,,2,H,H,M,0.5761,,2
+p_dynamic_13,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–387 ppm)",M,M,L,0.4719,,1,M,M,L,0.4719,,1
+p_dynamic_14,public,uci_dynamic,L,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–0 ppm)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_15,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 200–347 ppm)",M,M,M,0.4947,,0,M,M,M,0.4947,,0
+p_dynamic_16,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–347 ppm)",M,M,L,0.4883,,3,M,M,L,0.4883,,3
+p_dynamic_17,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–293 ppm)",M,M,M,0.381,,1,M,M,M,0.381,,1
+p_dynamic_18,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–333 ppm)",M,M,M,0.4883,,2,M,M,M,0.4883,,2
+p_dynamic_19,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–360 ppm)",H,H,L,0.5975,,3,H,H,L,0.5975,,3
+p_dynamic_20,public,uci_dynamic,L,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–0 ppm)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_21,public,uci_dynamic,HH,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–533 ppm)",H,H,L,0.7253,,3,H,H,L,0.7253,,3
+p_dynamic_22,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–453 ppm)",H,H,L,0.6662,,5,H,H,L,0.6662,,5
+p_dynamic_23,public,uci_dynamic,L,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–0 ppm)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_24,public,uci_dynamic,L,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–0 ppm)",L,L,L,0.1107,,0,L,L,L,0.1107,,0
+p_dynamic_25,public,uci_dynamic,H,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–333 ppm)",H,H,M,0.5117,,5,H,H,M,0.5117,,5
+p_dynamic_26,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–333 ppm)",M,M,L,0.3578,,2,M,M,L,0.3578,,2
+p_dynamic_27,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–280 ppm)",M,M,M,0.4662,,3,M,M,M,0.4662,,3
+p_dynamic_28,public,uci_dynamic,M,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–200 ppm)",M,M,M,0.3338,,1,M,M,M,0.3338,,1
+p_dynamic_29,public,uci_dynamic,HH,,"Лабораторна суміш CO з етиленом, зміни кожні 80–120 с (CO 0–533 ppm)",H,H,L,0.7253,,6,H,H,L,0.7253,,6
+p_office_00,public,uci_occupancy,L,,"Офіс 2015-02-03 02:19: CO₂ 428–448 ppm, люди присутні 0 % часу",L,L,L,0.1109,,0,L,L,L,0.1109,,0
+p_office_01,public,uci_occupancy,L,,"Офіс 2015-02-03 14:19: CO₂ 1000–1402 ppm, люди присутні 100 % часу",L,L,L,0.1594,,0,L,L,L,0.1594,,0
+p_office_02,public,uci_occupancy,L,,"Офіс 2015-02-03 17:19: CO₂ 725–1358 ppm, люди присутні 30 % часу",L,L,L,0.1558,,0,L,L,L,0.1558,,0
+p_office_03,public,uci_occupancy,L,,"Офіс 2015-02-03 23:19: CO₂ 495–563 ppm, люди присутні 0 % часу",L,L,L,0.1109,,0,L,L,L,0.1109,,0
+p_office_04,public,uci_occupancy,L,,"Офіс 2015-02-04 05:19: CO₂ 455–650 ppm, люди присутні 20 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_05,public,uci_occupancy,L,,"Офіс 2015-02-04 21:26: CO₂ 448–496 ppm, люди присутні 0 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_06,public,uci_occupancy,L,,"Офіс 2015-02-05 06:26: CO₂ 447–962 ppm, люди присутні 58 % часу",L,L,L,0.1241,,0,L,L,L,0.1241,,0
+p_office_07,public,uci_occupancy,L,,"Офіс 2015-02-05 09:26: CO₂ 969–1139 ppm, люди присутні 98 % часу",L,L,L,0.1396,,0,L,L,L,0.1396,,0
+p_office_08,public,uci_occupancy,L,,"Офіс 2015-02-06 12:26: CO₂ 623–930 ppm, люди присутні 84 % часу",L,L,L,0.1228,,0,L,L,L,0.1228,,0
+p_office_09,public,uci_occupancy,L,,"Офіс 2015-02-07 09:26: CO₂ 444–465 ppm, люди присутні 0 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_10,public,uci_occupancy,L,,"Офіс 2015-02-08 06:26: CO₂ 424–442 ppm, люди присутні 0 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_11,public,uci_occupancy,L,,"Офіс 2015-02-09 12:26: CO₂ 1094–1748 ppm, люди присутні 87 % часу",M,M,M,0.18,,3,M,M,M,0.18,,3
+p_office_12,public,uci_occupancy,L,,"Офіс 2015-02-10 00:26: CO₂ 449–490 ppm, люди присутні 0 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_13,public,uci_occupancy,L,,"Офіс 2015-02-10 09:26: CO₂ 702–1110 ppm, люди присутні 98 % часу",L,L,L,0.1374,,0,L,L,L,0.1374,,0
+p_office_14,public,uci_occupancy,L,,"Офіс 2015-02-11 23:39: CO₂ 496–560 ppm, люди присутні 0 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_15,public,uci_occupancy,L,,"Офіс 2015-02-12 02:39: CO₂ 546–965 ppm, люди присутні 0 % часу",L,L,L,0.1429,,0,L,L,L,0.1429,,0
+p_office_16,public,uci_occupancy,L,,"Офіс 2015-02-13 05:39: CO₂ 510–566 ppm, люди присутні 0 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_17,public,uci_occupancy,L,,"Офіс 2015-02-13 14:39: CO₂ 550–633 ppm, люди присутні 99 % часу",L,L,L,0.1111,,0,L,L,L,0.1111,,0
+p_office_18,public,uci_occupancy,L,,"Офіс 2015-02-13 20:39: CO₂ 499–518 ppm, люди присутні 0 % часу",L,L,L,0.1109,,0,L,L,L,0.1109,,0
+p_office_19,public,uci_occupancy,L,,"Офіс 2015-02-14 08:39: CO₂ 497–518 ppm, люди присутні 0 % часу",L,L,L,0.1109,,0,L,L,L,0.1109,,0
+p_smoke_calm_00,public,epa_smoke,L,,"Дим лісових пожеж, станція Alder WF 2018-10-25 20:00: PM2.5 8–17 мкг/м³ (еталонний монітор)",M,M,L,0.2369,,3,M,M,L,0.2369,,3
+p_smoke_calm_01,public,epa_smoke,L,,"Дим лісових пожеж, станція Atascadero 2019-10-22 12:00: PM2.5 0–8 мкг/м³ (еталонний монітор)",L,L,L,0.1601,,0,L,L,L,0.1601,,0
+p_smoke_calm_02,public,epa_smoke,L,,"Дим лісових пожеж, станція Atascadero 2019-07-01 16:00: PM2.5 1–15 мкг/м³ (еталонний монітор)",M,M,L,0.2247,,3,M,M,L,0.2247,,3
+p_smoke_calm_06,public,epa_smoke,L,,"Дим лісових пожеж, станція Hoopa 2020-10-11 11:00: PM2.5 5–12 мкг/м³ (еталонний монітор)",M,M,L,0.2002,,1,M,M,L,0.2002,,1
+p_smoke_calm_07,public,epa_smoke,L,,"Дим лісових пожеж, станція Keeler 2020-09-27 18:00: PM2.5 2–8 мкг/м³ (еталонний монітор)",L,L,L,0.1635,,0,L,L,L,0.1635,,0
+p_smoke_calm_09,public,epa_smoke,L,,"Дим лісових пожеж, станція MT 2019-08-18 15:00: PM2.5 5–10 мкг/м³ (еталонний монітор)",M,M,L,0.1771,,3,M,M,L,0.1771,,3
+p_smoke_calm_10,public,epa_smoke,L,,"Дим лісових пожеж, станція MT 2019-08-10 00:00: PM2.5 9–15 мкг/м³ (еталонний монітор)",M,M,M,0.2278,,0,M,M,M,0.2278,,0
+p_smoke_calm_11,public,epa_smoke,L,,"Дим лісових пожеж, станція NC01 2019-09-01 07:00: PM2.5 5–12 мкг/м³ (еталонний монітор)",M,M,L,0.1982,,1,M,M,L,0.1982,,1
+p_smoke_calm_12,public,epa_smoke,L,,"Дим лісових пожеж, станція Natchez WF 2018-08-17 04:00: PM2.5 4–19 мкг/м³ (еталонний монітор)",M,M,L,0.2497,,3,M,M,L,0.2497,,3
+p_smoke_calm_13,public,epa_smoke,L,,"Дим лісових пожеж, станція PAKNI_E2 2019-06-06 04:00: PM2.5 4–5 мкг/м³ (еталонний монітор)",L,L,L,0.12,,0,L,L,L,0.12,,0
+p_smoke_calm_14,public,epa_smoke,L,,"Дим лісових пожеж, станція RTP Rx 2019-03-24 14:00: PM2.5 4–16 мкг/м³ (еталонний монітор)",M,M,M,0.2279,,1,M,M,M,0.2279,,1
+p_smoke_danger_00,public,epa_smoke,HH,,"Дим лісових пожеж, станція Alpine Burns 2019-11-02 00:00: PM2.5 1–176 мкг/м³ (еталонний монітор)",H,H,L,0.7174,,6,H,H,L,0.7174,,6
+p_smoke_danger_01,public,epa_smoke,HH,,"Дим лісових пожеж, станція Alpine Burns 2019-11-03 01:00: PM2.5 7–236 мкг/м³ (еталонний монітор)",HH,HH,L,0.8893,,4,HH,HH,L,0.8893,,4
+p_smoke_danger_02,public,epa_smoke,HH,,"Дим лісових пожеж, станція Atascadero 2020-08-19 20:00: PM2.5 111–173 мкг/м³ (еталонний монітор)",H,H,H,0.7125,,0,H,H,H,0.7125,,0
+p_smoke_danger_03,public,epa_smoke,HH,,"Дим лісових пожеж, станція Atascadero 2020-08-21 08:00: PM2.5 144–375 мкг/м³ (еталонний монітор)",HH,HH,H,0.8893,,1,HH,HH,H,0.8893,,1
+p_smoke_danger_04,public,epa_smoke,H,,"Дим лісових пожеж, станція Atascadero 2020-08-18 16:00: PM2.5 47–146 мкг/м³ (еталонний монітор)",H,H,H,0.6804,,1,H,H,H,0.6804,,1
+p_smoke_danger_05,public,epa_smoke,H,,"Дим лісових пожеж, станція Atascadero 2018-06-20 19:00: PM2.5 28–108 мкг/м³ (еталонний монітор)",H,H,M,0.6281,,1,H,H,M,0.6281,,1
+p_smoke_danger_06,public,epa_smoke,HH,,"Дим лісових пожеж, станція Bend 2020-09-11 00:00: PM2.5 220–441 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,0,HH,HH,HH,0.8893,,0
+p_smoke_danger_10,public,epa_smoke,H,,"Дим лісових пожеж, станція Boise 2020-09-12 23:00: PM2.5 42–152 мкг/м³ (еталонний монітор)",H,H,H,0.6858,,1,H,H,H,0.6858,,1
+p_smoke_danger_11,public,epa_smoke,H,,"Дим лісових пожеж, станція Boise 2020-09-14 00:00: PM2.5 53–111 мкг/м³ (еталонний монітор)",H,H,M,0.6545,,2,H,H,M,0.6545,,2
+p_smoke_danger_13,public,epa_smoke,HH,,"Дим лісових пожеж, станція El Portal 2020-09-13 22:00: PM2.5 92–256 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,1,HH,HH,HH,0.8893,,1
+p_smoke_danger_14,public,epa_smoke,HH,,"Дим лісових пожеж, станція El Portal 2020-09-10 23:00: PM2.5 175–279 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,1,HH,HH,HH,0.8893,,1
+p_smoke_danger_15,public,epa_smoke,H,,"Дим лісових пожеж, станція El Portal 2020-08-23 01:00: PM2.5 86–102 мкг/м³ (еталонний монітор)",H,H,H,0.5896,,0,H,H,H,0.5896,,0
+p_smoke_danger_16,public,epa_smoke,HH,,"Дим лісових пожеж, станція Forks of Salmon 2020-09-14 01:00: PM2.5 232–292 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,0,HH,HH,HH,0.8893,,0
+p_smoke_danger_18,public,epa_smoke,HH,,"Дим лісових пожеж, станція Forks of Salmon 2020-09-09 22:00: PM2.5 172–244 мкг/м³ (еталонний монітор)",HH,HH,H,0.8893,,1,HH,HH,H,0.8893,,1
+p_smoke_danger_21,public,epa_smoke,HH,,"Дим лісових пожеж, станція Hoopa 2020-09-30 14:00: PM2.5 442–686 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,0,HH,HH,HH,0.8893,,0
+p_smoke_danger_22,public,epa_smoke,HH,,"Дим лісових пожеж, станція Hoopa 2020-09-13 10:00: PM2.5 264–520 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,0,HH,HH,HH,0.8893,,0
+p_smoke_danger_24,public,epa_smoke,H,,"Дим лісових пожеж, станція Keeler 2020-08-27 19:00: PM2.5 34–109 мкг/м³ (еталонний монітор)",H,H,M,0.6296,,1,H,H,M,0.6296,,1
+p_smoke_danger_25,public,epa_smoke,H,,"Дим лісових пожеж, станція Keeler 2020-09-17 10:00: PM2.5 38–122 мкг/м³ (еталонний монітор)",H,H,M,0.6677,,1,H,H,M,0.6677,,1
+p_smoke_danger_26,public,epa_smoke,H,,"Дим лісових пожеж, станція Keeler 2020-09-25 08:00: PM2.5 102–138 мкг/м³ (еталонний монітор)",H,H,H,0.6745,,0,H,H,H,0.6745,,0
+p_smoke_danger_27,public,epa_smoke,HH,,"Дим лісових пожеж, станція Keeler 2020-09-06 06:00: PM2.5 110–241 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,1,HH,HH,HH,0.8893,,1
+p_smoke_danger_28,public,epa_smoke,HH,,"Дим лісових пожеж, станція LTPP_AZ 2019-12-31 23:00: PM2.5 259–550 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,0,HH,HH,HH,0.8893,,0
+p_smoke_danger_29,public,epa_smoke,HH,,"Дим лісових пожеж, станція Natchez WF 2018-08-20 12:00: PM2.5 96–263 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,1,HH,HH,HH,0.8893,,1
+p_smoke_danger_30,public,epa_smoke,HH,,"Дим лісових пожеж, станція Natchez WF 2018-08-22 05:00: PM2.5 118–178 мкг/м³ (еталонний монітор)",H,H,H,0.7205,,0,H,H,H,0.7205,,0
+p_smoke_danger_31,public,epa_smoke,H,,"Дим лісових пожеж, станція Natchez WF 2018-08-13 17:00: PM2.5 76–152 мкг/м³ (еталонний монітор)",H,H,M,0.6851,,3,H,H,M,0.6851,,3
+p_smoke_danger_32,public,epa_smoke,H,,"Дим лісових пожеж, станція Natchez WF 2018-08-12 17:00: PM2.5 49–164 мкг/м³ (еталонний монітор)",H,H,M,0.6994,,1,H,H,M,0.6994,,1
+p_smoke_danger_33,public,epa_smoke,HH,,"Дим лісових пожеж, станція Oakridge 2020-09-12 20:00: PM2.5 450–568 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,0,HH,HH,HH,0.8893,,0
+p_smoke_danger_34,public,epa_smoke,HH,,"Дим лісових пожеж, станція Oakridge 2020-09-11 16:00: PM2.5 256–273 мкг/м³ (еталонний монітор)",HH,HH,HH,0.8893,,0,HH,HH,HH,0.8893,,0
+p_smoke_danger_35,public,epa_smoke,HH,,"Дим лісових пожеж, станція Oakridge 2020-09-16 11:00: PM2.5 130–388 мкг/м³ (еталонний монітор)",HH,HH,H,0.8893,,1,HH,HH,H,0.8893,,1
+p_smoke_danger_36,public,epa_smoke,H,,"Дим лісових пожеж, станція Oakridge 2020-09-10 10:00: PM2.5 29–139 мкг/м³ (еталонний монітор)",H,H,H,0.6754,,1,H,H,H,0.6754,,1
+p_smoke_danger_39,public,epa_smoke,H,,"Дим лісових пожеж, станція Oroville 2020-09-15 12:00: PM2.5 78–117 мкг/м³ (еталонний монітор)",H,H,H,0.6669,,2,H,H,H,0.6669,,2
+p_smoke_danger_40,public,epa_smoke,H,,"Дим лісових пожеж, станція Oroville 2020-09-07 10:00: PM2.5 40–107 мкг/м³ (еталонний монітор)",H,H,M,0.6169,,1,H,H,M,0.6169,,1
+p_smoke_danger_41,public,epa_smoke,H,,"Дим лісових пожеж, станція PALinn2 2020-07-04 17:00: PM2.5 11–162 мкг/м³ (еталонний монітор)",H,H,H,0.6969,,1,H,H,H,0.6969,,1
+p_smoke_danger_42,public,epa_smoke,HH,,"Дим лісових пожеж, станція PAMarysville 7th 2019-07-04 18:00: PM2.5 5–200 мкг/м³ (еталонний монітор)",H,H,H,0.7726,,4,H,H,H,0.7726,,4
+p_smoke_danger_44,public,epa_smoke,H,,"Дим лісових пожеж, станція Tulelake 2020-09-12 11:00: PM2.5 32–125 мкг/м³ (еталонний монітор)",H,H,H,0.6686,,2,H,H,H,0.6686,,2
+p_smoke_danger_46,public,epa_smoke,H,,"Дим лісових пожеж, станція Tulelake 2020-09-05 14:00: PM2.5 51–111 мкг/м³ (еталонний монітор)",H,H,M,0.6493,,1,H,H,M,0.6493,,1

@@ -1,4 +1,4 @@
-id,label,supervisor,supervisor_risk,additive,additive_risk
+id,label,non_overestimating,non_overestimating_risk,additive,additive_risk
 g01,low,low,0.1568,low,0.1568
 g02,medium,medium,0.4170,medium,0.4170
 g03,high,high,0.6729,high,0.6729

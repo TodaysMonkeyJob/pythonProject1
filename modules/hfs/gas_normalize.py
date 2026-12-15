@@ -11,6 +11,7 @@ Gas normalisation (A2 / TOD-42): every substance as a share of its critical conc
 
 The sensors and their models keep their native units (TOD-48); c_norm is only used to compare substances here.
 """
+import math
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -141,14 +142,28 @@ def readings_of(payload: Dict[str, Any]) -> List[Tuple[str, float, str]]:
                     concentration_pct}`` (vol %)
     :return: [(gas, value, unit)]
     """
-    items = payload.get("readings") or [payload]
     out = []
-    for item in items:
-        if item.get("concentration") is not None:
-            out.append((item.get("gas"), float(item["concentration"]), str(item.get("unit") or "ppm")))
-        elif item.get("concentration_pct") is not None:
-            out.append((item.get("gas"), float(item["concentration_pct"]), "vol_pct"))
+    for item in payload.get("readings") or [payload]:
+        reading = _value(item)
+        if reading is not None:
+            out.append((item.get("gas"), *reading))
     return out
+
+
+def _value(item: Dict[str, Any]) -> Optional[Tuple[float, str]]:
+    """:return: (value, unit) of one reading; None when it has no number (TOD-72: a malformed / NaN / infinite
+    concentration is no reading — it used to crash the HFS)"""
+    if item.get("concentration") is not None:
+        raw, unit = item["concentration"], str(item.get("unit") or "ppm")
+    elif item.get("concentration_pct") is not None:
+        raw, unit = item["concentration_pct"], "vol_pct"
+    else:
+        return None
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return (value, unit) if math.isfinite(value) else None
 
 
 def reading_items(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -157,12 +172,10 @@ def reading_items(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
     items = payload.get("readings") or [payload]
     out = []
     for item in items:
-        if item.get("concentration") is not None:
-            value, unit = float(item["concentration"]), str(item.get("unit") or "ppm")
-        elif item.get("concentration_pct") is not None:
-            value, unit = float(item["concentration_pct"]), "vol_pct"
-        else:
+        reading = _value(item)
+        if reading is None:
             continue
+        value, unit = reading
         floor = detection_floor(item)
         below = floor is not None and 0.0 < value < floor
         out.append({"gas": item.get("gas"), "value": max(value, floor) if below else value, "unit": unit,

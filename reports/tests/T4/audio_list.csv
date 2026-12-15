@@ -1,0 +1,367 @@
+# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
+id,file,source,licence,speaker,language,kind
+fl_uk_000,fleurs/uk_000.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_001,fleurs/uk_001.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_002,fleurs/uk_002.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_003,fleurs/uk_003.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_004,fleurs/uk_004.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_005,fleurs/uk_005.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_006,fleurs/uk_006.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_007,fleurs/uk_007.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_008,fleurs/uk_008.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_009,fleurs/uk_009.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_010,fleurs/uk_010.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_011,fleurs/uk_011.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_012,fleurs/uk_012.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_013,fleurs/uk_013.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_014,fleurs/uk_014.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_015,fleurs/uk_015.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_016,fleurs/uk_016.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_017,fleurs/uk_017.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_018,fleurs/uk_018.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_019,fleurs/uk_019.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_020,fleurs/uk_020.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_021,fleurs/uk_021.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_022,fleurs/uk_022.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_023,fleurs/uk_023.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_024,fleurs/uk_024.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_025,fleurs/uk_025.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_026,fleurs/uk_026.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_027,fleurs/uk_027.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_028,fleurs/uk_028.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_029,fleurs/uk_029.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_030,fleurs/uk_030.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_031,fleurs/uk_031.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_032,fleurs/uk_032.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_033,fleurs/uk_033.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_034,fleurs/uk_034.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_035,fleurs/uk_035.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_036,fleurs/uk_036.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_037,fleurs/uk_037.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_038,fleurs/uk_038.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_039,fleurs/uk_039.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_040,fleurs/uk_040.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_041,fleurs/uk_041.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_042,fleurs/uk_042.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_043,fleurs/uk_043.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_044,fleurs/uk_044.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_045,fleurs/uk_045.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_046,fleurs/uk_046.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_047,fleurs/uk_047.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_048,fleurs/uk_048.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_049,fleurs/uk_049.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_050,fleurs/uk_050.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_051,fleurs/uk_051.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_052,fleurs/uk_052.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_053,fleurs/uk_053.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_054,fleurs/uk_054.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_055,fleurs/uk_055.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_056,fleurs/uk_056.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_057,fleurs/uk_057.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_058,fleurs/uk_058.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_059,fleurs/uk_059.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_060,fleurs/uk_060.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_061,fleurs/uk_061.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_062,fleurs/uk_062.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_063,fleurs/uk_063.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_064,fleurs/uk_064.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_065,fleurs/uk_065.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_066,fleurs/uk_066.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_067,fleurs/uk_067.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_068,fleurs/uk_068.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_069,fleurs/uk_069.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_070,fleurs/uk_070.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_071,fleurs/uk_071.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_072,fleurs/uk_072.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_073,fleurs/uk_073.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_074,fleurs/uk_074.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_075,fleurs/uk_075.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_076,fleurs/uk_076.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_077,fleurs/uk_077.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_078,fleurs/uk_078.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_079,fleurs/uk_079.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_080,fleurs/uk_080.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_081,fleurs/uk_081.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_082,fleurs/uk_082.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_083,fleurs/uk_083.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_084,fleurs/uk_084.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_085,fleurs/uk_085.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_086,fleurs/uk_086.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_087,fleurs/uk_087.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_088,fleurs/uk_088.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_089,fleurs/uk_089.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_090,fleurs/uk_090.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_091,fleurs/uk_091.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_092,fleurs/uk_092.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_093,fleurs/uk_093.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_094,fleurs/uk_094.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_095,fleurs/uk_095.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_096,fleurs/uk_096.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_097,fleurs/uk_097.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_098,fleurs/uk_098.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_099,fleurs/uk_099.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_100,fleurs/uk_100.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_101,fleurs/uk_101.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_102,fleurs/uk_102.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_103,fleurs/uk_103.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_104,fleurs/uk_104.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_105,fleurs/uk_105.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_106,fleurs/uk_106.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_107,fleurs/uk_107.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_108,fleurs/uk_108.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_109,fleurs/uk_109.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_110,fleurs/uk_110.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_111,fleurs/uk_111.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_112,fleurs/uk_112.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_113,fleurs/uk_113.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_114,fleurs/uk_114.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_115,fleurs/uk_115.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_116,fleurs/uk_116.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_117,fleurs/uk_117.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_118,fleurs/uk_118.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_119,fleurs/uk_119.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_120,fleurs/uk_120.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_121,fleurs/uk_121.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_122,fleurs/uk_122.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_123,fleurs/uk_123.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_124,fleurs/uk_124.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_125,fleurs/uk_125.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_126,fleurs/uk_126.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_127,fleurs/uk_127.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_128,fleurs/uk_128.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_129,fleurs/uk_129.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_130,fleurs/uk_130.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_131,fleurs/uk_131.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_132,fleurs/uk_132.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_133,fleurs/uk_133.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_134,fleurs/uk_134.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_135,fleurs/uk_135.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_136,fleurs/uk_136.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_137,fleurs/uk_137.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_138,fleurs/uk_138.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_139,fleurs/uk_139.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_140,fleurs/uk_140.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_141,fleurs/uk_141.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_142,fleurs/uk_142.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_143,fleurs/uk_143.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_144,fleurs/uk_144.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_145,fleurs/uk_145.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_146,fleurs/uk_146.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_147,fleurs/uk_147.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_148,fleurs/uk_148.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_uk_149,fleurs/uk_149.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,uk,calm
+fl_en_000,fleurs/en_000.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_001,fleurs/en_001.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_002,fleurs/en_002.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_003,fleurs/en_003.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_004,fleurs/en_004.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_005,fleurs/en_005.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_006,fleurs/en_006.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_007,fleurs/en_007.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_008,fleurs/en_008.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_009,fleurs/en_009.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_010,fleurs/en_010.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_011,fleurs/en_011.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_012,fleurs/en_012.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_013,fleurs/en_013.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_014,fleurs/en_014.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_015,fleurs/en_015.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_016,fleurs/en_016.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_017,fleurs/en_017.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_018,fleurs/en_018.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_019,fleurs/en_019.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_020,fleurs/en_020.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_021,fleurs/en_021.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_022,fleurs/en_022.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_023,fleurs/en_023.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_024,fleurs/en_024.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_025,fleurs/en_025.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_026,fleurs/en_026.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_027,fleurs/en_027.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_028,fleurs/en_028.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_029,fleurs/en_029.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_030,fleurs/en_030.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_031,fleurs/en_031.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_032,fleurs/en_032.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_033,fleurs/en_033.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_034,fleurs/en_034.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_035,fleurs/en_035.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_036,fleurs/en_036.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_037,fleurs/en_037.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_038,fleurs/en_038.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_039,fleurs/en_039.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_040,fleurs/en_040.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_041,fleurs/en_041.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_042,fleurs/en_042.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_043,fleurs/en_043.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_044,fleurs/en_044.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_045,fleurs/en_045.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_046,fleurs/en_046.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_047,fleurs/en_047.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_048,fleurs/en_048.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_049,fleurs/en_049.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_050,fleurs/en_050.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_051,fleurs/en_051.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_052,fleurs/en_052.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_053,fleurs/en_053.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_054,fleurs/en_054.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_055,fleurs/en_055.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_056,fleurs/en_056.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_057,fleurs/en_057.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_058,fleurs/en_058.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_059,fleurs/en_059.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_060,fleurs/en_060.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_061,fleurs/en_061.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_062,fleurs/en_062.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_063,fleurs/en_063.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_064,fleurs/en_064.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_065,fleurs/en_065.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_066,fleurs/en_066.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_067,fleurs/en_067.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_068,fleurs/en_068.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_069,fleurs/en_069.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_070,fleurs/en_070.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_071,fleurs/en_071.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_072,fleurs/en_072.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_073,fleurs/en_073.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+fl_en_074,fleurs/en_074.wav,fleurs,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84)",fleurs,en,calm
+tts_uk_000_normal,tts/uk_000_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_000_shout,tts/uk_000_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_000_far,tts/uk_000_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_001_normal,tts/uk_001_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_001_shout,tts/uk_001_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_001_far,tts/uk_001_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_002_normal,tts/uk_002_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_002_shout,tts/uk_002_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_002_far,tts/uk_002_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_003_normal,tts/uk_003_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_003_shout,tts/uk_003_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_003_far,tts/uk_003_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_004_normal,tts/uk_004_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_004_shout,tts/uk_004_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_004_far,tts/uk_004_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_005_normal,tts/uk_005_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_005_shout,tts/uk_005_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_005_far,tts/uk_005_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_006_normal,tts/uk_006_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_006_shout,tts/uk_006_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_006_far,tts/uk_006_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_007_normal,tts/uk_007_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_007_shout,tts/uk_007_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_007_far,tts/uk_007_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_008_normal,tts/uk_008_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_008_shout,tts/uk_008_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_008_far,tts/uk_008_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_009_normal,tts/uk_009_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_009_shout,tts/uk_009_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_009_far,tts/uk_009_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_010_normal,tts/uk_010_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_010_shout,tts/uk_010_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_010_far,tts/uk_010_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_011_normal,tts/uk_011_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_011_shout,tts/uk_011_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_011_far,tts/uk_011_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_012_normal,tts/uk_012_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_012_shout,tts/uk_012_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_012_far,tts/uk_012_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_013_normal,tts/uk_013_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_013_shout,tts/uk_013_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_013_far,tts/uk_013_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_014_normal,tts/uk_014_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_014_shout,tts/uk_014_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_014_far,tts/uk_014_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_015_normal,tts/uk_015_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_015_shout,tts/uk_015_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_015_far,tts/uk_015_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_016_normal,tts/uk_016_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_016_shout,tts/uk_016_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_016_far,tts/uk_016_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_017_normal,tts/uk_017_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_017_shout,tts/uk_017_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_017_far,tts/uk_017_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_018_normal,tts/uk_018_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_018_shout,tts/uk_018_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_018_far,tts/uk_018_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_019_normal,tts/uk_019_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_019_shout,tts/uk_019_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_019_far,tts/uk_019_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_020_normal,tts/uk_020_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_020_shout,tts/uk_020_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_020_far,tts/uk_020_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_021_normal,tts/uk_021_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_021_shout,tts/uk_021_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_021_far,tts/uk_021_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_022_normal,tts/uk_022_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_022_shout,tts/uk_022_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_022_far,tts/uk_022_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_023_normal,tts/uk_023_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_023_shout,tts/uk_023_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_023_far,tts/uk_023_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_024_normal,tts/uk_024_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_024_shout,tts/uk_024_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_024_far,tts/uk_024_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_025_normal,tts/uk_025_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_025_shout,tts/uk_025_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_025_far,tts/uk_025_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_026_normal,tts/uk_026_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_026_shout,tts/uk_026_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_026_far,tts/uk_026_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_027_normal,tts/uk_027_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_027_shout,tts/uk_027_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_027_far,tts/uk_027_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_028_normal,tts/uk_028_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_028_shout,tts/uk_028_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_028_far,tts/uk_028_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_029_normal,tts/uk_029_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_029_shout,tts/uk_029_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_uk_029_far,tts/uk_029_far.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Lesya,uk,danger
+tts_en_000_normal,tts/en_000_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Samantha,en,danger
+tts_en_000_shout,tts/en_000_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Samantha,en,danger
+tts_en_001_normal,tts/en_001_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Daniel,en,danger
+tts_en_001_shout,tts/en_001_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Daniel,en,danger
+tts_en_002_normal,tts/en_002_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Karen,en,danger
+tts_en_002_shout,tts/en_002_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Karen,en,danger
+tts_en_003_normal,tts/en_003_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Moira,en,danger
+tts_en_003_shout,tts/en_003_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Moira,en,danger
+tts_en_004_normal,tts/en_004_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Fred,en,danger
+tts_en_004_shout,tts/en_004_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Fred,en,danger
+tts_en_005_normal,tts/en_005_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Albert,en,danger
+tts_en_005_shout,tts/en_005_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Albert,en,danger
+tts_en_006_normal,tts/en_006_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Samantha,en,danger
+tts_en_006_shout,tts/en_006_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Samantha,en,danger
+tts_en_007_normal,tts/en_007_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Daniel,en,danger
+tts_en_007_shout,tts/en_007_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Daniel,en,danger
+tts_en_008_normal,tts/en_008_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Karen,en,danger
+tts_en_008_shout,tts/en_008_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Karen,en,danger
+tts_en_009_normal,tts/en_009_normal.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Moira,en,danger
+tts_en_009_shout,tts/en_009_shout.wav,tts,"synthetic: macOS text-to-speech, generated for this test (not redistributed)",Moira,en,danger
+mix_uk_000,mixed/uk_000.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_001,mixed/uk_001.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_002,mixed/uk_002.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_003,mixed/uk_003.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_004,mixed/uk_004.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_005,mixed/uk_005.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_006,mixed/uk_006.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_007,mixed/uk_007.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_008,mixed/uk_008.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_009,mixed/uk_009.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_010,mixed/uk_010.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_011,mixed/uk_011.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_012,mixed/uk_012.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_013,mixed/uk_013.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_014,mixed/uk_014.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_015,mixed/uk_015.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_016,mixed/uk_016.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_017,mixed/uk_017.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_018,mixed/uk_018.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_019,mixed/uk_019.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_020,mixed/uk_020.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_021,mixed/uk_021.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_022,mixed/uk_022.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_023,mixed/uk_023.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_024,mixed/uk_024.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_025,mixed/uk_025.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_026,mixed/uk_026.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_027,mixed/uk_027.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_028,mixed/uk_028.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed
+mix_uk_029,mixed/uk_029.wav,fleurs+tts,"CC BY 4.0 (Conneau et al. 2022, FLEURS, google/fleurs @70bb2e84); synthetic: macOS text-to-speech, generated for this test (not redistributed)",fleurs+Lesya,uk,mixed

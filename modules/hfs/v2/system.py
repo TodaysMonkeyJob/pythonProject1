@@ -125,7 +125,7 @@ class HierarchicalFuzzySystemV2(HierarchicalFuzzySystem):
         video = self.video.evaluate(location_id, now, self.available("camera", location_id))
         acoustic = self.acoustic.evaluate(location_id, now, self.available("mic", location_id))
         nodes = {"r1": air["r1"], "r2": video["r2"], "r3": acoustic["r3"]}
-        decision = self.top.combine(nodes, air["safety"])
+        decision = self.top.combine(nodes, air["safety"], self.failed_inputs(location_id, nodes))
         if decision is None:
             return None
         inputs = {"gas": air["inputs"], "camera": video["inputs"], "audio": acoustic["inputs"]}
@@ -153,12 +153,24 @@ class HierarchicalFuzzySystemV2(HierarchicalFuzzySystem):
                    "missing": missing, "subsystems": subsystems, "fired_rules_by_level": fired,
                    "explanation": decision["chain_text"], "hfs_version": "v2",
                    "v2": {k: decision[k] for k in ("r1", "r2", "r3", "r", "top_table", "safety_applied")},
+                   "failed": decision["failed"], "sensor_fault": decision["sensor_fault"],
                    "excluded": self.excluded_in(location_id)}
+        if decision.get("unknown_corridor"):                      # T3 policy unknown_corridor: R of a failed input
+            payload.update(interval=decision["unknown_corridor"],
+                           corridor_width=round(decision["unknown_corridor"][1] - decision["unknown_corridor"][0], 4))
         if decision.get("safety"):
             payload.update(safety=decision["safety"], explosive=decision["explosive"])
         if decision["safety_applied"]:
             payload["safety_overruled"] = decision["safety_overruled"]
         return payload
+
+    def failed_inputs(self, location_id: str, nodes: Dict[str, Optional[Dict[str, Any]]]) -> List[str]:
+        """TOD-72 (T3): top inputs without data although the location has a sensor of that kind (registered, not
+        archived — online, offline or excluded): a failed sensor, not a missing one"""
+        kinds = {d.get("kind") for d in self.devices() if d.get("location_id") == location_id
+                 and not d.get("archived")}
+        return [node for name, node in SUBSYSTEM_NODE.items() if nodes.get(node) is None
+                and self.subsystems[name].device_kind in kinds]
 
     @staticmethod
     def top_level(term: str) -> str:

@@ -1,6 +1,6 @@
 {
  "cells": {
-  "supervisor": {
+  "non_overestimating": {
    "L": 1,
    "M": 6,
    "H": 13,
@@ -15,11 +15,11 @@
  },
  "differ": 13,
  "table_monotonic": {
-  "supervisor": true,
+  "non_overestimating": true,
   "additive": true
  },
  "symmetry": {
-  "supervisor": 0.0,
+  "non_overestimating": 0.0,
   "additive": 0.0
  },
  "difference": {
@@ -29,7 +29,7 @@
   "share_005": 0.4787
  },
  "monotonicity": {
-  "supervisor": {
+  "non_overestimating": {
    "r1": {
     "falls": 2313,
     "steps": 16900,
@@ -73,7 +73,7 @@
  "scenarios": {
   "n": 50,
   "summary": {
-   "supervisor": {
+   "non_overestimating": {
     "high": 10,
     "critical": 12,
     "high_or_critical": 0.44,
@@ -100,7 +100,7 @@
    {
     "id": "x08",
     "label": "high",
-    "supervisor": "medium",
+    "non_overestimating": "medium",
     "additive": "high",
     "subsystems": {
      "gas": [

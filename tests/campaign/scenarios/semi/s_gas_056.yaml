@@ -1,0 +1,33 @@
+id: s_gas_056
+set: semi
+description_uk: slow_rise pm2_5 до 245.4 ug_m3 (1.09 C_cr), шум 5.0%, повільний сенсор
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 34.06277891041857
+expected_level: HH
+source: generated
+tags: [gas, slow_rise, band_HH]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: slow_rise, base: 2.255, value: 245.3934477598722, start: 34.06277891041857, tau: 60.724836064355486}
+  noise: 0.0495
+  sample_s: 5.0
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.048}
+audio:
+  loudness: {kind: const, value: 5.0}
+  speech: []

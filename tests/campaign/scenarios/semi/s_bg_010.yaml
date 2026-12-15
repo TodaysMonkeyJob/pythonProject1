@@ -1,0 +1,38 @@
+id: s_bg_010
+set: semi
+description_uk: Записаний фон (uci_occupancy) + step carbon_monoxide до 1.24 C_cr
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 600.0
+event_start_s: 134.3809856746047
+expected_level: HH
+source: uci_occupancy
+tags: [background, band_HH]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 60.0, 120.0, 180.0, 239.0, 299.0, 360.0, 420.0, 480.0, 540.0, 600.0, 659.0]
+    v: [454.4, 458.5, 455.75, 455.0, 456.0, 455.5, 453.5, 460.5, 454.6667, 455.0, 458.25, 457.0]
+  sample_s: 2.0
+  noise: 0.0
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: step, base: 12.0, value: 1493.7809830724402, at: 134.3809856746047}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.05
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.05
+camera:
+  persons: []
+  motion: {kind: const, value: 0.0}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

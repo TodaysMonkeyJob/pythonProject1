@@ -15,7 +15,7 @@ def examples():
     return golden(V2, os.path.join(REPO, "config", "gases.yaml"), {"seed": os.path.join(REPO, "data", "lexicon")})
 
 
-def test_supervisor_r1_example(examples):
+def test_spec_r1_example(examples):
     """R_AS 0.1, R_IR 0.05, R_PM2.5 0.25 → R1 ≈ 0.4 by hand; exact centroid with the figure's terms 0.4344.
     Tolerance 0.05: the hand value approximates the centroid, the term breakpoints are an approximate reading."""
     r1 = examples["spec_r1"]["result"]

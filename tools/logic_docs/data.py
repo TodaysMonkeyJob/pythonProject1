@@ -63,13 +63,13 @@ SOURCE_UK = {
     "gas.third_norm": "третій активний газ; «високий» — від вершини «небезпечно» найвищого газу",
     "gas.dynamics": "±0,5 за хвилину = від нуля до критичного за 2 хв; межі слів — експертна оцінка (розділ 3.5)",
     "gas.risk": "ризик 0…1; слова однакової площі — для монотонності",
-    "camera.unknown_share": "частка незнайомих (вимога керівника, слайди 9–11); межі — третини частки",
+    "camera.unknown_share": "частка незнайомих (вимога специфікації, слайди 9–11); межі — третини частки",
     "camera.motion_intensity": "частка кадру, що рухається; «немає» — нижче хибного руху порожніх сцен (виміряно), "
     "вершина «помірного» — одна людина, що йде",
-    "camera.activity_time": "години до межі розкладу (±12); «перехід» — ±1 год навколо межі (вимога керівника)",
+    "camera.activity_time": "години до межі розкладу (±12); «перехід» — ±1 год навколо межі (вимога специфікації)",
     "camera.risk": "як у газу",
     "audio.intensity": "дБ над фоном цього мікрофона; межі за рівнями мовлення ANSI S3.5 [11]",
-    "audio.sound_type_danger": "ступінь небезпеки типу звуку; приклади керівника (клавіатура 0, крик 0,8)",
+    "audio.sound_type_danger": "ступінь небезпеки типу звуку; приклади зі специфікації (клавіатура 0, крик 0,8)",
     "audio.keyword_danger": "найвищий ступінь почутих слів; вершини = ступені словника",
     "audio.speaker_unknown": "результат впізнавання голосу: відомий 0, невизначений 0,5, невідомий 1",
     "audio.risk": "як у газу",
@@ -643,8 +643,8 @@ class Facts:
         top = yaml.safe_load(open(os.path.join(directory, "top.yaml"), encoding="utf-8"))
         acoustic = yaml.safe_load(open(os.path.join(directory, "acoustic.yaml"), encoding="utf-8"))
         self.values["v2.rules"] = {name: fmt(len(fis.rules())) for name, fis in systems.items()}
-        self.values["v2.rules"]["top"] = fmt(len(systems["top"].rules(top.get("top_table", "supervisor"))))
-        self.values["v2.top_table"] = TOP_TABLE_UK[top.get("top_table", "supervisor")]
+        self.values["v2.rules"]["top"] = fmt(len(systems["top"].rules(top.get("top_table", "non_overestimating"))))
+        self.values["v2.top_table"] = TOP_TABLE_UK[top.get("top_table", "non_overestimating")]
         self.values["v2.window"] = fmt(float((hierarchy.get("air") or {}).get("window_sec", 60)))
         self.values["v2.threat_mode"] = THREAT_MODE_UK[acoustic.get("threat_mode", "weighted")]
         self.values["v2.acoustic_window"] = fmt(float(acoustic.get("window_sec", 30)))
@@ -665,7 +665,8 @@ class Facts:
         self.tables["v2_terms_acoustic"] = md_table(header, term_rows(["threat", "loudness"]))
         for name, key, table_name in (("air_lower", None, "v2_air_lower"), ("r1", None, "v2_r1"),
                                       ("video", "true", "v2_video_true"), ("video", "false", "v2_video_false"),
-                                      ("acoustic", None, "v2_acoustic"), ("top", "supervisor", "v2_top_supervisor"),
+                                      ("acoustic", None, "v2_acoustic"),
+                                      ("top", "non_overestimating", "v2_top_non_overestimating"),
                                       ("top", "additive", "v2_top_additive")):
             self.tables[table_name] = v2_table(systems[name], key, bold_common=name == "video")
 
@@ -746,11 +747,11 @@ V2_SET_UK = {"risk": "ризик (усі виходи)", "concentration": "ча�
              "threat": "рівень загрози слів", "loudness": "гучність над фоном, дБ"}
 V2_SYSTEM_UK = {"as": "задушливі гази (R_AS)", "ir": "подразнювальні гази (R_IR)", "pm25": "тверді частинки (R_PM2.5)"}
 TERM_UK_V2 = {"L": "низький", "M": "помірний", "H": "високий", "HH": "критичний"}
-TOP_TABLE_UK = {"supervisor": "таблиця керівника", "additive": "таблиця суми рівнів"}
+TOP_TABLE_UK = {"non_overestimating": "підхід без завищення небезпеки", "additive": "адитивний підхід"}
 THREAT_MODE_UK = {"count": "частка небезпечних слів", "weighted": "середній ступінь небезпеки слів"}
 REMOVED_UK = {"noise type": "тип фонового звуку", "speaker identity": "чий голос", "danger word": "слово словника"}
 V2_METRIC_ROWS = {"v1_tri_it2": "V1 (робоча версія)", "v2": "V2 (за замовчуванням)",
-                  "v2_additive": "V2, таблиця суми рівнів на верхньому рівні",
+                  "v2_additive": "V2, адитивний підхід на верхньому рівні",
                   "v2_peaks": "V2, передавання центрів термів", "v2_centroid": "V2, передавання центру мас як є",
                   "v2 (original labels)": "V2 на старих мітках"}
 

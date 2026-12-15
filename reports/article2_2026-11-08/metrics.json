@@ -4,7 +4,7 @@
   "git": "589eb46",
   "date": "2026-11-08T11:29:06+00:00",
   "scenarios": 60,
-  "labels": "draft — author's expert labels, to be confirmed by the supervisor",
+  "labels": "draft — author's expert labels, to be confirmed by a domain expert",
   "weights": {
    "audio": 0.5353,
    "video": 0.8457

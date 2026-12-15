@@ -10,9 +10,9 @@ tables and term sets of ``config/fuzzy/v2`` — never drawn by hand, so they alw
 * ``rules_<system>.png`` — the rule tables as coloured matrices (the four risk colours);
 * ``surface_<system>.png`` — output surfaces (copied from ``reports/v2/surfaces`` when present);
 * ``threat_cube.png`` (300 dpi), ``threat_cube_slices.png``, ``threat_cube.html`` — the overall threat R for all
-  4 × 4 × 4 level combinations of R1, R2, R3 (the supervisor's table), computed by the top level of the running
+  4 × 4 × 4 level combinations of R1, R2, R3 (the non-overestimating approach), computed by the top level of the running
   system; ``threat_cube_slices_additive.png`` — the additive table, cells that differ marked;
-  ``top_difference.png`` — R(additive) − R(supervisor) on continuous inputs (``tools/top_compare.py``);
+  ``top_difference.png`` — R(additive) − R(non-overestimating) on continuous inputs (``tools/top_compare.py``);
 * ``docs/rules.html`` (next to the figures folder) — every rule table on one page (``tools/make_rules_page.py``);
 * ``example.json`` — the worked example of the document (sensor readings → R1, R2, R3 → R with the fired rules).
 
@@ -206,7 +206,7 @@ def surfaces(out: str, source: str = os.path.join("reports", "v2", "surfaces")) 
 
 def cube_cells(directory: str = V2_DIR, table: Optional[str] = None) -> List[Dict[str, str]]:
     """:return: the overall threat for every level of R1, R2, R3 — the running top level (``TopLevelV2.combine``)
-    with each subsystem fully at its level; ``table``: supervisor | additive (default: the one of top.yaml)"""
+    with each subsystem fully at its level; ``table``: non_overestimating | additive (default: the one of top.yaml)"""
     from modules.hfs.v2.hierarchy import Hierarchy
     from modules.hfs.v2.top import TopLevelV2
 
@@ -396,7 +396,7 @@ def example(directory: str = V2_DIR) -> Dict[str, Any]:
         return {**result, "value_up": hierarchy.pass_value(systems[name], result["value"], result)}
 
     nodes = {"r1": air_result["r1"], "r2": up("video", video), "r3": up("acoustic", sound)}
-    top = TopLevelV2(hierarchy, directory, "supervisor").combine(nodes)
+    top = TopLevelV2(hierarchy, directory, "non_overestimating").combine(nodes)
     additive = TopLevelV2(hierarchy, directory, "additive").combine(nodes)
 
     def fired(result, n=3):
@@ -434,7 +434,7 @@ def build(out: str = OUT, directory: str = V2_DIR) -> Dict[str, Any]:
               matrix(systems["acoustic"], out, "acoustic", title="R3 — звук (9 правил)"),
               ]
     files += surfaces(out)
-    cells = cube_cells(directory, "supervisor")
+    cells = cube_cells(directory, "non_overestimating")
     additive = cube_cells(directory, "additive")
     files += [cube_png(cells, out), cube_slices(cells, out), cube_html(cells, out),
               cube_slices(additive, out, "threat_cube_slices_additive", against=cells)]

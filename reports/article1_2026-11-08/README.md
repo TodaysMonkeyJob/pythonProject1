@@ -2,7 +2,7 @@
 
 `python -m experiments.hfs.run --seed 42` at commit `589eb46`: 50 scenarios (`experiments/hfs/scenarios.yaml`) × 6 configurations, replayed through the real `HierarchicalFuzzySystem` (60 s of events per scenario, seeded noise).
 
-**Labels: draft — author's expert labels, to be confirmed by the supervisor.** They were written from the requirements before running; the numbers below measure agreement with these draft labels, not ground truth.
+**Labels: draft — author's expert labels, to be confirmed by a domain expert.** They were written from the requirements before running; the numbers below measure agreement with these draft labels, not ground truth.
 
 ## Overall level vs the expert labels
 
@@ -35,7 +35,7 @@ Confusion (rows = label, columns = system):
 
 ### Reading the results
 
-* **Agreement is high by construction.** The labels and the rule tables come from the same requirements (the supervisor's examples), so the deployed system agrees with 96% of them; the disagreements are the informative part — e.g. a visitor with a known person (1 of 2 unknown = 0.5) lies between the terms part and most and reads medium. The labels need an independent expert pass.
+* **Agreement is high by construction.** The labels and the rule tables come from the same requirements (the requirement examples), so the deployed system agrees with 96% of them; the disagreements are the informative part — e.g. a visitor with a known person (1 of 2 unknown = 0.5) lies between the terms part and most and reads medium. The labels need an independent expert pass.
 * **Gaussian membership functions break the low end.** A Gaussian never reaches 0, so in a quiet scene every rule still fires a little and the centroid is pulled up: only 0 of 11 low scenarios stay low (risk up to 0.62), and the critical ones are compressed (0.80–0.86 instead of 0.87). The triangular terms on a Ruspini partition are 0 outside their support — that is what keeps the table cells separate and the surface monotonic (table below).
 * **The corridor is widest when somebody speaks**: mean width 0.26 with speech vs 0.07 without — the danger-word accuracy (δ = 0.465, 23 noisy synthetic samples) is the least measured input; recording real danger words narrows it most.
 

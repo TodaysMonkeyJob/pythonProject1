@@ -1,0 +1,31 @@
+id: s_gas_085
+set: semi
+description_uk: slow_rise ammonia до 317.9 ppm (1.06 C_cr), шум 5.0%, повільний сенсор
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 180.0
+event_start_s: 20.138563965299827
+expected_level: HH
+source: generated
+tags: [gas, slow_rise, band_HH]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: slow_rise, base: 3.0, value: 317.8906499492577, start: 20.138563965299827, tau: 80.64012124487398}
+  noise: 0.05
+  sample_s: 5.0
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.051}
+audio:
+  loudness: {kind: const, value: 4.0}
+  speech: []

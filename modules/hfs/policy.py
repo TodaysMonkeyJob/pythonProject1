@@ -107,7 +107,7 @@ def top(max_risk: int, second: int, third: int) -> int:
         medium    1      2      2       3
         high      1      2      3       3      ← two at high → critical
 
-    The supervisor's earlier rules hold: any critical → critical; two high → critical; one high → high; two medium →
+    The earlier requirement rules hold: any critical → critical; two high → critical; one high → high; two medium →
     high. New: one medium + an active low → high, two active lows → medium. Every input changes the level by at most
     one step: smooth and monotone.
     """

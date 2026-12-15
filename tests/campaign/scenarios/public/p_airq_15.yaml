@@ -1,0 +1,30 @@
+id: p_airq_15
+set: public
+description_uk: 'Міська вулиця 2004-07-06 14:00: CO 1.8–4.4 мг/м³, NO₂ 194 мкг/м³'
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 21600.0
+event_start_s: null
+expected_level: L
+step_s: 60.0
+source: uci_air_quality
+tags: [background, city]
+gas:
+- gas: carbon_monoxide
+  unit: mg_m3
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 3600.0, 7200.0, 10800.0, 14400.0, 18000.0, 21600.0]
+    v: [1.8, 2.0, 2.4, 3.8, 4.4, 3.9, 4.0]
+  sample_s: 20.0
+  noise: 0.0
+- gas: nitrogen_dioxide
+  unit: ug_m3
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 3600.0, 7200.0, 10800.0, 14400.0, 18000.0, 21600.0]
+    v: [132.0, 151.0, 168.0, 192.0, 194.0, 155.0, 159.0]
+  sample_s: 20.0
+  noise: 0.0

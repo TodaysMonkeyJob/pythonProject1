@@ -1,10 +1,10 @@
 # V2 (TOD-56 / TOD-60) acoustic subsystem R3, simplified: two inputs — the loudness above the microphone's background
 # and the threat level of the speech fragment (share of danger words, L1 lexicon data/lexicon). In V2 autonomous
 # mode the background-noise classifier and speaker identification are not used (they stay for the multiagent mode).
-# 9 rules — a proposal, to confirm with the supervisor; replace the table here, no code change.
+# 9 rules — a proposal, to be confirmed by a domain expert; replace the table here, no code change.
 name: acoustic
 description: "Акустика R3: гучність над фоном мікрофона × рівень загрози фрагмента мовлення"
-# threat_mode: weighted (default, the supervisor's review: t = Σ d_i / N_total, d_i = the lexicon's danger degree of
+# threat_mode: weighted (default, the Part 1 review: t = Σ d_i / N_total, d_i = the lexicon's danger degree of
 # word i, 0 for an ordinary word — «Пожежа!» alone → d(пожежа), one danger word in 17 → d / 17) | count
 # (t = N_dangerous / N_total, kept only for comparison)
 threat_mode: weighted

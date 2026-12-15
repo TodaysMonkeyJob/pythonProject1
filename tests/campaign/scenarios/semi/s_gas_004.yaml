@@ -1,0 +1,33 @@
+id: s_gas_004
+set: semi
+description_uk: slow_rise carbon_monoxide до 38.17 ppm (0.03 C_cr), шум 1.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 39.6880711798247
+expected_level: L
+source: generated
+tags: [gas, slow_rise, band_L]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: slow_rise, base: 12.0, value: 38.16976262968178, start: 39.6880711798247, tau: 30.488685071583042}
+  noise: 0.01
+camera:
+  persons: []
+  motion: {kind: const, value: 0.048}
+audio:
+  loudness: {kind: const, value: 1.9}
+  speech: []

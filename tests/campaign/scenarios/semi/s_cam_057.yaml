@@ -1,0 +1,33 @@
+id: s_cam_057
+set: semi
+description_uk: 'Нікого не має бути: відомих 2, невідомих 2, рух 0.60'
+location: {camera: true, gas: true, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 14.885696537281074
+expected_level: M
+source: generated
+tags: [camera]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: false, from: 14.885696537281074}
+  - {known: false, from: 14.885696537281074}
+  motion: {kind: step, base: 0.02, value: 0.6, at: 14.885696537281074}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

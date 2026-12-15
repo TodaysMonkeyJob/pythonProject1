@@ -1,0 +1,23 @@
+id: s_gr_059
+set: semi
+description_uk: 'Графеновий сенсор: чисте повітря (крива з набору даних, шум 2.0%)'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: null
+expected_level: L
+source: graphene
+tags: [graphene, curve_noise_0.02]
+gas:
+- driver: graphene
+  rows: {kind: const, value: 73}
+  curve_noise: 0.02
+  sample_s: 2
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.022}
+audio:
+  loudness: {kind: const, value: 2.5}
+  speech:
+  - {t: 28.8670023525315, text: 'Передай, будь ласка, документи', loudness_db: 8}

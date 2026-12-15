@@ -1,0 +1,24 @@
+id: s_gr_019
+set: semi
+description_uk: 'Графеновий сенсор: чисте повітря, потім ammonia 2.1 об.% (крива з набору даних, шум 1.0%)'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 58.34236852965781
+expected_level: HH
+source: graphene
+tags: [graphene, curve_noise_0.01]
+gas:
+- driver: graphene
+  rows: {kind: step, base: 36, value: 43, at: 58.3}
+  curve_noise: 0.01
+  sample_s: 2
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.035}
+audio:
+  loudness: {kind: const, value: 2.8}
+  speech: []

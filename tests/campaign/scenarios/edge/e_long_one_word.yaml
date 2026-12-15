@@ -1,0 +1,16 @@
+id: e_long_one_word
+set: edge
+description_uk: Фрагмент мовлення «Ми сьогодні довго говорили про роботу, плани, відпустки, погоду, ціни, дітей, ремонт і
+  раптом хтось сказав пожежа а потім знову про каву, обід, автобус і вихідні» на 8 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: 40
+expected_level: null
+source: generated
+tags: [edge, speech, 'allowed:L,M']
+audio:
+  loudness: {kind: pulse, base: 2, value: 8, start: 40, end: 44}
+  speech:
+  - {t: 41, text: 'Ми сьогодні довго говорили про роботу, плани, відпустки, погоду, ціни, дітей, ремонт і раптом хтось сказав
+      пожежа а потім знову про каву, обід, автобус і вихідні', loudness_db: 8}

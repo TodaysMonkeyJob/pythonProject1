@@ -1,0 +1,24 @@
+id: s_gr_052
+set: semi
+description_uk: 'Графеновий сенсор: чисте повітря (крива з набору даних, шум 2.0%)'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: null
+expected_level: M
+source: graphene
+tags: [graphene, curve_noise_0.02]
+gas:
+- driver: graphene
+  rows: {kind: const, value: 0}
+  curve_noise: 0.02
+  sample_s: 2
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.005}
+audio:
+  loudness: {kind: const, value: 7.5}
+  speech:
+  - {t: 77.53281475454483, text: 'Чи можна відкрити вікно?', loudness_db: 8}

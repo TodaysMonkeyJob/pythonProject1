@@ -1,0 +1,58 @@
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
+set,group,table,n,accuracy,accuracy_sustained,missed_threats,n_threats,false_alarms,n_calm,above,below,delay_median_s
+clean,calm,non_overestimating,15,0.0,0.6667,0,0,0,15,15,0,
+clean,calm,additive,15,0.0,0.6,0,0,0,15,15,0,
+clean,combined,non_overestimating,3,1.0,1.0,0,2,0,1,0,0,0.0
+clean,combined,additive,3,0.3333,0.3333,0,2,1,1,2,0,0.0
+clean,config,non_overestimating,8,0.875,1.0,0,4,0,4,1,0,2.0
+clean,config,additive,8,0.875,1.0,0,4,0,4,1,0,2.0
+clean,fire,non_overestimating,5,1.0,1.0,0,5,0,0,0,0,8.0
+clean,fire,additive,5,1.0,1.0,0,5,0,0,0,0,8.0
+clean,gas,non_overestimating,5,0.8,1.0,0,3,1,2,1,0,
+clean,gas,additive,5,0.8,1.0,0,3,1,2,1,0,
+clean,gas_leak,non_overestimating,8,1.0,1.0,0,8,0,0,0,0,0.0
+clean,gas_leak,additive,8,1.0,1.0,0,8,0,0,0,0,0.0
+clean,intruder,non_overestimating,10,0.9,0.8,1,10,0,0,0,1,2.0
+clean,intruder,additive,10,1.0,0.8,0,10,0,0,0,0,2.0
+clean,pm,non_overestimating,4,1.0,1.0,0,2,0,2,0,0,
+clean,pm,additive,4,1.0,1.0,0,2,0,2,0,0,
+clean,sound,non_overestimating,9,0.6667,0.6667,0,7,0,2,0,3,2.0
+clean,sound,additive,9,0.6667,0.6667,0,7,0,2,0,3,2.0
+clean,video,non_overestimating,1,1.0,1.0,0,0,0,1,0,0,
+clean,video,additive,1,1.0,1.0,0,0,0,1,0,0,
+semi,background,non_overestimating,20,0.85,0.8,0,17,2,3,2,1,1.8
+semi,background,additive,20,0.85,0.8,0,17,2,3,2,1,1.8
+semi,camera,non_overestimating,60,0.3833,0.6833,0,8,1,52,37,0,3.6
+semi,camera,additive,60,0.3333,0.55,0,8,4,52,40,0,3.45
+semi,combined,non_overestimating,40,0.8,0.7,0,27,1,13,5,3,11.1
+semi,combined,additive,40,0.775,0.7,0,27,4,13,8,1,5.4
+semi,gas,non_overestimating,120,0.7,0.6833,0,79,4,41,31,5,4.2
+semi,gas,additive,120,0.7,0.6833,0,79,4,41,31,5,4.1
+semi,graphene,non_overestimating,60,0.7833,0.95,0,40,13,20,13,0,1.55
+semi,graphene,additive,60,0.7833,0.95,0,40,13,20,13,0,1.55
+semi,graphene curve_noise_0.0,non_overestimating,14,1.0,1.0,0,7,0,7,0,0,2.5
+semi,graphene curve_noise_0.0,additive,14,1.0,1.0,0,7,0,7,0,0,2.5
+semi,graphene curve_noise_0.005,non_overestimating,13,0.6923,1.0,0,9,4,4,4,0,1.2
+semi,graphene curve_noise_0.005,additive,13,0.6923,1.0,0,9,4,4,4,0,1.2
+semi,graphene curve_noise_0.01,non_overestimating,9,0.5556,0.8889,0,5,4,4,4,0,1.1
+semi,graphene curve_noise_0.01,additive,9,0.5556,0.8889,0,5,4,4,4,0,1.1
+semi,graphene curve_noise_0.02,non_overestimating,15,0.8,1.0,0,12,3,3,3,0,1.55
+semi,graphene curve_noise_0.02,additive,15,0.8,1.0,0,12,3,3,3,0,1.55
+semi,graphene curve_noise_0.03,non_overestimating,9,0.7778,0.7778,0,7,2,2,2,0,1.0
+semi,graphene curve_noise_0.03,additive,9,0.7778,0.7778,0,7,2,2,2,0,1.0
+semi,sound,non_overestimating,40,0.725,0.5,0,22,0,18,9,2,2.0
+semi,sound,additive,40,0.725,0.5,0,22,0,18,9,2,2.0
+public,epa_smoke,non_overestimating,46,0.7391,0.7391,0,35,0,11,8,4,
+public,epa_smoke,additive,46,0.7391,0.7391,0,35,0,11,8,4,
+public,iscape,non_overestimating,10,1.0,1.0,0,0,0,10,0,0,
+public,iscape,additive,10,1.0,1.0,0,0,0,10,0,0,
+public,senseurcity,non_overestimating,20,0.2,0.2,0,0,0,20,16,0,
+public,senseurcity,additive,20,0.2,0.2,0,0,0,20,16,0,
+public,uci_air_quality,non_overestimating,30,1.0,1.0,0,0,0,30,0,0,
+public,uci_air_quality,additive,30,1.0,1.0,0,0,0,30,0,0,
+public,uci_drift,non_overestimating,158,0.5253,0.5253,0,44,0,114,67,8,0.0
+public,uci_drift,additive,158,0.5253,0.5253,0,44,0,114,67,8,0.0
+public,uci_dynamic,non_overestimating,30,0.8667,0.8667,0,12,0,18,0,4,
+public,uci_dynamic,additive,30,0.8667,0.8667,0,12,0,18,0,4,
+public,uci_occupancy,non_overestimating,20,0.95,0.95,0,0,0,20,1,0,
+public,uci_occupancy,additive,20,0.95,0.95,0,0,0,20,1,0,

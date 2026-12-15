@@ -1,0 +1,4 @@
+# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
+language,n,wer,recall,precision,danger_words,false_find_rate,r3_asr_eq_ref,r3_asr_eq_expected,rtf_median
+en,95,0.1386,0.7925,0.9767,53,0.0159,0.9474,0.9053,0.133
+uk,270,0.4225,0.234,0.9167,188,0.0,0.7333,0.7185,0.165

@@ -35,7 +35,7 @@ variables:
     universe: [0, 1, 0.005]
     source:
       universe: {kind: requirement, text: "danger degree 0..1 of the sound type (config/audio_types.yaml)"}
-      terms: {kind: requirement, text: "safe ≤ 0.1 (keyboard 0, fan 0, walking 0.1), suspicious peak 0.4 (unknown 0.3), dangerous ≥ 0.7 (scream 0.8, glass / alarm 0.9) — the supervisor's danger examples (TOD-44)"}
+      terms: {kind: requirement, text: "safe ≤ 0.1 (keyboard 0, fan 0, walking 0.1), suspicious peak 0.4 (unknown 0.3), dangerous ≥ 0.7 (scream 0.8, glass / alarm 0.9) — the requirement's danger examples (TOD-44)"}
     default: 0
     terms:
       safe: [trap, 0, 0, 0.1, 0.4]
@@ -45,7 +45,7 @@ variables:
     universe: [0, 1, 0.005]
     source:
       universe: {kind: requirement, text: "highest grade of the danger words heard 0..1 (L1 lexicon data/lexicon, lexicon.v1_grades)"}
-      terms: {kind: requirement, text: "term peaks = the dictionary grades alarming 0.4 / dangerous 0.7 / critical 1.0 (supervisor's graded dictionary, TOD-44)"}
+      terms: {kind: requirement, text: "term peaks = the dictionary grades alarming 0.4 / dangerous 0.7 / critical 1.0 (graded dictionary of the requirements, TOD-44)"}
     default: 0
     terms:
       none: [trap, 0, 0, 0.1, 0.4]

@@ -1,0 +1,24 @@
+id: s_gr_031
+set: semi
+description_uk: 'Графеновий сенсор: чисте повітря, потім acetone 4.4 об.% (крива з набору даних, шум 3.0%)'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 49.55936015662167
+expected_level: HH
+source: graphene
+tags: [graphene, curve_noise_0.03]
+gas:
+- driver: graphene
+  rows: {kind: step, base: 73, value: 84, at: 49.6}
+  curve_noise: 0.03
+  sample_s: 2
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.012}
+audio:
+  loudness: {kind: const, value: 6.4}
+  speech: []

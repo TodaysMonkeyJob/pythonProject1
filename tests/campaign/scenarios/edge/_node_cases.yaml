@@ -1,0 +1,729 @@
+cases:
+- id: e_bp_x_as_0
+  kind: breakpoint
+  description_uk: x_as = 0 (точка зламу терма концентрації)
+  inputs: {x_as: 0.0, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_x_as_0.02
+  kind: breakpoint
+  description_uk: x_as = 0.02 (точка зламу терма концентрації)
+  inputs: {x_as: 0.02, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_x_as_0.25
+  kind: breakpoint
+  description_uk: x_as = 0.25 (точка зламу терма концентрації)
+  inputs: {x_as: 0.25, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_x_as_0.5
+  kind: breakpoint
+  description_uk: x_as = 0.5 (точка зламу терма концентрації)
+  inputs: {x_as: 0.5, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_x_as_1
+  kind: breakpoint
+  description_uk: x_as = 1 (точка зламу терма концентрації)
+  inputs: {x_as: 1.0, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_x_as_1.2
+  kind: breakpoint
+  description_uk: x_as = 1.2 (точка зламу терма концентрації)
+  inputs: {x_as: 1.2, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_d_as_-1
+  kind: breakpoint
+  description_uk: d_as = -1 при x_as = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.5, d_as: -1.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_as_-0.5
+  kind: breakpoint
+  description_uk: d_as = -0.5 при x_as = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.5, d_as: -0.5, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_as_0
+  kind: breakpoint
+  description_uk: d_as = 0 при x_as = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.5, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_as_0.5
+  kind: breakpoint
+  description_uk: d_as = 0.5 при x_as = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.5, d_as: 0.5, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_d_as_1
+  kind: breakpoint
+  description_uk: d_as = 1 при x_as = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.5, d_as: 1.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_x_ir_0
+  kind: breakpoint
+  description_uk: x_ir = 0 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_x_ir_0.02
+  kind: breakpoint
+  description_uk: x_ir = 0.02 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.02, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_x_ir_0.25
+  kind: breakpoint
+  description_uk: x_ir = 0.25 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.25, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_x_ir_0.5
+  kind: breakpoint
+  description_uk: x_ir = 0.5 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.5, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_x_ir_1
+  kind: breakpoint
+  description_uk: x_ir = 1 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 1.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_x_ir_1.2
+  kind: breakpoint
+  description_uk: x_ir = 1.2 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 1.2, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_d_ir_-1
+  kind: breakpoint
+  description_uk: d_ir = -1 при x_ir = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.5, d_ir: -1.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_ir_-0.5
+  kind: breakpoint
+  description_uk: d_ir = -0.5 при x_ir = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.5, d_ir: -0.5, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_ir_0
+  kind: breakpoint
+  description_uk: d_ir = 0 при x_ir = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.5, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_ir_0.5
+  kind: breakpoint
+  description_uk: d_ir = 0.5 при x_ir = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.5, d_ir: 0.5, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_d_ir_1
+  kind: breakpoint
+  description_uk: d_ir = 1 при x_ir = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.5, d_ir: 1.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_x_pm25_0
+  kind: breakpoint
+  description_uk: x_pm25 = 0 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.0, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_x_pm25_0.02
+  kind: breakpoint
+  description_uk: x_pm25 = 0.02 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.02, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_x_pm25_0.25
+  kind: breakpoint
+  description_uk: x_pm25 = 0.25 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.25, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_x_pm25_0.5
+  kind: breakpoint
+  description_uk: x_pm25 = 0.5 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.5, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_x_pm25_1
+  kind: breakpoint
+  description_uk: x_pm25 = 1 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 1.0, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_x_pm25_1.2
+  kind: breakpoint
+  description_uk: x_pm25 = 1.2 (точка зламу терма концентрації)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 1.2, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_d_pm25_-1
+  kind: breakpoint
+  description_uk: d_pm25 = -1 при x_pm25 = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.5, d_pm25: -1.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_pm25_-0.5
+  kind: breakpoint
+  description_uk: d_pm25 = -0.5 при x_pm25 = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.5, d_pm25: -0.5, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_pm25_0
+  kind: breakpoint
+  description_uk: d_pm25 = 0 при x_pm25 = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.5, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_d_pm25_0.5
+  kind: breakpoint
+  description_uk: d_pm25 = 0.5 при x_pm25 = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.5, d_pm25: 0.5, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_d_pm25_1
+  kind: breakpoint
+  description_uk: d_pm25 = 1 при x_pm25 = 0,5 (точка зламу терма динаміки)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.5, d_pm25: 1.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_p_0_True
+  kind: breakpoint
+  description_uk: частка невідомих 0, рух 0,2, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_p_0.05_True
+  kind: breakpoint
+  description_uk: частка невідомих 0.05, рух 0,2, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.05, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_p_0.35_True
+  kind: breakpoint
+  description_uk: частка невідомих 0.35, рух 0,2, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.35, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_bp_p_0.65_True
+  kind: breakpoint
+  description_uk: частка невідомих 0.65, рух 0,2, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.65, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_p_0.95_True
+  kind: breakpoint
+  description_uk: частка невідомих 0.95, рух 0,2, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.95, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_p_1_True
+  kind: breakpoint
+  description_uk: частка невідомих 1, рух 0,2, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_m_0_True
+  kind: breakpoint
+  description_uk: рух 0, частка невідомих 1, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.0, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_m_0.1_True
+  kind: breakpoint
+  description_uk: рух 0.1, частка невідомих 1, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.1, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_m_0.2_True
+  kind: breakpoint
+  description_uk: рух 0.2, частка невідомих 1, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_m_0.3_True
+  kind: breakpoint
+  description_uk: рух 0.3, частка невідомих 1, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.3, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_m_0.5_True
+  kind: breakpoint
+  description_uk: рух 0.5, частка невідомих 1, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.5, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_m_1_True
+  kind: breakpoint
+  description_uk: рух 1, частка невідомих 1, ACTIV так
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 1.0, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_p_0_False
+  kind: breakpoint
+  description_uk: частка невідомих 0, рух 0,2, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [L]
+  decision: true
+- id: e_bp_p_0.05_False
+  kind: breakpoint
+  description_uk: частка невідомих 0.05, рух 0,2, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.05, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [L]
+  decision: true
+- id: e_bp_p_0.35_False
+  kind: breakpoint
+  description_uk: частка невідомих 0.35, рух 0,2, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.35, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [M]
+  decision: true
+- id: e_bp_p_0.65_False
+  kind: breakpoint
+  description_uk: частка невідомих 0.65, рух 0,2, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.65, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [H]
+  decision: true
+- id: e_bp_p_0.95_False
+  kind: breakpoint
+  description_uk: частка невідомих 0.95, рух 0,2, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.95, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [HH]
+  decision: true
+- id: e_bp_p_1_False
+  kind: breakpoint
+  description_uk: частка невідомих 1, рух 0,2, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [HH]
+  decision: true
+- id: e_bp_m_0_False
+  kind: breakpoint
+  description_uk: рух 0, частка невідомих 1, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.0, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [H]
+  decision: true
+- id: e_bp_m_0.1_False
+  kind: breakpoint
+  description_uk: рух 0.1, частка невідомих 1, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.1, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [H]
+  decision: true
+- id: e_bp_m_0.2_False
+  kind: breakpoint
+  description_uk: рух 0.2, частка невідомих 1, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.2, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [HH]
+  decision: true
+- id: e_bp_m_0.3_False
+  kind: breakpoint
+  description_uk: рух 0.3, частка невідомих 1, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.3, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [HH]
+  decision: true
+- id: e_bp_m_0.5_False
+  kind: breakpoint
+  description_uk: рух 0.5, частка невідомих 1, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 0.5, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [HH]
+  decision: true
+- id: e_bp_m_1_False
+  kind: breakpoint
+  description_uk: рух 1, частка невідомих 1, ACTIV ні
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 1.0, m_motion: 1.0, t_threat: 0.0,
+    l_loudness: 2.0, activ: false}
+  allowed: [HH]
+  decision: true
+- id: e_bp_l_0
+  kind: breakpoint
+  description_uk: гучність 0 дБ, загроза 0,6
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.6,
+    l_loudness: 0.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_l_5
+  kind: breakpoint
+  description_uk: гучність 5 дБ, загроза 0,6
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.6,
+    l_loudness: 5.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_l_15
+  kind: breakpoint
+  description_uk: гучність 15 дБ, загроза 0,6
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.6,
+    l_loudness: 15.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_l_25
+  kind: breakpoint
+  description_uk: гучність 25 дБ, загроза 0,6
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.6,
+    l_loudness: 25.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_l_40
+  kind: breakpoint
+  description_uk: гучність 40 дБ, загроза 0,6
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.6,
+    l_loudness: 40.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_t_0
+  kind: breakpoint
+  description_uk: загроза 0, гучність 25 дБ
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 25.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_t_0.1
+  kind: breakpoint
+  description_uk: загроза 0.1, гучність 25 дБ
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.1,
+    l_loudness: 25.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_bp_t_0.3
+  kind: breakpoint
+  description_uk: загроза 0.3, гучність 25 дБ
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.3,
+    l_loudness: 25.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_bp_t_0.6
+  kind: breakpoint
+  description_uk: загроза 0.6, гучність 25 дБ
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.6,
+    l_loudness: 25.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_bp_t_1
+  kind: breakpoint
+  description_uk: загроза 1, гучність 25 дБ
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 1.0,
+    l_loudness: 25.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_range_x_as_below
+  kind: out_of_range
+  description_uk: x_as = -0.6 — поза діапазоном [0, 1.2]
+  inputs: {x_as: -0.6, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_x_as_above
+  kind: out_of_range
+  description_uk: x_as = 3.6 — поза діапазоном [0, 1.2]
+  inputs: {x_as: 3.5999999999999996, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02,
+    t_threat: 0.0, l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_range_d_as_below
+  kind: out_of_range
+  description_uk: d_as = -2 — поза діапазоном [-1, 1]
+  inputs: {x_as: 0.01, d_as: -2.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_d_as_above
+  kind: out_of_range
+  description_uk: d_as = 5 — поза діапазоном [-1, 1]
+  inputs: {x_as: 0.01, d_as: 5.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_range_x_ir_below
+  kind: out_of_range
+  description_uk: x_ir = -0.6 — поза діапазоном [0, 1.2]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: -0.6, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_x_ir_above
+  kind: out_of_range
+  description_uk: x_ir = 3.6 — поза діапазоном [0, 1.2]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 3.5999999999999996, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02,
+    t_threat: 0.0, l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_range_d_ir_below
+  kind: out_of_range
+  description_uk: d_ir = -2 — поза діапазоном [-1, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: -2.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_d_ir_above
+  kind: out_of_range
+  description_uk: d_ir = 5 — поза діапазоном [-1, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 5.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_range_x_pm25_below
+  kind: out_of_range
+  description_uk: x_pm25 = -0.6 — поза діапазоном [0, 1.2]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: -0.6, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_x_pm25_above
+  kind: out_of_range
+  description_uk: x_pm25 = 3.6 — поза діапазоном [0, 1.2]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 3.5999999999999996, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02,
+    t_threat: 0.0, l_loudness: 2.0, activ: true}
+  allowed: [HH]
+  decision: true
+- id: e_range_d_pm25_below
+  kind: out_of_range
+  description_uk: d_pm25 = -2 — поза діапазоном [-1, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: -2.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_d_pm25_above
+  kind: out_of_range
+  description_uk: d_pm25 = 5 — поза діапазоном [-1, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 5.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_range_p_unknown_below
+  kind: out_of_range
+  description_uk: p_unknown = -0.5 — поза діапазоном [0, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: -0.5, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_p_unknown_above
+  kind: out_of_range
+  description_uk: p_unknown = 3 — поза діапазоном [0, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 3.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_range_m_motion_below
+  kind: out_of_range
+  description_uk: m_motion = -0.5 — поза діапазоном [0, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: -0.5, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_m_motion_above
+  kind: out_of_range
+  description_uk: m_motion = 3 — поза діапазоном [0, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 3.0, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_t_threat_below
+  kind: out_of_range
+  description_uk: t_threat = -0.5 — поза діапазоном [0, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: -0.5,
+    l_loudness: 2.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_t_threat_above
+  kind: out_of_range
+  description_uk: t_threat = 3 — поза діапазоном [0, 1]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 3.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [H]
+  decision: true
+- id: e_range_l_loudness_below
+  kind: out_of_range
+  description_uk: l_loudness = -20 — поза діапазоном [0, 40]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: -20.0, activ: true}
+  allowed: [L]
+  decision: true
+- id: e_range_l_loudness_above
+  kind: out_of_range
+  description_uk: l_loudness = 120 — поза діапазоном [0, 40]
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 120.0, activ: true}
+  allowed: [M]
+  decision: true
+- id: e_missing_r1
+  kind: missing
+  description_uk: немає даних підсистеми r1
+  inputs: {x_as: null, d_as: null, x_ir: null, d_ir: null, x_pm25: null, d_pm25: null, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_missing_r2
+  kind: missing
+  description_uk: немає даних підсистеми r2
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: null, m_motion: null, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_missing_r3
+  kind: missing
+  description_uk: немає даних підсистеми r3
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: null,
+    l_loudness: null, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_missing_all
+  kind: missing
+  description_uk: немає даних жодної підсистеми
+  inputs: {x_as: null, d_as: null, x_ir: null, d_ir: null, x_pm25: null, d_pm25: null, p_unknown: null, m_motion: null, t_threat: null,
+    l_loudness: null, activ: true}
+  allowed: []
+  decision: false
+- id: e_missing_x_as
+  kind: missing
+  description_uk: немає концентрації x_as, динаміка є
+  inputs: {x_as: null, d_as: 0.3, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M, H]
+  decision: true
+- id: e_missing_x_ir
+  kind: missing
+  description_uk: немає концентрації x_ir, динаміка є
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: null, d_ir: 0.3, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M, H]
+  decision: true
+- id: e_missing_x_pm25
+  kind: missing
+  description_uk: немає концентрації x_pm25, динаміка є
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: null, d_pm25: 0.3, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M, H]
+  decision: true
+- id: e_nan_x_as
+  kind: nan
+  description_uk: x_as = NaN (зіпсоване значення)
+  inputs: {x_as: nan, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_d_as
+  kind: nan
+  description_uk: d_as = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: nan, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_x_ir
+  kind: nan
+  description_uk: x_ir = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: nan, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_d_ir
+  kind: nan
+  description_uk: d_ir = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: nan, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_x_pm25
+  kind: nan
+  description_uk: x_pm25 = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: nan, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_d_pm25
+  kind: nan
+  description_uk: d_pm25 = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: nan, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_p_unknown
+  kind: nan
+  description_uk: p_unknown = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: nan, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_m_motion
+  kind: nan
+  description_uk: m_motion = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: nan, t_threat: 0.0,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_t_threat
+  kind: nan
+  description_uk: t_threat = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: nan,
+    l_loudness: 2.0, activ: true}
+  allowed: [L, M]
+  decision: true
+- id: e_nan_l_loudness
+  kind: nan
+  description_uk: l_loudness = NaN (зіпсоване значення)
+  inputs: {x_as: 0.01, d_as: 0.0, x_ir: 0.0, d_ir: 0.0, x_pm25: 0.03, d_pm25: 0.0, p_unknown: 0.0, m_motion: 0.02, t_threat: 0.0,
+    l_loudness: nan, activ: true}
+  allowed: [L, M]
+  decision: true

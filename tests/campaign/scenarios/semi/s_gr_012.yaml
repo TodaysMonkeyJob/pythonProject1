@@ -1,0 +1,22 @@
+id: s_gr_012
+set: semi
+description_uk: 'Графеновий сенсор: чисте повітря, потім toluol 7 об.% (крива з набору даних, шум 0.5%)'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 47.85281500310944
+expected_level: HH
+source: graphene
+tags: [graphene, curve_noise_0.005]
+gas:
+- driver: graphene
+  rows: {kind: step, base: 0, value: 135, at: 47.9}
+  curve_noise: 0.005
+  sample_s: 2
+camera:
+  persons: []
+  motion: {kind: const, value: 0.043}
+audio:
+  loudness: {kind: const, value: 3.7}
+  speech:
+  - {t: 50.062686506201814, text: 'Передай, будь ласка, документи', loudness_db: 8}

@@ -1,0 +1,14 @@
+id: e_empty_text
+set: edge
+description_uk: Фрагмент мовлення «» на 30 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: 40
+expected_level: null
+source: generated
+tags: [edge, speech, 'allowed:L,M']
+audio:
+  loudness: {kind: pulse, base: 2, value: 30, start: 40, end: 44}
+  speech:
+  - {t: 41, text: '', loudness_db: 30}

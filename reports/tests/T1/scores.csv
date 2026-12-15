@@ -1,0 +1,14 @@
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
+set,table,n,accuracy,macro_f1,missed_threats,n_threats,false_alarms,n_calm,above,below,missed_hh,delay_mean_s,delay_median_s,delay_max_s,level
+clean,non_overestimating,68,0.6912,0.616,1,41,1,27,17,4,3,9.12,2.0,162.0,max
+clean,additive,68,0.6765,0.5969,0,41,2,27,19,3,3,9.71,2.0,162.0,max
+clean,non_overestimating,68,0.8529,0.8395,2,41,0,27,5,5,4,9.12,2.0,162.0,sustained
+clean,additive,68,0.8088,0.7895,2,41,1,27,8,5,4,9.71,2.0,162.0,sustained
+semi,non_overestimating,340,0.6824,0.5855,0,193,21,147,97,11,11,6.96,2.0,45.8,max
+semi,additive,340,0.6706,0.5649,0,193,27,147,103,9,9,6.77,2.0,45.8,max
+semi,non_overestimating,340,0.7176,0.6594,8,193,10,147,60,36,27,6.96,2.0,45.8,sustained
+semi,additive,340,0.6941,0.6272,8,193,15,147,70,34,25,6.77,2.0,45.8,sustained
+public,non_overestimating,314,0.6561,0.687,0,91,0,223,92,16,16,0.0,0.0,0.0,max
+public,additive,314,0.6561,0.687,0,91,0,223,92,16,16,0.0,0.0,0.0,max
+public,non_overestimating,314,0.6561,0.687,0,91,0,223,92,16,16,0.0,0.0,0.0,sustained
+public,additive,314,0.6561,0.687,0,91,0,223,92,16,16,0.0,0.0,0.0,sustained

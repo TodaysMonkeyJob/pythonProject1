@@ -455,3 +455,42 @@ def test_gas_worker_drivers_mode_rediscovers_on_a_choice(tmp_path):
         published.append(json.loads(worker.event_queue.get()))
     reading = next(e for e in published if e["type"] == "gas_reading")
     assert reading["payload"]["readings"][0]["unit"] == "ppm" and reading["device_id"].startswith("gas-dfrobot")
+
+
+def test_drivers_mode_self_diagnostics(tmp_path):
+    """TOD-72: a driver-mode sensor that keeps failing, freezes or spikes reports device_health (no silent failure)"""
+    from modules.gas.drivers_mode import DriverPoller
+
+    sent, now = [], [0.0]
+    cfg = {"sensors_state": str(tmp_path / "gas_sensors.json"), "generated_model": str(tmp_path / "gen.yaml"),
+           "gases": "config/gases.yaml"}
+    poller = DriverPoller(cfg, lambda type_, payload, **kw: sent.append((type_, payload, kw)), clock=lambda: now[0],
+                          discovery_factory=lambda: descriptors()[0],
+                          config={"trust": {"health": True, "registry_config": "config/trust_registry.yaml"}})
+    poller.discover()
+    nh3 = next(d for d in poller.drivers if d.descriptor.driver == "dfrobot_gravity")
+    nh3.read = lambda: (_ for _ in ()).throw(OSError("i2c timeout"))
+    for _ in range(3):
+        poller.poll(nh3)
+    health = [p for t, p, kw in sent if t == "device_health" and kw["device_id"] == nh3.descriptor.device_id]
+    assert "sensor_error" in health[-1]["failing"]                             # 3 read errors in a row
+    nh3.read = lambda: {"concentration": 42.0}                               # frozen at 42 ppm
+    for _ in range(31):
+        now[0] += 1
+        poller.poll(nh3)
+    health = [p for t, p, kw in sent if t == "device_health" and kw["device_id"] == nh3.descriptor.device_id]
+    assert "flat_readings" in health[-1]["failing"] and "sensor_error" not in health[-1]["failing"]
+
+
+def test_reading_health_checks():
+    from modules.trust.health import ReadingHealth
+
+    h = ReadingHealth({"flat_polls": 5, "error_polls": 2, "spike_norm": 0.5, "noise_norm": 0.1, "noise_window": 10})
+    assert h.error() == {} and "sensor_error" in h.error()
+    assert all(not h.observe({"ammonia": 0.0}) for _ in range(10))            # clean air at zero is not "frozen"
+    assert "spikes" not in h.observe({"ammonia": 0.01})
+    assert "spikes" not in h.observe({"ammonia": 0.9})
+    assert "spikes" in h.observe({"ammonia": 0.02})                           # up 0.9 C_cr for one poll and back
+    noisy = ReadingHealth({"noise_window": 10, "noise_norm": 0.1})
+    out = [noisy.observe({"ammonia": 0.3 + (0.2 if i % 2 else 0.0)}) for i in range(12)]
+    assert "noisy" in out[-1]

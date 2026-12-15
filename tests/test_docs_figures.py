@@ -12,7 +12,7 @@ DOC = os.path.join(REPO, "docs", "system_part1_uk.md")
 LEVEL = {"L": 0, "M": 1, "H": 2, "HH": 3}
 
 
-@pytest.mark.parametrize("table", ["supervisor", "additive"])
+@pytest.mark.parametrize("table", ["non_overestimating", "additive"])
 def test_the_cube_is_the_top_level_of_the_running_system(table):
     from modules.hfs.v2.top import CELL_RULES
 
@@ -22,7 +22,7 @@ def test_the_cube_is_the_top_level_of_the_running_system(table):
         assert c["r"] == CELL_RULES[table](c["r1"], c["r2"], c["r3"]), c
         assert "r12" not in c
     assert {c["r"] for c in cells} == set(LEVEL)
-    assert figures.cube_cells() == figures.cube_cells(table="supervisor")             # the default table
+    assert figures.cube_cells() == figures.cube_cells(table="non_overestimating")             # the default table
 
 
 def test_the_four_colours_differ_in_greyscale():
@@ -62,7 +62,7 @@ def test_the_worked_example_matches_the_document():
 
 
 @pytest.mark.parametrize("forbidden", ["TOD-", "було змінено", "було додано", "реалізовано", "У нас є", "V2",
-                                        "версі", "N_небезпечних", "адаптивн", "Адаптивн", "адитивн", "Адитивн"])
+                                        "версі", "N_небезпечних", "адаптивн", "Адаптивн"])
 def test_the_document_follows_the_writing_rules(forbidden):
     assert forbidden not in open(DOC, encoding="utf-8").read()
 

@@ -40,8 +40,8 @@ def test_every_rule_is_in_a_table_and_in_the_list():
 
 def test_the_active_top_table_comes_first():
     text = rp.page(V2, GASES)
-    supervisor, additive = text.index("R — таблиця керівника"), text.index("R — таблиця суми рівнів")
-    assert supervisor < additive < text.index('<span class="alt">')
+    main, additive = text.index("R — підхід без завищення небезпеки"), text.index("R — адитивний підхід")
+    assert main < additive < text.index('<span class="alt">')
 
 
 def test_a_changed_config_cell_changes_the_page(tmp_path):
@@ -50,7 +50,7 @@ def test_a_changed_config_cell_changes_the_page(tmp_path):
     before = rp.page(str(directory), GASES)
     path = directory / "top.yaml"
     spec = yaml.safe_load(path.read_text(encoding="utf-8"))
-    spec["switch"]["tables"]["supervisor"]["cells"]["L"][0][0] = "M"          # R1 L, R2 L, R3 L → M
+    spec["switch"]["tables"]["non_overestimating"]["cells"]["L"][0][0] = "M"          # R1 L, R2 L, R3 L → M
     path.write_text(yaml.safe_dump(spec, allow_unicode=True, sort_keys=False), encoding="utf-8")
     after = rp.page(str(directory), GASES)
     first = "Правило 1: якщо R1 — L і R2 — L і R3 — L, то R — "

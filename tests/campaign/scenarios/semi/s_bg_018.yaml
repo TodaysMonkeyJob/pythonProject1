@@ -1,0 +1,52 @@
+id: s_bg_018
+set: semi
+description_uk: Записаний фон (senseurcity) + spike carbon_monoxide до 1.23 C_cr
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 600.0
+event_start_s: 133.09751300644112
+expected_level: HH
+source: senseurcity
+tags: [background, band_HH]
+gas:
+- gas: carbon_monoxide
+  unit: ppm
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0, 420.0, 480.0, 540.0, 600.0, 660.0]
+    v: [0.1224, 0.1224, 0.1216, 0.1246, 0.1261, 0.1254, 0.1246, 0.1254, 0.1276, 0.1284, 0.1269, 0.1231]
+  sample_s: 2.0
+  noise: 0.0
+- gas: carbon_dioxide
+  unit: ppm
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0, 420.0, 480.0, 540.0, 600.0, 660.0]
+    v: [437.1016, 439.1746, 438.6561, 438.2415, 438.8639, 439.0707, 438.8639, 436.3763, 436.8948, 438.9668, 439.4852, 441.1436]
+  sample_s: 2.0
+  noise: 0.0
+- gas: pm2_5
+  unit: ug_m3
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0, 420.0, 480.0, 540.0, 600.0, 660.0]
+    v: [8.9, 8.8, 8.6, 8.5, 8.5, 8.5, 8.4, 8.5, 8.6, 8.6, 8.5, 8.6]
+  sample_s: 2.0
+  noise: 0.0
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: spike, base: 12.0, value: 1473.82490812839, at: 133.09751300644112, width: 11.158284028673751}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.05
+camera:
+  persons: []
+  motion: {kind: const, value: 0.0}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

@@ -1,0 +1,241 @@
+id: e_late_events
+set: edge
+description_uk: Показ газу приходить на 25 с пізніше (поза порядком)
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 90.0
+event_start_s: null
+expected_level: null
+source: generated
+tags: [edge, delay, 'allowed:L,M,H,HH']
+raw_events:
+- t: 0
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 2
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 4
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 6
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 8
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 10
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 12
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 14
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 16
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 18
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 20
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 22
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 24
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 26
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 28
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 30
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 32
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 34
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 36
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 38
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 40
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 42
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 44
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 46
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 48
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 50
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 52
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 54
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 56
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 58
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 60
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 62
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 64
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 66
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 68
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 70
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 72
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 74
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 76
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 78
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 80
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 82
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 84
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 86
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 88
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}
+- t: 90
+  sensor: gas
+  type: gas_reading
+  delay: 25.0
+  payload: {gas: ammonia, concentration: 200, unit: ppm}

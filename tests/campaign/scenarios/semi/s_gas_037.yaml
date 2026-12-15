@@ -1,0 +1,35 @@
+id: s_gas_037
+set: semi
+description_uk: slow_rise carbon_monoxide до 312.4 ppm (0.26 C_cr), шум 1.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 33.63372290895973
+expected_level: M
+source: generated
+tags: [gas, slow_rise, band_M]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: slow_rise, base: 12.0, value: 312.41093451999853, start: 33.63372290895973, tau: 118.61845802558793}
+  noise: 0.01
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.048}
+audio:
+  loudness: {kind: const, value: 4.8}
+  speech:
+  - {t: 44.841565627354186, text: Я поставлю коробки на полицю, loudness_db: 8}

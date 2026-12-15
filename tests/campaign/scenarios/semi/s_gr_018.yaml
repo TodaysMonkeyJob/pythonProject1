@@ -1,0 +1,25 @@
+id: s_gr_018
+set: semi
+description_uk: 'Графеновий сенсор: чисте повітря, потім ethanol 10 об.% (крива з набору даних, шум 2.0%)'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 26.823718741475446
+expected_level: HH
+source: graphene
+tags: [graphene, curve_noise_0.02]
+gas:
+- driver: graphene
+  rows: {kind: step, base: 36, value: 25, at: 26.8}
+  curve_noise: 0.02
+  sample_s: 2
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.03}
+audio:
+  loudness: {kind: const, value: 2.6}
+  speech:
+  - {t: 26.204178063353098, text: 'Добрий ранок, як справи?', loudness_db: 8}

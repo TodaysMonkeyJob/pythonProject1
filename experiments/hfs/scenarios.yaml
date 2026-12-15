@@ -1,7 +1,7 @@
 # A6 (TOD-46) evaluation scenarios of the autonomous hierarchical fuzzy system with expected overall levels.
 #
-# Labels are DRAFT expert labels written from the requirements (supervisor's slides, TOD-41…TOD-45) before the
-# system was run on them — by the author, to be confirmed or corrected by the supervisor / a domain expert.
+# Labels are DRAFT expert labels written from the requirements (requirement slides, TOD-41…TOD-45) before the
+# system was run on them — by the author, to be confirmed or corrected by a domain expert.
 # Each scenario is 60 s of events in one location ("lab"); everything not given is the quiet default: gas sensor
 # reading clean air, camera with nobody in view, Wednesday 11:00 (inside the default 08–19 schedule), microphone
 # quiet with no speech. Sound types are simulated classifier outputs (no model is trained yet, TOD-44).
@@ -16,7 +16,7 @@
 # C_crit (config/gases.yaml) and keeps its label; v1 = the 48 scenarios of TOD-46 … TOD-51.
 version: 1
 labels_version: 2
-status: draft — author's expert labels, to be confirmed by the supervisor
+status: draft — author's expert labels, to be confirmed by a domain expert
 scenarios:
   # --- gas (subsystem 1) ----------------------------------------------------------------------------------------
   - {id: g01, group: gas, gas: [{gas: ammonia, value: 10, unit: ppm}], label: low,
@@ -67,7 +67,7 @@ scenarios:
   - {id: c06, group: camera, camera: {unknown: 1, motion: 0.2, time: "23:00"}, label: critical,
      why: "a stranger alone moving a lot at night: intrusion in progress"}
   - {id: c07, group: camera, camera: {known: 1, unknown: 2, motion: 0.2, time: "11:00"}, label: high,
-     why: "mostly strangers moving a lot (supervisor's example: most + high motion → high)"}
+     why: "mostly strangers moving a lot (requirement example: most + high motion → high)"}
   - {id: c08, group: camera, camera: {motion: 0.2, time: "02:00"}, label: medium,
      why: "sustained motion at night with nobody identified: someone the camera cannot see well"}
   - {id: c09, group: camera, camera: {known: 1, motion: 0.05, time: "22:00"}, label: low,
@@ -87,21 +87,21 @@ scenarios:
   - {id: a04, group: audio, audio: {intensity: 10, speech: {text: "здається, пожежа", speaker: known}},
      label: critical, why: "'fire' said in the room (critical word)"}
   - {id: a05, group: audio, audio: {intensity: 14, speech: {text: "допоможіть", speaker: unknown}}, label: high,
-     why: "a call for help from an unknown voice (supervisor's example → high)"}
+     why: "a call for help from an unknown voice (requirement example → high)"}
   - {id: a06, group: audio, audio: {intensity: 10, speech: {text: "ой", speaker: known}}, label: medium,
      why: "an alarming interjection from a known voice"}
   - {id: a07, group: audio, audio: {intensity: 25, sound: {type: scream, danger: 0.8, confidence: 0.9}}, label: high,
-     why: "a loud scream (supervisor's example: dangerous + loud → high)"}
+     why: "a loud scream (requirement example: dangerous + loud → high)"}
   - {id: a08, group: audio, audio: {intensity: 4, sound: {type: scream, danger: 0.8, confidence: 0.9}},
      label: medium, why: "a faint scream far away"}
   - {id: a09, group: audio, audio: {intensity: 25, sound: {type: keyboard, danger: 0.0, confidence: 0.9}},
      label: low, why: "loud typing"}
   - {id: a10, group: audio, audio: {intensity: 25, sound: {type: unknown, danger: 0.3, confidence: 0.4}},
-     label: medium, why: "a loud unidentified sound (supervisor's example: high + suspicious → medium)"}
+     label: medium, why: "a loud unidentified sound (requirement example: high + suspicious → medium)"}
   - {id: a11, group: audio, audio: {intensity: 25, sound: {type: glass_breaking, danger: 0.9, confidence: 0.9}},
      label: high, why: "loud breaking glass"}
   - {id: a12, group: audio, audio: {intensity: 2, speech: {text: "", speaker: known}}, label: low,
-     why: "quiet, no words (supervisor's example: low + no keywords → low)"}
+     why: "quiet, no words (requirement example: low + no keywords → low)"}
   # --- combinations / top level ---------------------------------------------------------------------------------
   - {id: x01, group: combined, gas: [{gas: ammonia, value: 180, unit: ppm}],
      camera: {unknown: 1, motion: 0.0, time: "23:00"}, label: critical,

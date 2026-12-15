@@ -71,6 +71,7 @@ health:                     # each failing check multiplies h by its factor (h =
     out_of_range: {factor: 0.3, reason: "покази поза діапазоном навчальних даних"}
     baseline_drift: {factor: 0.25, reason: "дрейф базової лінії чистого повітря — потрібне перекалібрування"}
     twin_disagreement: {factor: 0.6, reason: "розходиться з другим сенсором газу цієї локації"}
+    spikes: {factor: 0.6, reason: "короткі стрибки показів на один опит (імпульсні завади)"}
     unknown_storm: {factor: 0.5, channels: [face_identity], reason: "забагато нових unknown_N за годину (дублікати)"}
 
 camera:                     # thresholds of the camera self-diagnostics (modules/trust/health.py)
@@ -91,7 +92,12 @@ mic:
   silence_db: -85           # every frame quieter than this → digital silence
   stuck_silence_min: 10     # digital silence this long while people are seen in the location → stuck_silence
 gas:
-  flat_polls: 30            # identical curves this many polls in a row → flat_readings
+  flat_polls: 30            # identical curves this many polls in a row → flat_readings (driver mode: the same
+                            # non-zero readings, TOD-72)
+  error_polls: 3            # driver mode (TOD-72): read errors in a row → sensor_error (the device is excluded)
+  spike_norm: 0.5           # driver mode: a reading ≥ this share of C_crit above both neighbours → spikes
+  noise_norm: 0.1           # driver mode: std of poll-to-poll changes ≥ this share of C_crit → noisy
+  noise_window: 20          # … over this many polls
   range_margin: 0.5         # resistance beyond (1 ± margin) × training range → out_of_range
   baseline_tolerance: 0.25  # clean-air curve R_peak / Dirac point off the training clean-air mean by more → drift
   selftest_interval_sec: 600   # a clean-air self-test at most this often (when the classifier says clean_air)

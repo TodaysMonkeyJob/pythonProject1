@@ -1,0 +1,5 @@
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
+sensor,runs,with_check_without_fault,share
+gas,480,113,0.235
+camera,200,0,0.0
+mic,200,0,0.0

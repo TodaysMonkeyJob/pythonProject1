@@ -17,7 +17,7 @@ variables:
     source:
       universe:
         kind: requirement
-        text: N_unknown / (N_unknown + N_known) in view — a share, not a head count (supervisor, slides 9–11)
+        text: N_unknown / (N_unknown + N_known) in view — a share, not a head count (requirements, slides 9–11)
       terms:
         kind: expert
         text: 'none ≤ 0.05, part peak 0.3, most peak 0.6, all ≥ 0.95: thirds of the share with 1 known + 1 unknown (0.5) between
@@ -95,7 +95,7 @@ variables:
         text: signed hours to the nearest change of the location's schedule, ±12 h (core/schedule.py)
       terms:
         kind: requirement
-        text: working / transition (±1 h of an edge) / off hours — the supervisor's unified time notion (TOD-43); schedules
+        text: working / transition (±1 h of an edge) / off hours — the unified time notion of the requirements (TOD-43); schedules
           per object type in config.yaml hfs.camera.schedules
     unit: h
     default: -12

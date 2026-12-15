@@ -52,7 +52,7 @@ def test_rule_bases_valid_triangular_and_documented(capsys):
     out = capsys.readouterr().out
     for name in ("gas", "camera", "audio", "top"):
         assert f"ok  {name}" in out
-    assert "gauss" not in out                       # triangular / trapezoidal only (supervisor note)
+    assert "gauss" not in out                       # triangular / trapezoidal only (requirement)
 
 
 # --- top level --------------------------------------------------------------------------------------------------------

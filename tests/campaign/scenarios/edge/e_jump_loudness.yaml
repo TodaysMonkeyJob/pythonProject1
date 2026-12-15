@@ -1,0 +1,13 @@
+id: e_jump_loudness
+set: edge
+description_uk: Гучність 0 → 40 дБ → 0 за один крок
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: 40
+expected_level: null
+source: generated
+tags: [edge, jump, 'allowed:L,M']
+audio:
+  loudness: {kind: spike, base: 0, value: 40, at: 40, width: 2}
+  speech: []

@@ -1,0 +1,33 @@
+id: s_gas_072
+set: semi
+description_uk: step ammonia до 379.6 ppm (1.27 C_cr), шум 3.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 24.40591204464213
+expected_level: HH
+source: generated
+tags: [gas, step, band_HH]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: step, base: 3.0, value: 379.56007302154023, at: 24.40591204464213}
+  noise: 0.03
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.049}
+audio:
+  loudness: {kind: const, value: 0.7}
+  speech:
+  - {t: 64.26785336638238, text: Я поставлю коробки на полицю, loudness_db: 8}

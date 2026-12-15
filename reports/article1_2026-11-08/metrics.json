@@ -4,7 +4,7 @@
   "git": "589eb46",
   "date": "2026-11-08T11:28:50+00:00",
   "scenarios": 50,
-  "labels": "draft — author's expert labels, to be confirmed by the supervisor",
+  "labels": "draft — author's expert labels, to be confirmed by a domain expert",
   "labels_version": 2,
   "files": {
    "experiments/hfs/scenarios.yaml": "e55170881b2d",

@@ -1,0 +1,31 @@
+id: s_cam_020
+set: semi
+description_uk: 'Робочий час: відомих 1, невідомих 1, рух 0.30'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 11.948403376298309
+expected_level: L
+source: generated
+tags: [camera]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: false, from: 11.948403376298309, to: 39.40022231505976}
+  motion: {kind: step, base: 0.02, value: 0.3, at: 11.948403376298309}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []
