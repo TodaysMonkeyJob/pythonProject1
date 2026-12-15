@@ -44,6 +44,7 @@ FAULT_UK = {"dropout": "немає даних", "freeze": "завмерлий п
             "clipping": "кліпінг"}
 NODE = {"gas": "r1", "graphene": "r1", "camera": "r2", "mic": "r3"}
 THREAT_TAGS = ("fire", "gas_leak", "intruder", "gas", "pm", "camera", "graphene")
+FAULT_LEAD_S = 10.0       # a fault starts this long before the event (or at a random moment without one)
 
 
 def variants(kind: str) -> Dict[str, Dict[str, Any]]:
@@ -173,7 +174,7 @@ def failures(seed: int, quick: bool, record: Dict[str, Any], out: str) -> Dict[s
             chosen = [candidates[i] for i in sorted(rng.choice(len(candidates), size=n, replace=False))]
             for j, s in enumerate(chosen):
                 f = copy.deepcopy(s)
-                onset = max(5.0, float(s.event_start_s) - 10.0) if s.event_start_s is not None else \
+                onset = max(5.0, float(s.event_start_s) - FAULT_LEAD_S) if s.event_start_s is not None else \
                     float(rng.uniform(20, 50))
                 index = _fault_target(f, sensor) if kind_of == "gas" else 0
                 f.faults = [{"sensor": kind_of, "index": index or 0, "kind": kind, "start": round(onset, 1)}]
