@@ -40,6 +40,7 @@ import numpy as np
 
 from core.cooccurrence import PresenceTracker, VoiceFaceLinker
 from core.events import Event, make_event
+from core.mode import AUTONOMOUS, location_mode
 from core.module import BaseModule
 from modules.audio.intensity import BackgroundLevel
 from modules.audio.noise_stage import NoiseProfile, SoundBurst
@@ -285,7 +286,8 @@ class MicController(BaseModule):
                                          float(cfg.get("min_speech_sec", 0.3)))
         self.frame_source = frame_source
         self.vad = vad
-        self.transcriber = transcriber
+        self.transcriber = transcriber              # injected (tests): used as is
+        self._transcribers: Dict[str, Any] = {}     # "configured" | "local", created on first use
         self.clock = clock
         self.wall_clock = wall_clock
         identity = config.get("identity", {})
@@ -439,6 +441,11 @@ class MicController(BaseModule):
                 self.presence.on_event(event)
         elif event.type == "calibration_control" and self.calibration is not None:
             self.calibration.control(event.payload)
+        elif event.type == "mode_changed":              # TOD-81: the next segment follows the new mode
+            self.config["mode"] = event.payload.get("mode", self.config.get("mode"))
+            self.config["mode_locations"] = dict(event.payload.get("locations") or {})
+            logger.info(f"{self.name}: mode of {self.location_id} → {location_mode(self.config, self.location_id)}, "
+                        f"speech recognition {self._backend()}")
         # identity_* events: the registry is polled before each speaker identification
 
     def step(self) -> None:
@@ -585,17 +592,37 @@ class MicController(BaseModule):
             self.transcriptions += 1
         self.executor.submit(self._transcribe, segment, duration, self.wall_clock(), self.transcriptions)
 
+    def cloud_allowed(self) -> bool:
+        """TOD-81: speech of a location in autonomous mode is transcribed locally only. The mode is the location's
+        own (its override, else the global one), read per segment: a ``mode_changed`` switch or moving the
+        microphone to another location takes effect from the next segment."""
+        return location_mode(self.config, self.location_id) != AUTONOMOUS
+
+    def _backend(self) -> str:
+        backend = str(self.cfg.get("whisper_backend", "azure"))
+        if backend in ("azure", "azure_only") and not self.cloud_allowed():
+            return "local"
+        return backend
+
     def _get_transcriber(self):
-        """Created on the first segment (in the Whisper thread), so start-up stays fast."""
-        if self.transcriber is None:
+        """Created on first use (in the Whisper thread), so start-up stays fast; one per backend actually needed."""
+        if self.transcriber is not None:
+            return self.transcriber
+        backend = self._backend()
+        key = "local" if backend == "local" else "configured"
+        if key not in self._transcribers:
             from modules.audio.whisper_client import create_transcriber
 
+            config = self.config
+            if backend == "local" and self.cfg.get("whisper_backend", "azure") != "local":
+                config = {**self.config, "audio": {**self.config.get("audio", {}),
+                                                   "mic": {**self.cfg, "whisper_backend": "local"}}}
             try:
-                self.transcriber = create_transcriber(self.config)
+                self._transcribers[key] = create_transcriber(config)
             except Exception as e:  # e.g. no Azure keys: keep standby/active + VAD running, just no transcripts
                 logger.error(f"Whisper unavailable ({e}); speech segments will not be transcribed")
-                self.transcriber = lambda audio, sample_rate: {"text": "", "language": None}
-        return self.transcriber
+                self._transcribers[key] = lambda audio, sample_rate: {"text": "", "language": None}
+        return self._transcribers[key]
 
     def _get_speaker(self):
         """SpeakerAnalyzer on the shared identity registry, created in the Whisper thread; None when off."""

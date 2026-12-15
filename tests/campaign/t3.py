@@ -44,6 +44,7 @@ FAULT_UK = {"dropout": "немає даних", "freeze": "завмерлий п
             "clipping": "кліпінг"}
 NODE = {"gas": "r1", "graphene": "r1", "camera": "r2", "mic": "r3"}
 THREAT_TAGS = ("fire", "gas_leak", "intruder", "gas", "pm", "camera", "graphene")
+SENSOR_UK = {"gas": "газ", "camera": "камера", "mic": "мікрофон", "graphene": "графеновий сенсор"}
 FAULT_LEAD_S = 10.0       # a fault starts this long before the event (or at a random moment without one)
 
 
@@ -262,15 +263,15 @@ def plots(out: str, conf: Dict[str, Any], fail: Dict[str, Any]) -> None:
     ax.set_xticks(range(len(rows)), [CONFIG_UK[n] for n in names], rotation=25, ha="right", fontsize=8)
     ax.set_ylim(0, 1)
     ax.legend(fontsize=8)
-    ax.set_title("Конфігурації сенсорів (підхід без завищення небезпеки, absent_L),\nвідносно повного очікуваного "
-                 "рівня", fontsize=10)
+    ax.set_title("Конфігурації сенсорів (підхід без завищення небезпеки, відсутній вхід вважається низьким),\n"
+                 "відносно повного очікуваного рівня", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "configurations.png"), dpi=140)
     plt.close(fig)
     summary = {}
     for r in fail["rows"]:
         if r["variant"] == "non_overestimating/absent_L":
-            summary[f"{r['sensor']}: {r['fault_uk']}"] = r
+            summary[f"{SENSOR_UK.get(r['sensor'], r['sensor'])}: {r['fault_uk']}"] = r
     fig, ax = plt.subplots(figsize=(9, 5))
     labels = list(summary)
     det = [summary[k]["detect_median_s"] if summary[k]["detect_median_s"] is not None else np.nan for k in labels]

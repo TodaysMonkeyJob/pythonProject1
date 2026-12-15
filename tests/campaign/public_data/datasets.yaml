@@ -82,8 +82,8 @@ datasets:
     range: "one-minute data, Antwerp 2020–2021"
     licence: CC BY 4.0
     papers:
-      - "Gerboles M., Spinelle L., Borowiak A. et al. SensEURCity: A multi-city air quality dataset collected for 2020/2021 using open low-cost sensor systems. Scientific Data 11 (2024). doi:10.1038/s41597-024-03767-y"
-      - "Zenodo record 10.5281/zenodo.17858205 (version 3.0.0)"
+      - "Van Poppel M., Schneider P., Peters J. et al. SensEURCity: A multi-city air quality dataset collected for 2020/2021 using open low-cost sensor systems. Scientific Data 10 (2023) 322. doi:10.1038/s41597-023-02135-w"
+      - "Yatkin S., Gerboles M., Van Poppel M., Schneider P. et al. SensEURCity data set, version 3.0.0, Zenodo (2025). doi:10.5281/zenodo.17858205"
     url: "https://zenodo.org/api/records/17858205/files/senseurcity_data_v03.zip/content"
     members: ["dataset/Antwerp_402723.csv", "metadata/metadata_sensors.csv"]
     file: senseurcity

@@ -41,7 +41,8 @@ DEFAULT_MODULES = {
     "actions": ("modules.vision.actions:run", "actions", ["object_detected"]),
     "identity": ("modules.vision.identity:run", "identity", ["object_detected", *IDENTITY_EVENTS]),
     "audio": ("modules.audio.mic_controller:run", "audio",
-              ["scene_active", "object_detected", "person_identified", "calibration_control", *IDENTITY_EVENTS]),
+              ["scene_active", "object_detected", "person_identified", "calibration_control", "mode_changed",
+               *IDENTITY_EVENTS]),    # TOD-81: an autonomous location's speech never goes to the cloud
     "aggregator": ("modules.aggregator:run", "aggregator", ["*"]),
     "llm": ("modules.llm:run", "llm", [            # works from the SQLite outbox; F17 envelope needs the evidence
         "gas_reading", "motion", "object_detected", "person_identified", "action", "alert", "speech", "scene_text",

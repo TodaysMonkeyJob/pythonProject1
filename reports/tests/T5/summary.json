@@ -2,9 +2,9 @@
  "record": {
   "task": "T5",
   "seed": 42,
-  "git_commit": "79ee6b0e47dc+changes",
+  "git_commit": "09a6384c7ced+changes",
   "config_hash": "c38366fa887e",
-  "date": "2026-12-15 10:51",
+  "date": "2026-12-15 12:40",
   "machine": {
    "cpu": "Apple M2 Pro",
    "machine": "arm64",
@@ -23,70 +23,70 @@
    "p50_ms": 0.0004,
    "p95_ms": 0.0004,
    "p99_ms": 0.0004,
-   "max_ms": 0.0058
+   "max_ms": 0.0018
   },
   {
    "stage": "gas: mixture index + dynamics (event intake)",
    "n": 1000,
-   "mean_ms": 0.0169,
-   "p50_ms": 0.0167,
-   "p95_ms": 0.0183,
-   "p99_ms": 0.0205,
-   "max_ms": 0.0237
+   "mean_ms": 0.0171,
+   "p50_ms": 0.0168,
+   "p95_ms": 0.0182,
+   "p99_ms": 0.021,
+   "max_ms": 0.0645
   },
   {
    "stage": "gas: lower level + R1",
    "n": 1000,
-   "mean_ms": 0.3415,
-   "p50_ms": 0.3404,
-   "p95_ms": 0.3472,
-   "p99_ms": 0.354,
-   "max_ms": 0.4064
+   "mean_ms": 0.339,
+   "p50_ms": 0.3376,
+   "p95_ms": 0.3444,
+   "p99_ms": 0.3557,
+   "max_ms": 0.5573
   },
   {
    "stage": "camera: R2",
    "n": 1000,
-   "mean_ms": 0.3065,
-   "p50_ms": 0.3054,
-   "p95_ms": 0.3117,
-   "p99_ms": 0.3176,
-   "max_ms": 0.3292
+   "mean_ms": 0.3035,
+   "p50_ms": 0.3023,
+   "p95_ms": 0.3084,
+   "p99_ms": 0.3168,
+   "max_ms": 0.4344
   },
   {
    "stage": "microphone: R3",
    "n": 1000,
-   "mean_ms": 0.2539,
-   "p50_ms": 0.2527,
-   "p95_ms": 0.259,
-   "p99_ms": 0.2639,
-   "max_ms": 0.3664
+   "mean_ms": 0.2521,
+   "p50_ms": 0.2505,
+   "p95_ms": 0.2603,
+   "p99_ms": 0.2731,
+   "max_ms": 0.3276
   },
   {
    "stage": "top level: R (non_overestimating)",
    "n": 1000,
-   "mean_ms": 0.167,
-   "p50_ms": 0.1661,
-   "p95_ms": 0.1715,
-   "p99_ms": 0.1762,
-   "max_ms": 0.183
+   "mean_ms": 0.1651,
+   "p50_ms": 0.1641,
+   "p95_ms": 0.1692,
+   "p99_ms": 0.1774,
+   "max_ms": 0.3144
   },
   {
    "stage": "top level: R (additive)",
    "n": 1000,
-   "mean_ms": 0.1669,
-   "p50_ms": 0.1661,
-   "p95_ms": 0.1709,
-   "p99_ms": 0.1743,
-   "max_ms": 0.1794
+   "mean_ms": 0.1651,
+   "p50_ms": 0.1642,
+   "p95_ms": 0.1693,
+   "p99_ms": 0.1769,
+   "max_ms": 0.223
   },
   {
    "stage": "decision: whole location (subsystems + top)",
    "n": 1000,
-   "mean_ms": 1.1001,
-   "p50_ms": 1.0992,
-   "p95_ms": 1.1103,
-   "p99_ms": 1.12,
-   "max_ms": 1.1464
+   "mean_ms": 1.087,
+   "p50_ms": 1.0845,
+   "p95_ms": 1.1026,
+   "p99_ms": 1.1381,
+   "max_ms": 1.213
   },
   {
    "stage": "gas: sensor frame parsing (PMS5003)",
@@ -95,189 +95,189 @@
    "p50_ms": 0.0007,
    "p95_ms": 0.0007,
    "p99_ms": 0.0008,
-   "max_ms": 0.0076
+   "max_ms": 0.0144
   },
   {
    "stage": "gas: graphene model (classifier + regressor)",
    "n": 200,
-   "mean_ms": 0.3376,
-   "p50_ms": 0.3374,
-   "p95_ms": 0.3462,
-   "p99_ms": 0.3527,
-   "max_ms": 0.3724
+   "mean_ms": 0.3417,
+   "p50_ms": 0.3363,
+   "p95_ms": 0.3525,
+   "p99_ms": 0.3702,
+   "max_ms": 0.9287
   },
   {
    "stage": "camera: frame capture (JPEG decode)",
    "n": 1000,
-   "mean_ms": 1.5432,
-   "p50_ms": 1.5426,
-   "p95_ms": 1.5567,
-   "p99_ms": 1.5707,
-   "max_ms": 1.6436
+   "mean_ms": 1.5932,
+   "p50_ms": 1.5838,
+   "p95_ms": 1.6478,
+   "p99_ms": 1.6983,
+   "max_ms": 2.0036
   },
   {
    "stage": "camera: motion (adaptive MOG2)",
    "n": 1000,
-   "mean_ms": 2.6981,
-   "p50_ms": 2.6623,
-   "p95_ms": 3.0915,
-   "p99_ms": 3.2788,
-   "max_ms": 5.787
+   "mean_ms": 2.5883,
+   "p50_ms": 2.5384,
+   "p95_ms": 2.9522,
+   "p99_ms": 3.146,
+   "max_ms": 6.5569
   },
   {
    "stage": "camera: person detection (YOLO11n yolo11n.pt, 320 px)",
    "n": 100,
-   "mean_ms": 17.2968,
-   "p50_ms": 16.9429,
-   "p95_ms": 21.4918,
-   "p99_ms": 23.3831,
-   "max_ms": 32.3373
+   "mean_ms": 16.0158,
+   "p50_ms": 15.7062,
+   "p95_ms": 18.6708,
+   "p99_ms": 21.0912,
+   "max_ms": 26.7062
   },
   {
    "stage": "camera: face detection (YuNet)",
    "n": 1000,
-   "mean_ms": 11.4528,
-   "p50_ms": 11.3336,
-   "p95_ms": 12.3115,
-   "p99_ms": 13.4043,
-   "max_ms": 15.104
+   "mean_ms": 11.6957,
+   "p50_ms": 11.3893,
+   "p95_ms": 13.07,
+   "p99_ms": 14.8398,
+   "max_ms": 21.4334
   },
   {
    "stage": "camera: face embedding (SFace)",
    "n": 1000,
-   "mean_ms": 15.403,
-   "p50_ms": 15.304,
-   "p95_ms": 15.6918,
-   "p99_ms": 16.2722,
-   "max_ms": 17.1269
+   "mean_ms": 15.4137,
+   "p50_ms": 15.271,
+   "p95_ms": 16.1805,
+   "p99_ms": 16.8159,
+   "max_ms": 18.6022
   },
   {
    "stage": "microphone: lexicon lookup + threat t",
    "n": 1000,
-   "mean_ms": 0.0098,
-   "p50_ms": 0.01,
-   "p95_ms": 0.0123,
-   "p99_ms": 0.0127,
-   "max_ms": 0.0164
+   "mean_ms": 0.0093,
+   "p50_ms": 0.0099,
+   "p95_ms": 0.0118,
+   "p99_ms": 0.0121,
+   "max_ms": 0.0196
   },
   {
    "stage": "microphone: WAV read",
    "n": 100,
    "mean_ms": 0.0456,
-   "p50_ms": 0.0444,
-   "p95_ms": 0.0506,
-   "p99_ms": 0.0683,
-   "max_ms": 0.072
+   "p50_ms": 0.045,
+   "p95_ms": 0.0489,
+   "p99_ms": 0.0506,
+   "max_ms": 0.0517
   },
   {
    "stage": "microphone: VAD per fragment (12.7 s, 30 ms frames)",
    "n": 100,
-   "mean_ms": 1.1633,
-   "p50_ms": 1.1599,
-   "p95_ms": 1.1832,
-   "p99_ms": 1.2108,
-   "max_ms": 1.2114
+   "mean_ms": 1.1573,
+   "p50_ms": 1.1559,
+   "p95_ms": 1.1629,
+   "p99_ms": 1.1679,
+   "max_ms": 1.1717
   },
   {
    "stage": "microphone: Whisper tiny per fragment",
    "n": 21,
-   "mean_ms": 925.6928,
-   "p50_ms": 915.9119,
-   "p95_ms": 1201.1401,
-   "p99_ms": 1290.3593,
-   "max_ms": 1312.664
+   "mean_ms": 914.1151,
+   "p50_ms": 906.9874,
+   "p95_ms": 1140.7049,
+   "p99_ms": 1263.0539,
+   "max_ms": 1293.6411
   },
   {
    "stage": "microphone: Whisper base per fragment",
    "n": 21,
-   "mean_ms": 1333.454,
-   "p50_ms": 1331.4504,
-   "p95_ms": 1705.0855,
-   "p99_ms": 1830.4014,
-   "max_ms": 1861.7304
+   "mean_ms": 1319.0906,
+   "p50_ms": 1318.1184,
+   "p95_ms": 1674.9007,
+   "p99_ms": 1846.0122,
+   "max_ms": 1888.7901
   },
   {
    "stage": "microphone: Whisper small per fragment",
    "n": 21,
-   "mean_ms": 3225.1613,
-   "p50_ms": 3241.8559,
-   "p95_ms": 4074.9448,
-   "p99_ms": 4300.2958,
-   "max_ms": 4356.6335
+   "mean_ms": 3185.3869,
+   "p50_ms": 3201.2089,
+   "p95_ms": 4030.7349,
+   "p99_ms": 4234.7281,
+   "max_ms": 4285.7265
   },
   {
    "stage": "end to end: event → decision in the log (one process)",
    "n": 1000,
-   "mean_ms": 1.0189,
-   "p50_ms": 1.0201,
-   "p95_ms": 1.035,
-   "p99_ms": 1.0486,
-   "max_ms": 1.0732
+   "mean_ms": 1.0217,
+   "p50_ms": 1.023,
+   "p95_ms": 1.037,
+   "p99_ms": 1.0511,
+   "max_ms": 1.1656
   },
   {
    "stage": "end to end: event → bus → decision process → log (two processes)",
    "n": 1000,
-   "mean_ms": 1.0555,
-   "p50_ms": 1.0537,
-   "p95_ms": 1.0759,
-   "p99_ms": 1.0926,
-   "max_ms": 1.2069
+   "mean_ms": 1.0603,
+   "p50_ms": 1.0584,
+   "p95_ms": 1.082,
+   "p99_ms": 1.0919,
+   "max_ms": 1.2192
   }
  ],
  "whisper": {
   "tiny": {
    "fragments": 21,
-   "rtf_median": 0.1,
-   "rtf_p95": 0.548,
+   "rtf_median": 0.101,
+   "rtf_p95": 0.549,
    "fragment_s_median": 9.54
   },
   "base": {
    "fragments": 21,
-   "rtf_median": 0.148,
-   "rtf_p95": 0.802,
+   "rtf_median": 0.146,
+   "rtf_p95": 0.786,
    "fragment_s_median": 9.54
   },
   "small": {
    "fragments": 21,
-   "rtf_median": 0.358,
-   "rtf_p95": 2.086,
+   "rtf_median": 0.357,
+   "rtf_p95": 2.06,
    "fragment_s_median": 9.54
   }
  },
  "end_to_end": {
-  "hfs_process_rss_mb": 55.1,
-  "hfs_process_rss_after_mb": 55.8
+  "hfs_process_rss_mb": 54.9,
+  "hfs_process_rss_after_mb": 55.7
  },
  "cameras": [
   {
    "cameras": 1,
-   "rss_per_process_mb": 415.0,
-   "rss_total_mb": 415.0,
-   "fps_per_camera_mean": 54.14,
-   "fps_per_camera_min": 54.14,
-   "cpu_mean_percent": 81.8,
+   "rss_per_process_mb": 413.1,
+   "rss_total_mb": 413.1,
+   "fps_per_camera_mean": 50.08,
+   "fps_per_camera_min": 50.08,
+   "cpu_mean_percent": 83.0,
    "cpu_max_core_percent": 100.0,
    "cpu_per_core": [
-    86.0,
-    82.5,
-    30.3,
-    20.1,
+    86.9,
+    83.9,
+    35.1,
+    26.1,
+    99.0,
+    100.0,
     99.8,
-    100.0,
-    100.0,
     99.8,
-    100.0,
-    100.0
+    99.8,
+    99.6
    ],
    "threads_per_camera": 2,
    "temperature_c": null
   },
   {
    "cameras": 2,
-   "rss_per_process_mb": 418.9,
-   "rss_total_mb": 837.8,
-   "fps_per_camera_mean": 38.05,
-   "fps_per_camera_min": 38.03,
+   "rss_per_process_mb": 420.2,
+   "rss_total_mb": 840.5,
+   "fps_per_camera_mean": 30.08,
+   "fps_per_camera_min": 30.07,
    "cpu_mean_percent": 100.0,
    "cpu_max_core_percent": 100.0,
    "cpu_per_core": [
@@ -297,11 +297,11 @@
   },
   {
    "cameras": 4,
-   "rss_per_process_mb": 372.4,
-   "rss_total_mb": 1489.6,
-   "fps_per_camera_mean": 19.54,
-   "fps_per_camera_min": 19.22,
-   "cpu_mean_percent": 100.0,
+   "rss_per_process_mb": 398.6,
+   "rss_total_mb": 1594.4,
+   "fps_per_camera_mean": 14.99,
+   "fps_per_camera_min": 14.55,
+   "cpu_mean_percent": 99.9,
    "cpu_max_core_percent": 100.0,
    "cpu_per_core": [
     100.0,
@@ -309,21 +309,21 @@
     100.0,
     100.0,
     99.8,
+    99.8,
     100.0,
     99.8,
     100.0,
-    100.0,
-    100.0
+    99.8
    ],
    "threads_per_camera": 2,
    "temperature_c": null
   },
   {
    "cameras": 8,
-   "rss_per_process_mb": 335.2,
-   "rss_total_mb": 2681.8,
-   "fps_per_camera_mean": 9.87,
-   "fps_per_camera_min": 9.81,
+   "rss_per_process_mb": 328.9,
+   "rss_total_mb": 2631.6,
+   "fps_per_camera_mean": 7.85,
+   "fps_per_camera_min": 7.81,
    "cpu_mean_percent": 100.0,
    "cpu_max_core_percent": 100.0,
    "cpu_per_core": [
@@ -347,39 +347,39 @@
    "locations": 1,
    "devices": 5,
    "tick_ms_p50": 1.23,
-   "tick_ms_p95": 1.28,
-   "per_location_ms": 1.228
+   "tick_ms_p95": 1.26,
+   "per_location_ms": 1.226
   },
   {
    "locations": 10,
    "devices": 50,
-   "tick_ms_p50": 12.21,
+   "tick_ms_p50": 12.23,
    "tick_ms_p95": 12.29,
-   "per_location_ms": 1.221
+   "per_location_ms": 1.223
   },
   {
    "locations": 50,
    "devices": 250,
-   "tick_ms_p50": 62.02,
-   "tick_ms_p95": 62.29,
-   "per_location_ms": 1.24
+   "tick_ms_p50": 62.21,
+   "tick_ms_p95": 62.36,
+   "per_location_ms": 1.244
   },
   {
    "locations": 100,
    "devices": 500,
-   "tick_ms_p50": 125.59,
-   "tick_ms_p95": 125.97,
-   "per_location_ms": 1.256
+   "tick_ms_p50": 126.26,
+   "tick_ms_p95": 126.57,
+   "per_location_ms": 1.263
   },
   {
    "locations": 200,
    "devices": 1000,
-   "tick_ms_p50": 258.27,
-   "tick_ms_p95": 271.1,
-   "per_location_ms": 1.291
+   "tick_ms_p50": 258.33,
+   "tick_ms_p95": 258.98,
+   "per_location_ms": 1.292
   }
  ],
  "max_cameras_at_5_fps": 8,
  "locations_beyond_update_sec": null,
- "process_rss_mb": 162.8
+ "process_rss_mb": 168.5
 }

@@ -316,6 +316,8 @@ def markdown_blocks(text: str, base: str) -> List[tuple]:
                 i += 1
             blocks.append(("table", rows[0], rows[1:], None))
             continue
+        elif line.startswith("$$") and line.endswith("$$") and len(line) > 4:
+            blocks.append(("math", line[2:-2].strip()))         # a displayed formula (LaTeX subset, texmath)
         elif line.startswith("> "):
             blocks.append(("formula", line[2:].replace("**", "")))
         elif re.match(r"^(\d+\.|-|\*) ", line) and not line.startswith("*Таблиця"):
@@ -324,12 +326,16 @@ def markdown_blocks(text: str, base: str) -> List[tuple]:
             while i < len(lines) and re.match(r"^(\d+\.|-|\*) ", lines[i]):
                 items.append(re.sub(r"^(\d+\.|-|\*) ", "", lines[i]).strip())
                 i += 1
+                while i < len(lines) and lines[i].startswith("  ") and lines[i].strip():   # wrapped item
+                    items[-1] += " " + lines[i].strip()
+                    i += 1
             blocks.append((kind, items))
             continue
         elif not line.startswith("*Таблиця"):
             paragraph = [line]
             while (
-                i + 1 < len(lines) and lines[i + 1].strip() and not re.match(r"^(#|!\[|\||> |\d+\. |- )", lines[i + 1])
+                i + 1 < len(lines) and lines[i + 1].strip()
+                and not re.match(r"^(#|!\[|\||> |\$\$|\d+\. |- )", lines[i + 1])
             ):
                 i += 1
                 paragraph.append(lines[i].strip())

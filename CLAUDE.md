@@ -367,7 +367,10 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   `ModeStore` (`mode_store.state_path` data/mode.json + `audit_path` data/mode_audit.jsonl, guarded), `start_mode` /
   `resolve` (main.py `--mode` → env `IOT_MODE` → saved → config; only main.py resolves, so tests never read the saved
   file). Orchestrator: `mode_control` event (dashboard) → `switch_mode` (save, audit, LLM worker start / stop,
-  `mode_changed` to every module; hfs subscribes explicitly). Agents host: `mode` callable (no rounds / events for
+  `mode_changed` to every module; hfs and audio subscribe explicitly). TOD-81: the mic controller picks the Whisper
+  backend per segment from its location's mode (`location_mode`): a location in autonomous mode is transcribed
+  locally even when another location is multiagent (`apply_mode` keeps the cloud backend then) or after a runtime
+  switch (`MicController.cloud_allowed`, `mode_changed` updates `config["mode"]` / `mode_locations`). Agents host: `mode` callable (no rounds / events for
   autonomous locations), `suspend()` (contributors stopped while no location is multiagent), `fallback_reasons`
   (validator off / unhealthy, `network_ok` False via `core/network.NetworkProbe` `agents.network_probe`,
   `agents.required` missing, agents starting) → `branch: fallback`, `mode_effective` autonomous; decisions carry
@@ -569,13 +572,21 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   old behaviour until the choice is confirmed), `modules/trust/health.ReadingHealth` in `DriverPoller` (driver-mode
   gas: sensor_error after `error_polls`, flat non-zero readings, spikes, noisy → `device_health`), malformed gas
   readings (`"abc"`, NaN) skipped instead of crashing the HFS (`gas_normalize._value`).
-- T6 report (TOD-78): `REPORT_uk.md` sections 1–7 follow the issue (set-up with platform + package versions and
-  data sizes, surfaces, data results + both approaches, configurations / failures + chosen policy, speech, performance,
-  conclusions with data / hardware limits) + appendix A (every result file of T1a–T5, `t6.inventory()` / `DESCRIBE`)
-  and B (every other figure). Every number names its source file; setting numbers (terms, windows, steps) come from
-  `t6.constants()` (configs + `runner.SUSTAIN` / `WARMUP`, `t3.FAULT_LEAD_S`), never typed. Ukrainian labels:
-  `STAGE_UK`, `GROUP_UK`, `SENSOR_UK`, `T4_UK`. The PDF turns `##` sections into numbered chapters. A new result file
-  needs a `DESCRIBE` entry (`tests/test_campaign.py` checks every file is linked and described).
+- T6 report (TOD-78, TOD-81): `REPORT_uk.md` + PDF + DOCX, sections 1–7 follow TOD-78 (set-up with platform +
+  package versions and data sizes, surfaces, data results + both approaches, configurations / failures + the way of
+  working without a sensor, speech, performance, conclusions with data / hardware limits), an appendix with the other
+  figures and «Список джерел». Written for readers who never saw the code: `t6.check_text` fails the build on stage
+  names (T1…), file names, «Джерело:», code identifiers / backticks, brands (Apple / macOS), Azure, «політика» (link
+  targets and `$…$` formulas excluded). Setting numbers come from `t6.constants()` (configs + `runner.SUSTAIN` /
+  `WARMUP`, `t3.FAULT_LEAD_S`), never typed. References: `t6.REFERENCES` (order = first citation, DOIs checked at
+  doi.org / Crossref / DataCite), `DATASET_REFS` → «[n]» in the data set table. Labels: `STAGE_UK`, `GROUP_UK`,
+  `SENSOR_UK`, `T4_UK`, `CHECK_UK` (self-diagnostic checks), `WAY_UK` (missing_policy values as «спосіб роботи без
+  сенсора»). Platform: a Pi by model / RAM / OS, any other computer as «настільний комп'ютер, N ядер, M ГБ RAM»
+  (`t6.platform`); the Pi run of the benchmark is still open. Formulas: LaTeX in `$…$` / a `$$…$$` line →
+  `tools/logic_docs/texmath.py` (subset: \frac, _ ^, \sum, Greek, \nabla, \text; multi-letter indices upright;
+  unsupported → `MathError`) → MathML in the HTML printed by Chrome, OMML (native Word equations) in the DOCX
+  (`render.py`; `build.markdown_blocks` also joins wrapped list items). No pandoc / LaTeX needed. T2 no longer draws
+  |∇R| maps (piecewise constant on these surfaces); gradients stay in the numbers. Axis labels use mathtext.
 - T2-fix (TOD-80): one name for the top-level approaches everywhere — `non_overestimating` «підхід без завищення
   небезпеки» (default) | `additive` «адитивний підхід»; describe them by what they do, never by who proposed them.
   `modules/hfs/v2/top.py` `LEGACY_TABLES` reads the old config value silently (the only allowed occurrence; checked by

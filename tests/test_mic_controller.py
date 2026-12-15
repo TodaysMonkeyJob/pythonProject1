@@ -289,3 +289,37 @@ def test_language_names_become_codes():
 
     assert language_code("english") == "en" and language_code("Ukrainian") == "uk"
     assert language_code("en") == "en" and language_code(None) is None
+
+
+def test_autonomous_location_never_uses_the_cloud(monkeypatch):
+    """TOD-81: the mic of a location in autonomous mode transcribes locally — also when another location is
+    multiagent (apply_mode leaves the cloud backend on then) and after a runtime switch (mode_changed)"""
+
+    import modules.audio.whisper_client as wc
+    from core.events import make_event
+
+    made = []
+    monkeypatch.setattr(wc, "create_transcriber", lambda config: made.append(
+        config["audio"]["mic"]["whisper_backend"]) or (lambda audio, rate: {"text": "", "language": None}))
+    cfg = {"mode": "autonomous", "mode_locations": {"lab": "multiagent"}, "identity": {"location_id": "hall"},
+           "audio": {"mic": {"whisper_backend": "azure", "transcript_log": False}}}
+    c = MicController(queue.Queue(), queue.Queue(), cfg, frame_source=ScriptedMic(), vad=lambda f: False,
+                      clock=Clock())
+    assert c.location_id == "hall" and not c.cloud_allowed()
+    c._get_transcriber()
+    assert made == ["local"]                                            # the autonomous hall: local only
+    c.location_id = "lab"
+    assert c.cloud_allowed() and c._backend() == "azure"                # a multiagent location keeps the config
+    c._get_transcriber()
+    assert made == ["local", "azure"]
+    switch = make_event("system", "mode_changed", {"mode": "autonomous", "locations": {}})
+    c.handle_control(switch.to_json())
+    assert not c.cloud_allowed() and c._backend() == "local"            # switched at runtime: next segment local
+    c._get_transcriber()
+    assert made == ["local", "azure"]                                   # the local one is reused
+
+
+def test_audio_module_receives_mode_changes():
+    from core.orchestrator import DEFAULT_MODULES
+
+    assert "mode_changed" in DEFAULT_MODULES["audio"][2]

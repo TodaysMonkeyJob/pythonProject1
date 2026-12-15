@@ -13,7 +13,8 @@ Per surface on a points × points grid: monotonicity (falls of the output while 
 level drops), sensitivity (|∇R| per unit of the normalised inputs), plateaus (|∇R| < ``PLATEAU`` over the area),
 agreement with the rule table (at the centre of every rule cell the output's dominant term is the cell's term) and
 a short plain-language conclusion. Figures (``tools/plotting.py``): smooth images of the 401 × 401 grid, one colour
-scale [0, 1] for every output surface, one scale for every gradient map; smoothing is only the drawing.
+scale [0, 1] for every output surface; smoothing is only the drawing. |∇R| is computed for the numbers
+(sensitivity, plateaus) but not drawn: on piecewise surfaces it is piecewise constant (TOD-81).
 """
 import argparse
 import os
@@ -32,6 +33,11 @@ from tools import plotting  # noqa: E402
 from tools.plot_surfaces_v2 import monotonicity, values_for  # noqa: E402
 from tools.top_compare import FIXED, tops  # noqa: E402
 
+# the inputs in the report's text: LaTeX math (``tools/logic_docs/texmath``) and plain words
+TEXT_UK = {"concentration": r"$C_g/C_g^{cr}$", "dynamics": r"$\Delta C_g/C_g^{cr}$",
+           "r_as_or_ir": r"$R_{AS}$ або $R_{IR}$", "r_pm25": r"$R_{PM2.5}$",
+           "share": r"частка неідентифікованих $N_{unk}/N$", "intensity": "інтенсивність руху",
+           "threat": "рівень загрози фрагмента", "loudness": "гучність над фоном (дБ)"}
 PLATEAU = 0.05            # |∇R| below this (R per whole input range) = the output does not react
 NAME_UK = {"non_overestimating": "підхід без завищення небезпеки", "additive": "адитивний підхід"}
 
@@ -104,21 +110,6 @@ def heat_3d(path: str, z: np.ndarray, xs, ys, xlabel: str, ylabel: str, title: s
     return path
 
 
-def gradient_map(path: str, g: np.ndarray, xs, ys, xlabel: str, ylabel: str, title: str, vmax: float) -> str:
-    """|∇R| drawn the same smooth way; ``vmax`` is shared by every gradient figure"""
-    fig, ax = plt.subplots(figsize=(6.2, 4.6))
-    image = plotting.heatmap(ax, g, (xs[0], xs[-1], ys[0], ys[-1]), plotting.GRADIENT_CMAP, (0.0, vmax),
-                             contours=None)
-    ax.set_xlabel(xlabel, fontsize=8)
-    ax.set_ylabel(ylabel, fontsize=8)
-    ax.set_title(title, fontsize=10)
-    plotting.colourbar(fig, image, ax, "|∇R| на весь діапазон входу")
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-    return path
-
-
 def conclusion(name: str, a: Dict[str, Any], agree: Optional[Dict[str, Any]], xlabel: str, ylabel: str) -> str:
     parts = [f"Вихід змінюється від {a['min']:.2f} до {a['max']:.2f}."]
     if a["falls_x"] + a["falls_y"] == 0:
@@ -128,7 +119,7 @@ def conclusion(name: str, a: Dict[str, Any], agree: Optional[Dict[str, Any]], xl
                      f"(найбільше падіння {a['max_fall']:.3f}); це наслідок дефазифікації центроїдом при min / max, "
                      "рівень при цьому " + ("не змінюється." if a["max_fall"] < 0.05 else "може змінитися."))
     parts.append(f"Найчутливіше місце — біля {xlabel} = {a['grad_max_at'][0]:g}, {ylabel} = {a['grad_max_at'][1]:g} "
-                 f"(|∇R| = {a['grad_max']:.1f}); плато, де вихід майже не реагує, займає "
+                 f"($|\\nabla R|$ = {a['grad_max']:.1f}); плато, де вихід майже не реагує, займає "
                  f"{100 * a['plateau_share']:.0f} % площі.")
     if agree is not None:
         if agree["agree"] == agree["cells"]:
@@ -139,10 +130,9 @@ def conclusion(name: str, a: Dict[str, Any], agree: Optional[Dict[str, Any]], xl
     return " ".join(parts)
 
 
-def lower_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str],
-                   gradients: List[tuple]) -> None:
+def lower_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str]) -> None:
     systems = load_all(V2)
-    cases = [("air_lower", None, "air_lower", "Повітря, нижній рівень R_g (AS, IR, PM2.5 — одна таблиця)"),
+    cases = [("air_lower", None, "air_lower", "Повітря, нижній рівень $R_g$ (AS, IR, PM2.5 — одна таблиця)"),
              ("r1", None, "r1", "Забруднення повітря R1"),
              ("video", "true", "video_activ_true", "Відео R2, ACTIV = так (людей очікують)"),
              ("video", "false", "video_activ_false", "Відео R2, ACTIV = ні (нікого не має бути)"),
@@ -163,15 +153,13 @@ def lower_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dic
         xl = plotting.AXIS_UK.get(table.cols, cols.label or table.cols)
         yl = plotting.AXIS_UK.get(table.rows, rws.label or table.rows)
         heat_3d(os.path.join(out, f"surface_{key}.png"), z, xs, ys, xl, yl, title, plotting.OUTPUT_UK[fis.output_name])
-        gradients.append((os.path.join(out, f"gradient_{key}.png"), g, xs, ys, xl, yl, f"Чутливість: {title}"))
         rows.append({"surface": key, "title_uk": title, **{k: v for k, v in a.items() if k != "grad_max_at"},
                      "grad_max_at": a["grad_max_at"], "cells": agree["cells"], "agree": agree["agree"],
                      "mismatches": agree["mismatches"]})
-        texts[key] = conclusion(key, a, agree, cols.label or table.cols, rws.label or table.rows)
+        texts[key] = conclusion(key, a, agree, TEXT_UK.get(table.cols, table.cols), TEXT_UK.get(table.rows, table.rows))
 
 
-def top_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str],
-                 gradients: List[tuple]) -> None:
+def top_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str]) -> None:
     t = tops(V2)
     xs = np.linspace(0, 1, points)
     xl, yl = plotting.AXIS_UK["r1"], plotting.AXIS_UK["r2"]
@@ -212,9 +200,6 @@ def top_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[
                          **{k: val for k, val in a.items() if k != "grad_max_at"}, "grad_max_at": a["grad_max_at"],
                          "cells": agree["cells"], "agree": agree["agree"], "mismatches": agree["mismatches"]})
             texts[key] = conclusion(key, a, agree, "R1", "R2")
-            if v in (0.0, 0.5, 1.0):
-                gradients.append((os.path.join(out, f"gradient_{key}.png"), g, xs, xs, xl, yl,
-                                  f"Чутливість R, R3 = {v:g}, {NAME_UK[name]}"))
     diff = {v: z_all["additive"][v] - z_all["non_overestimating"][v] for v in FIXED}
     fig, axes = plt.subplots(1, len(FIXED), figsize=(3.6 * len(FIXED) + 1.2, 3.6), squeeze=False, sharey=True)
     limit = max(0.05, max(float(np.abs(d).max()) for d in diff.values()))
@@ -264,18 +249,18 @@ def corridor_width(points: int, out: str, rows: List[Dict[str, Any]], texts: Dic
     for ax, (label, delta) in zip(axes[0], deltas.items(), strict=True):
         w = widths[label]
         image = plotting.heatmap(ax, w, (0, 1.2, -1, 1), limits=(0.0, top), contours=None)
-        ax.set_title(f"{label}: δ_x = {delta:.3f}", fontsize=10)
-        ax.set_xlabel("C / C_cr (PM2.5), частка критичної концентрації", fontsize=8)
+        ax.set_title(f"{label}: $\\delta_x$ = {delta:.3f}".replace(".", ","), fontsize=10)
+        ax.set_xlabel(r"$C\,/\,C^{cr}$ (PM2.5), частка критичної концентрації", fontsize=8)
         key = f"it2_width_{'raw' if 'сирі' in label else 'epa'}"
         rows.append({"surface": key, "title_uk": f"Ширина коридору типу 2, PM2.5, {label}", "delta_x": delta,
                      "min": round(float(w.min()), 4), "max": round(float(w.max()), 4),
                      "mean": round(float(w.mean()), 4), "zero_share": round(float((w < 1e-6).mean()), 4)})
         imax = np.unravel_index(int(np.argmax(w)), w.shape)
-        texts[key] = (f"З похибкою сенсора δ_x = {delta:.3f} (частка C_cr) коридор має ширину до {w.max():.2f} "
-                      f"(середня {w.mean():.3f}); найширший він біля C/C_cr = {xs[imax[1]]:.2f}, де вхід переходить "
-                      "між термами, і нульовий там, де вхід усередині плато одного терма.")
-    axes[0][0].set_ylabel("ΔC / C_cr за Δt, частка C_cr", fontsize=8)
-    plotting.colourbar(fig, image, axes[0].tolist(), "y_r − y_l, ширина коридору (шкала R)", shrink=0.9)
+        texts[key] = (f"З похибкою сенсора $\\delta_x$ = {delta:.3f} (частка $C^{{cr}}$) коридор має ширину до "
+                      f"{w.max():.2f} (середня {w.mean():.3f}); найширший він біля $C/C^{{cr}}$ = {xs[imax[1]]:.2f}, "
+                      "де вхід переходить між термами, і нульовий там, де вхід усередині плато одного терма.")
+    axes[0][0].set_ylabel(r"$\Delta C\,/\,C^{cr}$ за $\Delta t$, частка критичної", fontsize=8)
+    plotting.colourbar(fig, image, axes[0].tolist(), r"$y_r - y_l$, ширина коридору (шкала R)", shrink=0.9)
     fig.suptitle("Ширина коридору інтервального типу 2 для PM2.5 з виміряною похибкою сенсорів", fontsize=11)
     fig.savefig(os.path.join(out, "it2_width_pm25.png"), dpi=150, bbox_inches="tight")
     plt.close(fig)
@@ -289,22 +274,16 @@ def run(points: int = plotting.POINTS, seed: int = 42) -> Dict[str, Any]:
     record = run_record("T2", seed, points=points)
     rows: List[Dict[str, Any]] = []
     texts: Dict[str, str] = {}
-    gradients: List[tuple] = []
-    lower_surfaces(points, out, rows, texts, gradients)
-    top_surfaces(points, out, rows, texts, gradients)
+    lower_surfaces(points, out, rows, texts)
+    top_surfaces(points, out, rows, texts)
     corridor_width(points, out, rows, texts)
-    vmax = float(np.ceil(max(np.percentile(g[1], 99.5) for g in gradients)))      # one scale for every gradient map
-    for path, g, xs, ys, xl, yl, title in gradients:
-        gradient_map(path, g, xs, ys, xl, yl, title, vmax)
     write_csv(os.path.join(out, "surfaces.csv"), rows, record)
-    write_json(os.path.join(out, "analysis.json"), {"record": record, "gradient_scale": vmax, "surfaces": rows,
-                                                    "conclusions": texts})
+    write_json(os.path.join(out, "analysis.json"), {"record": record, "surfaces": rows, "conclusions": texts})
     lines = ["# T2 — поверхні «вхід → вихід»", "", f"Сітка {points} × {points}; seed {seed}, git "
              f"{record['git_commit']}, конфіг {record['config_hash']}. Плато: |∇R| < {PLATEAU} на весь діапазон "
              "входу. Усі поверхні виходу намальовано однією кольоровою шкалою viridis на [0, 1] з неперервною "
-             "легендою; пунктир — межі рівнів L/M/H/HH. Карти чутливості — одна шкала |∇R| від 0 до "
-             f"{vmax:g} (чорне — плато). Згладжування — лише при малюванні (білінійна інтерполяція зображення), "
-             "обчислені значення не змінено.", ""]
+             "легендою; пунктир — межі рівнів L/M/H/HH. Згладжування — лише при малюванні (білінійна інтерполяція "
+             "зображення), обчислені значення не змінено.", ""]
     for key, text in texts.items():
         lines += [f"**{key}.** {text}", ""]
     with open(os.path.join(out, "summary.md"), "w", encoding="utf-8") as f:

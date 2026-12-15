@@ -1,6 +1,8 @@
 """
-T6 (TOD-78) the test report: ``reports/tests/REPORT_uk.md`` (+ ``.pdf``) generated from the result files of T1a–T5
-(no number typed by hand; every table names its source file)::
+T6 (TOD-78, TOD-81) the test report: ``reports/tests/REPORT_uk.md`` (+ ``.pdf``, ``.docx``) generated from the
+result files of T1a–T5 (no number typed by hand). It is written for readers who never saw the code: no file names,
+stage names or code identifiers in the text (``check_text`` fails the build), formulas in LaTeX math (typeset by
+``tools/logic_docs/texmath``), numbered references with checked DOIs::
 
     python -m tests.campaign.t6 [--no-pdf]
 
@@ -21,6 +23,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from tests.campaign.common import CAMPAIGN, REPORTS, read_csv
 
 TEMPLATE = "report_uk.md.j2"
+TITLE = "Тестування автономної системи безпеки — звіт"
 REPORT = os.path.join(REPORTS, "REPORT_uk.md")
 LEVEL_UK = {"L": "L", "M": "M", "H": "H", "HH": "HH"}
 TABLE_UK = {"non_overestimating": "підхід без завищення небезпеки", "additive": "адитивний підхід"}
@@ -36,7 +39,7 @@ T4_UK = {"uk": "українська", "en": "англійська", "fleurs": "
          "civil": "цивільна небезпека", "crime": "злочин", "fire": "пожежа", "help": "заклик по допомогу",
          "medical": "медична допомога"}
 STAGE_UK = {
-    "gas: conversion to C / C_cr": "газ: перерахунок у C / C_cr",
+    "gas: conversion to C / C_cr": "газ: перерахунок у частку критичної концентрації",
     "gas: mixture index + dynamics (event intake)": "газ: індекс суміші й зміна (прийом події)",
     "gas: lower level + R1": "газ: нижній рівень і R1",
     "camera: R2": "камера: R2",
@@ -53,6 +56,105 @@ STAGE_UK = {
     "end to end: event → decision in the log (one process)": "наскрізно: подія → рішення в журналі (один процес)",
     "end to end: event → bus → decision process → log (two processes)":
         "наскрізно: подія → шина → процес рішень → журнал (два процеси)"}
+CHECK_UK = {"sensor_error": "помилка читання", "flat_readings": "завмерлі покази", "noisy": "шум",
+            "spikes": "стрибки", "out_of_range": "показ поза діапазоном", "no_frames": "немає кадрів",
+            "frozen_frame": "завмерлий кадр", "lens_covered": "закритий об'єктив", "camera_moved": "камеру зрушено",
+            "no_signal": "немає сигналу", "digital_silence": "цифрова тиша", "clipping": "перевантаження"}
+WAY_UK = {"absent_L": "вважати відсутній вхід низьким (L)", "two_input_table": "таблиця з двома входами",
+          "unknown_corridor": "коридор для несправного сенсора"}
+# TOD-81: numbered references in the order of first citation; every DOI checked at doi.org / Crossref / DataCite
+REFERENCES = (
+    ("vergara2012", "Vergara A., Vembu S., Ayhan T., Ryan M. A., Homer M. L., Huerta R. Chemical gas sensor drift "
+                    "compensation using classifier ensembles // Sensors and Actuators B: Chemical. 2012. Vol. "
+                    "166–167. P. 320–329. DOI: 10.1016/j.snb.2012.01.074."),
+    ("rodriguez2014", "Rodríguez-Luján I., Fonollosa J., Vergara A., Homer M., Huerta R. On the calibration of sensor"
+                      " arrays for pattern recognition using the minimal number of experiments // Chemometrics and "
+                      "Intelligent Laboratory Systems. 2014. Vol. 130. P. 123–134. DOI: "
+                      "10.1016/j.chemolab.2013.10.012."),
+    ("fonollosa2015", "Fonollosa J., Sheik S., Huerta R., Marco S. Reservoir computing compensates slow response of "
+                      "chemosensor arrays exposed to fast varying gas concentrations in continuous monitoring // "
+                      "Sensors and Actuators B: Chemical. 2015. Vol. 215. P. 618–629. DOI: 10.1016/j.snb.2015.03.028."),
+    ("fonollosa2014", "Fonollosa J., Rodríguez-Luján I., Trincavelli M., Vergara A., Huerta R. Chemical "
+                      "discrimination in turbulent gas mixtures with MOX sensors validated by gas chromatography-mass"
+                      " spectrometry // Sensors. 2014. Vol. 14, No. 10. P. 19336–19353. DOI: 10.3390/s141019336."),
+    ("devito2008", "De Vito S., Massera E., Piga M., Martinotto L., Di Francia G. On field calibration of an "
+                   "electronic nose for benzene estimation in an urban pollution monitoring scenario // Sensors and "
+                   "Actuators B: Chemical. 2008. Vol. 129, No. 2. P. 750–757. DOI: 10.1016/j.snb.2007.09.060."),
+    ("candanedo2016", "Candanedo L. M., Feldheim V. Accurate occupancy detection of an office room from light, "
+                      "temperature, humidity and CO2 measurements using statistical learning models // Energy and "
+                      "Buildings. 2016. Vol. 112. P. 28–39. DOI: 10.1016/j.enbuild.2015.11.071."),
+    ("vanpoppel2023", "Van Poppel M., Schneider P., Peters J., Yatkin S., Gerboles M., Matheeussen C., Bartonova A., "
+                      "Davila S., Signorini M., Vogt M., Dauge F., Skaar J., et al. SensEURCity: A multi-city air "
+                      "quality dataset collected for 2020/2021 using open low-cost sensor systems // Scientific Data."
+                      " 2023. Vol. 10. Art. 322. DOI: 10.1038/s41597-023-02135-w."),
+    ("senseurcity_data", "Yatkin S., Gerboles M., Van Poppel M., Schneider P., Peters J., Matheeussen C., Bartonova "
+                         "A., Davila S., et al. SensEURCity: A multi-city air quality dataset collected using "
+                         "networks of open low-cost sensor systems. Version 3.0.0. Zenodo, 2025. DOI: "
+                         "10.5281/zenodo.17858205."),
+    ("iscape_data", "González Ó., Barberán V., Camprodon G., Gharbia S., Pilla F., Ottosen T.-B., Kumar P., "
+                    "Kalaiarasan G., et al. iSCAPE Outdoor Sensor Deployment Data. Zenodo, 2019. DOI: "
+                    "10.5281/zenodo.3570700."),
+    ("camprodon2019", "Camprodon G., González Ó., Barberán V., Pérez M., Smári V., de Heras M. Á., Bizzotto A. Smart "
+                      "Citizen Kit and Station: An open environmental monitoring system for citizen participation and"
+                      " scientific experimentation // HardwareX. 2019. Vol. 6. Art. e00070. DOI: "
+                      "10.1016/j.ohx.2019.e00070."),
+    ("barkjohn2022", "Barkjohn K. K., Holder A. L., Frederick S. G., Clements A. L. Correction and accuracy of "
+                     "PurpleAir PM2.5 measurements for extreme wildfire smoke // Sensors. 2022. Vol. 22, No. 24. Art."
+                     " 9669. DOI: 10.3390/s22249669."),
+    ("epa_smoke_data", "U.S. EPA Office of Research and Development. Dataset: Correction and accuracy of PurpleAir "
+                       "PM2.5 measurements for extreme wildfire smoke. 2023. DOI: 10.23719/1528138."),
+    ("barkjohn2021", "Barkjohn K. K., Gantt B., Clements A. L. Development and application of a United States-wide "
+                     "correction for PM2.5 data collected with the PurpleAir sensor // Atmospheric Measurement "
+                     "Techniques. 2021. Vol. 14. P. 4617–4637. DOI: 10.5194/amt-14-4617-2021."),
+    ("epa_us_data", "U.S. EPA Office of Research and Development. Dataset: Development and application of a United "
+                    "States-wide correction for PM2.5 data collected with the PurpleAir sensor. 2021. DOI: "
+                    "10.23719/1522388."),
+    ("conneau2023", "Conneau A., Ma M., Khanuja S., Zhang Y., Axelrod V., Dalmia S., Riesa J., Rivera C., Bapna A. "
+                    "FLEURS: Few-shot learning evaluation of universal representations of speech // 2022 IEEE Spoken "
+                    "Language Technology Workshop (SLT). 2023. P. 798–805. DOI: 10.1109/SLT54892.2023.10023141."),
+    ("radford2023", "Radford A., Kim J. W., Xu T., Brockman G., McLeavey C., Sutskever I. Robust speech recognition "
+                    "via large-scale weak supervision // Proceedings of the 40th International Conference on Machine "
+                    "Learning. PMLR, 2023. Vol. 202. P. 28492–28518. DOI: 10.48550/arXiv.2212.04356."),
+)
+DATASET_REFS = {"uci_drift": ("vergara2012", "rodriguez2014"), "uci_dynamic": ("fonollosa2015",),
+                "uci_turbulent": ("fonollosa2014",), "uci_air_quality": ("devito2008",),
+                "uci_occupancy": ("candanedo2016",), "senseurcity": ("vanpoppel2023", "senseurcity_data"),
+                "iscape": ("iscape_data", "camprodon2019"), "epa_smoke": ("barkjohn2022", "epa_smoke_data"),
+                "epa_collocation": ("barkjohn2021", "epa_us_data")}
+# TOD-81: the report is for readers who never saw the code — the build fails on any of these in its text
+FORBIDDEN = ((r"\bT[0-9]", "назва етапу"), (r"\.(csv|json|ya?ml|md|py|pt|gz)\b", "назва файлу"),
+             (r"Джерело:", "рядок «Джерело»"), (r"Apple|macOS|Darwin", "марка комп'ютера"), (r"Azure", "хмара"),
+             (r"[Пп]олітик", "слово «політика»"), (r"`", "код"), (r"\b[a-z]+_[a-z_]+\b", "ідентифікатор коду"),
+             (r"Hierarchical|FuzzySystem|SUSTAIN|WARMUP", "назва з коду"))
+
+
+def cite(keys) -> str:
+    """:return: «[1, 2]» for reference keys"""
+    order = [k for k, _ in REFERENCES]
+    return "[" + ", ".join(str(order.index(k) + 1) for k in keys) + "]"
+
+
+def check_text(text: str) -> List[str]:
+    """:return: problems of the report's text for a reader without the code (link targets are not text)"""
+    visible = re.sub(r"\]\([^)]*\)", "]", text)
+    visible = re.sub(r"\$\$.*?\$\$", "", visible, flags=re.S)    # formulas: letters and indices, not code
+    visible = re.sub(r"\$[^$]*\$", "", visible)
+    problems = []
+    for pattern, what in FORBIDDEN:
+        for m in re.finditer(pattern, visible):
+            line = visible[:m.start()].count("\n") + 1
+            problems.append(f"line {line}: {what}: {visible[max(0, m.start() - 30):m.end() + 30]!r}")
+    return problems
+
+
+def platform(machine: Dict[str, Any]) -> str:
+    """The test computer in words: a Raspberry Pi by its model, RAM and OS; any other computer without a brand"""
+    cpu = str(machine.get("cpu", ""))
+    if "raspberry" in cpu.lower() or "raspberry" in str(machine.get("model", "")).lower():
+        return f"{machine.get('model') or cpu}, {num(machine.get('ram_gb'), 1)} ГБ RAM, {machine.get('os')}"
+    return f"настільний комп'ютер, {machine.get('cores')} ядер, {num(machine.get('ram_gb'), 0)} ГБ RAM"
+
+
 # every result file of T1a–T5: (pattern, what it holds) — the report's appendix lists them all
 DESCRIBE = (
     (r"datasets\.md", "публічні набори даних: сенсори, ліцензії, статті для цитування"),
@@ -76,7 +178,6 @@ DESCRIBE = (
     (r"analysis\.json", "показники поверхонь і висновки до них"),
     (r"surface_top_([\w.]+)_3d\.png", "верхній рівень, тривимірні поверхні"),
     (r"surface_([\w.]+)\.png", "поверхня «вхід → вихід»"),
-    (r"gradient_([\w.]+)\.png", "карта чутливості |∇R|"),
     (r"top_difference\.png", "різниця двох підходів верхнього рівня"),
     (r"it2_width_pm25\.png", "ширина коридору типу 2 для PM2.5"),
     (r"configurations\.csv", "конфігурації сенсорів: точність і помилки"),
@@ -166,9 +267,6 @@ SET_UK = {"clean": "чисті сценарії", "semi": "напівсинте�
 def caption(task: str, name: str) -> str:
     """Ukrainian caption of a figure of the appendix, from the result files' own titles"""
     stem = name[:-4] if name.endswith(".png") else name
-    titles = {r["surface"]: r["title_uk"] for r in (_json("T2", "analysis.json") or {}).get("surfaces", [])}
-    if stem.startswith("gradient_"):
-        return f"Карта чутливості |∇R|: {uk(titles.get(stem[len('gradient_'):], stem))}"
     if stem.startswith("confusion_") and stem.endswith("_sustained"):
         kind = SET_UK.get(stem[len("confusion_"):-len("_sustained")], stem)
         return f"Стійкий рівень, {kind}: очікуваний рівень проти рівня системи"
@@ -239,7 +337,9 @@ def context() -> Dict[str, Any]:
             "datasets_md": _read(os.path.join(REPORTS, "T1a", "datasets.md")),
             "two_input_md": _read(os.path.join(REPORTS, "T3", "two_input_tables.md")),
             "TABLE_UK": TABLE_UK, "SENSOR_UK": SENSOR_UK, "GROUP_UK": GROUP_UK, "STAGE_UK": STAGE_UK,
-            "files": inventory(), "versions": versions(), "c": constants(),
+            "files": inventory(), "versions": versions(), "c": constants(), "CHECK_UK": CHECK_UK, "WAY_UK": WAY_UK,
+            "references": [text for _, text in REFERENCES], "DATASET_REFS": DATASET_REFS, "cite": cite,
+            "platform": platform(((_json("T5") or {}).get("record") or {}).get("machine") or {}),
             "records": {t: ((_json(t) or _json(t, "analysis.json") or {}).get("record") or _record_of(t))
                         for t in TASKS}}
 
@@ -277,6 +377,7 @@ def t4_uk(text: str) -> str:
 def stage_uk(name: str) -> str:
     if name in STAGE_UK:
         return STAGE_UK[name]
+    name = re.sub(r"\s*\S+\.pt,", "", name)                     # no model file names in the report
     for en, ua in (("top level: R (", "верхній рівень: R ("), ("camera: person detection", "камера: пошук людей"),
                    ("microphone: VAD per fragment", "мікрофон: VAD на фрагмент"),
                    ("microphone: Whisper", "мікрофон: Whisper")):
@@ -351,16 +452,18 @@ def render() -> str:
     env = Environment(loader=FileSystemLoader(CAMPAIGN), undefined=StrictUndefined, trim_blocks=True,
                       lstrip_blocks=True, keep_trailing_newline=True)
     env.filters.update(num=num, pct=pct, uk=uk, group_uk=group_uk, t4_uk=t4_uk, stage_uk=stage_uk,
+                       first_upper=lambda x: str(x)[:1].upper() + str(x)[1:],
                        sensor_uk=lambda x: SENSOR_UK.get(x, x))
     text = env.get_template(TEMPLATE).render(**full_context())
+    problems = check_text(text)
+    if problems:                                   # TOD-81: a report a reader without the code can follow
+        raise ValueError("the report's text has internal names:\n" + "\n".join(problems[:20]))
     with open(REPORT, "w", encoding="utf-8") as f:
         f.write(text)
     return REPORT
 
 
-def export_pdf(path: str = REPORT) -> str:
-    """REPORT_uk.md → .pdf (headless Chrome, ``tools/logic_docs/render.py``); '' without Chrome"""
-    from tools.logic_docs import render as r
+def _blocks(path: str):
     from tools.logic_docs.build import markdown_blocks
 
     with open(path, encoding="utf-8") as f:
@@ -370,9 +473,16 @@ def export_pdf(path: str = REPORT) -> str:
         if block[0] == "h1":
             block = ("p", f"**{block[1]}**")                       # the report's title: not a numbered section
         elif block[0] == "h2":
-            block = ("h3", block[1]) if block[1].startswith("Додаток") else ("h1", block[1])
+            block = ("h3", block[1]) if block[1].startswith(("Додаток", "Список")) else ("h1", block[1])
         blocks.append(block)
-    page = r.to_html(blocks, "Тестування автономної системи — звіт")
+    return blocks
+
+
+def export_pdf(path: str = REPORT) -> str:
+    """REPORT_uk.md → .pdf (headless Chrome, formulas as MathML); '' without Chrome"""
+    from tools.logic_docs import render as r
+
+    page = r.to_html(_blocks(path), TITLE)
     page = page.replace("page-break-before: always;", "page-break-before: auto;", 1)
     page = page.replace("figure img { max-width: 100%; }", "figure img { max-width: 82%; }", 1)
     html_path = os.path.splitext(path)[0] + ".html"
@@ -384,9 +494,16 @@ def export_pdf(path: str = REPORT) -> str:
     return pdf if ok else ""
 
 
+def export_docx(path: str = REPORT) -> str:
+    """REPORT_uk.md → .docx (formulas as native Word equations)"""
+    from tools.logic_docs import render as r
+
+    return r.to_docx(_blocks(path), os.path.splitext(path)[0] + ".docx", TITLE)
+
+
 def run(pdf: bool = True) -> Dict[str, str]:
     md = render()
-    return {"md": md, "pdf": export_pdf(md) if pdf else ""}
+    return {"md": md, "pdf": export_pdf(md) if pdf else "", "docx": export_docx(md) if pdf else ""}
 
 
 def main(argv=None) -> int:
@@ -394,7 +511,7 @@ def main(argv=None) -> int:
     ap.add_argument("--no-pdf", action="store_true")
     args = ap.parse_args(argv)
     out = run(not args.no_pdf)
-    print(out["md"], out["pdf"] or "(PDF not exported: headless Chrome not found)")
+    print(out["md"], out["pdf"] or "(PDF not exported: headless Chrome not found)", out["docx"])
     return 0
 
 

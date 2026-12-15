@@ -3,11 +3,11 @@ Document model → HTML (printed to PDF by headless Chrome) and DOCX (Office Ope
 
 A document is a list of blocks (tuples):
 
-* ``("h1" | "h2" | "h3", text)``, ``("p", text)``, ``("note", text)``, ``("formula", text)``,
+* ``("h1" | "h2" | "h3", text)``, ``("p", text)``, ``("note", text)``, ``("formula", text)``, ``("math", latex)``,
   ``("ul", [text, …])``, ``("ol", [text, …])``, ``("table", header, rows, widths_or_None)``,
   ``("img", path, caption, width_cm)``, ``("pagebreak",)``, ``("toc",)``.
 
-Inline markup in text: ``**bold**`` and ``` `code` ```.
+Inline markup in text: ``**bold**``, ``` `code` ``` and ``$latex$`` math (``texmath``: MathML / Word equations).
 """
 import base64
 import html
@@ -17,6 +17,8 @@ import shutil
 import subprocess
 import zipfile
 from typing import Any, List, Sequence, Tuple
+
+from tools.logic_docs.texmath import INLINE, to_mathml, to_omml
 
 Block = Tuple[Any, ...]
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -46,13 +48,22 @@ figcaption { font-size: 9pt; color: #555; margin-top: 3px; }
 .title p { text-align: center; font-size: 12pt; color: #444; }
 .toc li { margin: 2px 0; }
 .pb { page-break-after: always; }
+.math { text-align: center; margin: 8px 0; font-size: 12pt; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", serif; }
 """
 
 
 def inline_html(text: str) -> str:
-    out = html.escape(text)
-    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
-    return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", out)
+    parts = INLINE.split(text)
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2:
+            out.append(to_mathml(part))
+            continue
+        piece = html.escape(part)
+        piece = re.sub(r"`([^`]+)`", r"<code>\1</code>", piece)
+        out.append(re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", piece))
+    return "".join(out)
 
 
 def to_html(blocks: Sequence[Block], title: str, embed: bool = True) -> str:
@@ -95,6 +106,8 @@ def to_html(blocks: Sequence[Block], title: str, embed: bool = True) -> str:
             parts.append(f"<div class='note'>{inline_html(block[1])}</div>")
         elif kind == "formula":
             parts.append(f"<div class='formula'>{html.escape(block[1])}</div>")
+        elif kind == "math":
+            parts.append(f"<div class='math'>{to_mathml(block[1], display=True)}</div>")
         elif kind in ("ul", "ol"):
             parts.append(f"<{kind}>" + "".join(f"<li>{inline_html(i)}</li>" for i in block[1]) + f"</{kind}>")
         elif kind == "table":
@@ -136,10 +149,13 @@ def _x(text: str) -> str:
 
 
 def _runs(text: str, mono: bool = False, size: int = 0) -> str:
-    """``**bold**`` / ``` `code` ``` → runs"""
+    """``**bold**`` / ``` `code` ``` / ``$math$`` → runs (math as a Word equation)"""
     out = []
-    for token in re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text):
+    for token in re.split(r"(\$[^$]+\$|\*\*[^*]+\*\*|`[^`]+`)", text):
         if not token:
+            continue
+        if token.startswith("$") and token.endswith("$") and len(token) > 2:
+            out.append(to_omml(token[1:-1]))
             continue
         props = []
         if token.startswith("**"):
@@ -241,6 +257,9 @@ def to_docx(blocks: Sequence[Block], path: str, title: str) -> str:
             body.append(_p(block[1], "Note"))
         elif kind == "formula":
             body.append(_p(block[1], "Formula", mono=True))
+        elif kind == "math":
+            body.append(f'<w:p><w:pPr><w:jc w:val="center"/></w:pPr><m:oMathPara>{to_omml(block[1])}'
+                        f'</m:oMathPara></w:p>')
         elif kind in ("ul", "ol"):
             for i, item in enumerate(block[1], 1):
                 body.append(_p(f"{'•' if kind == 'ul' else f'{i}.'}\t{item}", "ListParagraph"))
@@ -257,7 +276,8 @@ def to_docx(blocks: Sequence[Block], path: str, title: str) -> str:
           'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
           'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
           'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
-          'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"')
+          'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" '
+          'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"')
     sect = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="907" w:bottom="1020" '
             'w:left="907" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr>')
     document = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {ns}><w:body>'
