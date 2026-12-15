@@ -119,10 +119,10 @@ def test_propose_approve_and_rollback_keep_a_changelog(tmp_path, toy_dataset):
     report = store.propose(str(candidate), toy_dataset, llm=sim_llm())
     assert report["passed"], report.get("gate", {}).get("reasons")
     with pytest.raises(SystemExit, match="--by"):
-        store.approve(report["proposal"], "", "supervisor", "ok")
-    entry = store.approve(report["proposal"], "Supervisor", "supervisor", "weaker daytime strangers")
+        store.approve(report["proposal"], "", "reviewer", "ok")
+    entry = store.approve(report["proposal"], "Reviewer", "reviewer", "weaker daytime strangers")
     new = store.current()
-    assert entry["from"] == base and entry["to"] == new != base and entry["role"] == "supervisor"
+    assert entry["from"] == base and entry["to"] == new != base and entry["role"] == "reviewer"
     assert (tmp_path / "rules" / "versions" / f"{new}.yaml").is_file()
     back = store.rollback(base[:12], "Owner", "security_owner", "back to the baseline")
     assert store.current() == base and back["from"] == new
@@ -134,7 +134,7 @@ def test_propose_approve_and_rollback_keep_a_changelog(tmp_path, toy_dataset):
     rejected = store.propose(str(broken), toy_dataset, llm=sim_llm())
     assert not rejected["passed"] and rejected["checks"]["errors"] and "gate" not in rejected
     with pytest.raises(SystemExit, match="cannot be approved"):
-        store.approve(rejected["proposal"], "Supervisor", "supervisor", "no")
+        store.approve(rejected["proposal"], "Reviewer", "reviewer", "no")
 
 
 # --- monitoring and version in decisions --------------------------------------------------------------------------

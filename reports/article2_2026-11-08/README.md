@@ -2,7 +2,7 @@
 
 `python -m experiments.agents.run --seed 42` at commit `589eb46`: 60 scenarios (50 of Article 1 + 10 multi-agent), each replayed through the real HFS and the agents host with the shipped agents.
 
-**Labels: draft — author's expert labels, to be confirmed by the supervisor.** Agent weights = measured accuracy (Wilson lower bound): audio 0.5353, video 0.8457.
+**Labels: draft — author's expert labels, to be confirmed by a domain expert.** Agent weights = measured accuracy (Wilson lower bound): audio 0.5353, video 0.8457.
 
 ## Results
 

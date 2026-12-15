@@ -19,7 +19,7 @@ from tests.campaign.common import CAMPAIGN, REPORTS, read_csv
 TEMPLATE = "report_uk.md.j2"
 REPORT = os.path.join(REPORTS, "REPORT_uk.md")
 LEVEL_UK = {"L": "L", "M": "M", "H": "H", "HH": "HH"}
-TABLE_UK = {"supervisor": "керівника", "additive": "суми рівнів"}
+TABLE_UK = {"non_overestimating": "підхід без завищення небезпеки", "additive": "адитивний підхід"}
 
 
 def _json(task: str, name: str = "summary.json") -> Optional[Dict[str, Any]]:
@@ -92,23 +92,24 @@ def derived(ctx: Dict[str, Any]) -> Dict[str, Any]:
 
     out: Dict[str, Any] = {}
     clean = _csv("T1", "results_clean.csv")
-    out["clean_l_to_m"] = sum(r["expected"] == "L" and r["supervisor_max"] == "M" for r in clean)
+    out["clean_l_to_m"] = sum(r["expected"] == "L" and r["non_overestimating_max"] == "M" for r in clean)
     out["clean_l"] = sum(r["expected"] == "L" for r in clean)
-    out["clean_l_sustained_ok"] = sum(r["expected"] == "L" and r["supervisor_sustained"] == "L" for r in clean)
-    out["clean_changes_median"] = _median([float(r["supervisor_changes"]) for r in clean if r["expected"] == "L"])
+    out["clean_l_sustained_ok"] = sum(r["expected"] == "L" and r["non_overestimating_sustained"] == "L" for r in clean)
+    out["clean_changes_median"] = _median([float(r["non_overestimating_changes"]) for r in clean
+                                           if r["expected"] == "L"])
     semi = _csv("T1", "results_semi.csv")
     graphene = [r for r in semi if r["group"] == "graphene"]
     out["graphene_clean"] = sum(r["expected"] == "L" for r in graphene)
-    out["graphene_false"] = sum(r["expected"] == "L" and r["supervisor_max"] in ("H", "HH") for r in graphene)
+    out["graphene_false"] = sum(r["expected"] == "L" and r["non_overestimating_max"] in ("H", "HH") for r in graphene)
     public = _csv("T1", "results_public.csv")
-    out["public_l_to_m"] = sum(r["expected"] == "L" and r["supervisor_max"] == "M" for r in public)
+    out["public_l_to_m"] = sum(r["expected"] == "L" and r["non_overestimating_max"] == "M" for r in public)
     out["public_l"] = sum(r["expected"] == "L" for r in public)
     with open(os.path.join(CAMPAIGN, "public_data", "datasets.yaml"), encoding="utf-8") as f:
         registry = yaml.safe_load(f)["datasets"]
     counts = {r["dataset"]: r for r in ctx["t1a_counts"]}
     out["datasets"] = [{"id": k, **v, **{f"c_{a}": b for a, b in counts.get(k, {}).items()}}
                        for k, v in registry.items()]
-    failures = [r for r in ctx["t3_failures"] if r["variant"] == "supervisor/unknown_corridor"]
+    failures = [r for r in ctx["t3_failures"] if r["variant"] == "non_overestimating/unknown_corridor"]
     out["silent_types"] = [f"{r['sensor']}: {r['fault_uk']}" for r in failures if r["silent"] == r["runs"]]
     out["corridor_flagged"] = sum(int(r["missed_but_flagged"]) for r in failures)
     out["corridor_missed"] = sum(int(r["missed_threats"]) for r in failures)

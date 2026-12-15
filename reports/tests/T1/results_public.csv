@@ -1,5 +1,5 @@
-# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
-id,set,group,expected,event_start_s,description_uk,supervisor_max,supervisor_sustained,supervisor_final,supervisor_peak_r,supervisor_delay_s,supervisor_changes,additive_max,additive_sustained,additive_final,additive_peak_r,additive_delay_s,additive_changes
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
+id,set,group,expected,event_start_s,description_uk,non_overestimating_max,non_overestimating_sustained,non_overestimating_final,non_overestimating_peak_r,non_overestimating_delay_s,non_overestimating_changes,additive_max,additive_sustained,additive_final,additive_peak_r,additive_delay_s,additive_changes
 p_airq_00,public,uci_air_quality,L,,"Міська вулиця 2004-03-13 06:00: CO 1.2–4.1 мг/м³, NO₂ 161 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
 p_airq_01,public,uci_air_quality,L,,"Міська вулиця 2004-03-22 06:00: CO 0.6–3.7 мг/м³, NO₂ 116 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0
 p_airq_02,public,uci_air_quality,L,,"Міська вулиця 2004-04-06 09:00: CO 1.6–4.4 мг/м³, NO₂ 131 мкг/м³",L,L,L,0.1107,,0,L,L,L,0.1107,,0

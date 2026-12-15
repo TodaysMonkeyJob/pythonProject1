@@ -27,7 +27,7 @@ def reading(scenarios: List[Dict[str, Any]], results: Dict[str, Any], summary: D
 
     lines = ["", "### Reading the results", "",
              "* **Agreement is high by construction.** The labels and the rule tables come from the same "
-             "requirements (the supervisor's examples), so the deployed system agrees with "
+             "requirements (the requirement examples), so the deployed system agrees with "
              f"{summary[main]['accuracy']:.0%} of them; the disagreements are the informative part — e.g. a visitor "
              "with a known person (1 of 2 unknown = 0.5) lies between the terms part and most and reads medium. The "
              "labels need an independent expert pass."]

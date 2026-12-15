@@ -13,7 +13,7 @@ T1 (TOD-73) semi-synthetic data set: recorded data combined with generated parts
 
 Expected level = ``oracle.expected`` (requirements, no fuzzy inference); for the graphene group the data set's own
 label (a gas at a concentration of the data set is ≥ its C_cr → HH; clean air → L, combined with the other
-subsystems by the supervisor's table).
+subsystems by the non-overestimating approach).
 """
 import argparse
 import glob

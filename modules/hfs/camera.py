@@ -1,7 +1,7 @@
 """
 Camera subsystem (A1 / TOD-41, A3 / TOD-43) → risk 2. Rule base ``config/fuzzy/camera.yaml``.
 
-Inputs (supervisor, slides 9–11: no people count, no action classes — both are scene-specific or too unreliable):
+Inputs (requirements, slides 9–11: no people count, no action classes — both are scene-specific or too unreliable):
 
 * ``unknown_share`` = N_unknown / (N_unknown + N_known) over the persons in view of the location's cameras (0 when
   nobody is there): 1 known + 1 unknown = 0.5. A person whose face gives no decision for ``unidentified_after_sec``

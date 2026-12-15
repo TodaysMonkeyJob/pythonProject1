@@ -8,7 +8,7 @@ import pytest
 
 from core.events import make_event
 from modules.hfs.v2.hierarchy import Hierarchy
-from modules.hfs.v2.top import CELL_RULES, TopLevelV2, supervisor_cell
+from modules.hfs.v2.top import CELL_RULES, TopLevelV2, non_overestimating_cell
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V2 = os.path.join(REPO, "config", "fuzzy", "v2")
@@ -25,7 +25,7 @@ def nodes(*terms):
             for k, t in zip(("r1", "r2", "r3"), terms, strict=True)}
 
 
-# the supervisor's slices (TOD-69, read by colour): rows R2 = HH, H, M, L top to bottom; columns R1 = L, M, H, HH
+# the marked slices (TOD-69, read by colour): rows R2 = HH, H, M, L top to bottom; columns R1 = L, M, H, HH
 SLICES = {
     "L": ["HH HH HH HH", "H H HH HH", "M M H HH", "L M H HH"],
     "M": ["HH HH HH HH", "H H HH HH", "M H H HH", "M M H HH"],
@@ -36,23 +36,23 @@ SLICES = {
 
 def test_one_system_with_three_inputs_and_64_rules():
     t = top()
-    assert t.table_name == "supervisor"                                          # the default of top.yaml
+    assert t.table_name == "non_overestimating"                                          # the default of top.yaml
     assert set(t.fis.inputs) == {"r1", "r2", "r3"} and t.rules_count() == 64
-    rule = t.fis.rules("supervisor")[0]["text"]
+    rule = t.fis.rules("non_overestimating")[0]["text"]
     assert rule.startswith("IF r1 IS L AND r2 IS L AND r3 IS L THEN r IS")
     with pytest.raises(ValueError):
         top(top_table="conservative")
 
 
-def test_supervisor_table_matches_the_slices_and_the_rule():
-    t = top(top_table="supervisor")
+def test_non_overestimating_table_matches_the_slices_and_the_rule():
+    t = top(top_table="non_overestimating")
     for r3, rows in SLICES.items():
         for r2, row in zip(reversed(LEVELS), rows, strict=True):
             for r1, expected in zip(LEVELS, row.split(), strict=True):
-                assert t.cell(r1, r2, r3) == expected == supervisor_cell(r1, r2, r3), (r1, r2, r3)
+                assert t.cell(r1, r2, r3) == expected == non_overestimating_cell(r1, r2, r3), (r1, r2, r3)
 
 
-@pytest.mark.parametrize("table", ["supervisor", "additive"])
+@pytest.mark.parametrize("table", ["non_overestimating", "additive"])
 def test_tables_are_symmetric_and_follow_their_rule(table):
     t = top(top_table=table)
     rule = CELL_RULES[table]
@@ -71,8 +71,8 @@ def test_firing_strength_is_the_min_of_three_conditions():
     assert len(out["fired"]) == 8                                                 # 2 × 2 × 2 terms overlap
 
 
-def test_the_supervisor_table_is_milder_than_the_additive():
-    sup, add = top(top_table="supervisor"), top(top_table="additive")
+def test_the_non_overestimating_table_is_milder_than_the_additive():
+    sup, add = top(top_table="non_overestimating"), top(top_table="additive")
     assert sup.cell("M", "M", "L") == "M" and add.cell("M", "M", "L") == "H"
     assert sup.cell("H", "M", "L") == "H" and add.cell("H", "M", "L") == "HH"
     assert sup.cell("M", "M", "M") == "H" and add.cell("M", "M", "M") == "HH"
@@ -221,9 +221,10 @@ def test_top_compare_pack(tmp_path):
     from tools.top_compare import main
 
     assert main(["--out", str(tmp_path), "--points", "11", "--grid3", "6", "--no-scenarios"]) == 0
-    for name in ("README.md", "summary.json", "surface_supervisor_r1_r2.png", "surface_additive_r1_r2.png",
-                 "difference_r1_r2.png", "cube_supervisor.png", "slices_additive.png"):
+    for name in ("README.md", "summary.json", "surface_non_overestimating_r1_r2.png", "surface_additive_r1_r2.png",
+                 "difference_r1_r2.png", "cube_non_overestimating.png", "slices_additive.png"):
         assert (tmp_path / name).is_file(), name
     summary = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
-    assert summary["differ"] == 13 and summary["symmetry"] == {"supervisor": 0.0, "additive": 0.0}
-    assert summary["difference"]["min"] >= 0 and summary["table_monotonic"] == {"supervisor": True, "additive": True}
+    assert summary["differ"] == 13 and summary["symmetry"] == {"non_overestimating": 0.0, "additive": 0.0}
+    assert summary["difference"]["min"] >= 0
+    assert summary["table_monotonic"] == {"non_overestimating": True, "additive": True}

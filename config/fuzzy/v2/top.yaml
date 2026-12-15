@@ -2,22 +2,22 @@
 # 64 rules "IF R1 IS A AND R2 IS B AND R3 IS C THEN R IS D" (firing strength = min of the three memberships, Mamdani
 # min / max, centroid). The gas safety invariant (C_crit / LEL → HH) is applied after it (modules/hfs/v2/top.py).
 #
-# supervisor (default): the supervisor's marked slices of the threat cube (review of the Part 1 document, read by
-#   colour): R = the highest of R1, R2, R3; two or more inputs at H or above → HH; all three M → H; any HH → HH.
+# non_overestimating (default, «підхід без завищення небезпеки»): R = the highest of R1, R2, R3; two or more inputs
+#   at H or above → HH; all three M → H; any HH → HH (the marked slices of the threat cube in the Part 1 review).
 #   Symmetric in R1, R2, R3 (tests/test_v2_top.py checks every cell against the rule and the slices).
-# additive (alternative, for comparison): R = the sum of the levels L 0, M 1, H 2, HH 3, capped at HH.
+# additive (alternative, «адитивний підхід», for comparison): R = the sum of the levels L 0, M 1, H 2, HH 3, capped at HH.
 # Both tables are written out cell by cell (rows R2, columns R1, one block per term of R3).
 name: top
 description: "Загальна загроза R: одна система з трьома входами R1, R2, R3, 64 правила"
-top_table: supervisor       # supervisor | additive
+top_table: non_overestimating   # non_overestimating | additive
 missing_policy:             # TOD-72 (T3): how R reads a subsystem without data (modules/hfs/v2/top.py)
-  not_installed: absent_L   # the location has no such sensor: absent_L (input = L; with the supervisor's table R = the
+  not_installed: absent_L   # the location has no such sensor: absent_L (input = L; with the non-overestimating approach R = the
                             # higher of the other two, ≥ 2 at H+ → HH) | two_input_table (the same values, the slice at
                             # L written out per configuration — reports/tests/T3/two_input_tables.md)
   failed: absent_L          # the sensor exists but gives no usable data: absent_L | unknown_corridor (the input is
                             # unknown in [L, HH]: corridor [R_min, R_max], the decision uses R_min, a sensor fault is
-                            # flagged). The T3 comparison recommends unknown_corridor; kept absent_L until the
-                            # supervisor confirms the choice for the article
+                            # flagged). The T3 comparison recommends unknown_corridor; kept absent_L until
+                            # the choice is confirmed for the article
 inputs:
   - {name: r1, terms: risk, label: "R1 — повітря"}
   - {name: r2, terms: risk, label: "R2 — відео"}
@@ -27,7 +27,7 @@ switch:
   var: top_table
   alternatives: true        # a setting, not a rule condition: the rule base is the active table (64 rules)
   tables:
-    supervisor:
+    non_overestimating:
       rows: r2
       cols: r1
       layers: r3

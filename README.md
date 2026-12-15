@@ -16,7 +16,7 @@ python -m pytest && ruff check core modules tests tools experiments agents dashb
 python -m tools.make_docs_figures --pdf # figures + PDF of the short documentation (docs/system_part1_uk.md)
 python -m tools.make_rules_page         # every rule table on one page → docs/rules.html (dashboard: /rules)
 python -m tools.v2_report               # rule printouts, surfaces, golden examples, metrics → reports/v2/
-python -m tools.top_compare             # supervisor vs additive top table: surfaces, differences, scenarios
+python -m tools.top_compare             # non-overestimating vs additive top level: surfaces, differences, scenarios
 python -m experiments.hfs.run --seed 42 # Article 1 scenarios → reports/article1_<date>/
 python -m experiments.agents.run --seed 42   # Article 2 comparison → reports/article2_<date>/
 ```
@@ -58,14 +58,14 @@ flowchart BT
 * Sound: the threat of a speech fragment t = Σ danger degree / number of words, from a graded UK + EN lexicon of
   threats to life (`data/lexicon`, sources in `docs/lexicon_sources.md`); some words count only when shouted.
 * Top level: one system with three inputs and 64 rules (firing strength = min of the three conditions); the
-  supervisor's table by default (the highest level; two inputs at H or above → HH; all three M → H), the additive
+  non-overestimating approach by default (the highest level; two inputs at H or above → HH; all three M → H), the additive
   table for comparison: `python -m tools.top_compare` → `reports/v2/top_compare/`.
 * Calibration is stored per device and survives restarts; device trust = measured accuracy × calibration × health,
   in both modes.
 
 ![Threat cube: overall threat R for all 64 level combinations of R1, R2, R3](docs/figures/threat_cube.png)
 
-The cube (the supervisor's table) is computed by the running top level (`python -m tools.make_docs_figures`); slices:
+The cube (the non-overestimating approach) is computed by the running top level (`python -m tools.make_docs_figures`); slices:
 `docs/figures/threat_cube_slices.png`, interactive: `docs/figures/threat_cube.html`.
 
 ## Multi-agent mode (Article 2)

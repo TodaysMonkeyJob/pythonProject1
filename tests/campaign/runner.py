@@ -125,7 +125,7 @@ class Harness:
                 row[f"corridor_{name}"] = d["unknown_corridor"]
             if d is not None:
                 row[f"fault_{name}"] = bool(d.get("sensor_fault"))
-        sup = decisions.get("supervisor") or next(iter(decisions.values()), None) or {}
+        sup = decisions.get("non_overestimating") or next(iter(decisions.values()), None) or {}
         row["safety_applied"] = bool(sup.get("safety_applied"))
         row["sensor_fault"] = bool(sup.get("sensor_fault"))
         row["failed"] = sup.get("failed") or []

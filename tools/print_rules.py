@@ -4,7 +4,7 @@ Rule printout of the V2 rule-table systems (TOD-57), for the article::
     python -m tools.print_rules                 # every system of config/fuzzy/v2: terms, table, IF–THEN list
     python -m tools.print_rules r1 --if-then    # one system, only the IF–THEN list
 
-Tables come out as markdown in the same form as the supervisor's spec (rows × columns → output term); for systems
+Tables come out as markdown in the same form as the spec (rows × columns → output term); for systems
 with two tables switched by a crisp variable, cells equal in both tables are in bold and listed once as "common"
 rules without the switch condition (the spec's count: video 8 common + 8 + 8 = 24).
 """

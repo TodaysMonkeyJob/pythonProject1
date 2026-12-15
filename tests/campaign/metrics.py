@@ -97,7 +97,8 @@ def plot_confusion(path: str, s: Dict[str, Dict[str, Any]], title: str) -> str:
         ax.set_yticks(range(len(ORDER)), ORDER)
         ax.set_xlabel("рівень системи")
         ax.set_ylabel("очікуваний рівень")
-        name = {"supervisor": "таблиця керівника", "additive": "таблиця суми рівнів"}.get(table, table)
+        name = {"non_overestimating": "підхід без завищення небезпеки",
+                "additive": "адитивний підхід"}.get(table, table)
         ax.set_title(f"{name}: точність {v['accuracy']:.2f}" if v["accuracy"] is not None else name, fontsize=10)
     fig.suptitle(title, fontsize=11)
     fig.tight_layout()

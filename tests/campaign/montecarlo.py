@@ -144,10 +144,10 @@ def plot(path: str, result: Dict[str, Any]) -> Optional[str]:
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=False)
     bins = np.linspace(0, 1, 51)
     for ax, dist in zip(axes, ("uniform", "realistic"), strict=True):
-        for t, colour in (("supervisor", "#e6550d"), ("additive", "#3182bd")):
+        for t, colour in (("non_overestimating", "#e6550d"), ("additive", "#3182bd")):
             values = [r[f"r_{t}"] for r in rows if r["dist"] == dist]
             ax.hist(values, bins=bins, histtype="step", linewidth=1.6, color=colour,
-                    label={"supervisor": "таблиця керівника", "additive": "таблиця суми рівнів"}[t])
+                    label={"non_overestimating": "підхід без завищення небезпеки", "additive": "адитивний підхід"}[t])
         for b in (1 / 6, 0.5, 5 / 6):
             ax.axvline(b, color="#999", linewidth=0.8, linestyle=":")
         ax.set_title({"uniform": "рівномірний розподіл входів", "realistic": "реалістичний розподіл входів"}[dist],

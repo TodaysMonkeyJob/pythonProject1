@@ -21,7 +21,7 @@ H 0.667 → 0.667, HH 0.889 → 1, linear in between — so a system fully at a 
 level up (the V2-5 checks "HH anywhere → HH", "M, M, M → HH" need it); ``activations`` (V2-6 / TOD-62, shipped)
 passes Σ aₜ·pointₜ / Σ aₜ over the output terms' activations aₜ (max firing strength per term): on the Ruspini risk
 terms the upper system re-reads exactly those activations (L 0.8 + M 0.2 → 0.067 → L 0.8, M 0.2), where the centroid
-(0.22) would read as M and every level would push a weak signal one step up. The supervisor confirms the choice.
+(0.22) would read as M and every level would push a weak signal one step up. The choice is to be confirmed.
 """
 import os
 from typing import Any, Dict, List, Optional

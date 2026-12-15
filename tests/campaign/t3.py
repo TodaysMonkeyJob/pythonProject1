@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 
-from modules.hfs.v2.top import ORDER, TABLES, TopLevelV2, supervisor_cell
+from modules.hfs.v2.top import ORDER, TABLES, TopLevelV2, non_overestimating_cell
 from tests.campaign import detectors, metrics, oracle
 from tests.campaign.common import SCENARIOS, V2, out_dir, run_record, write_csv, write_json
 from tests.campaign.runner import Harness
@@ -111,11 +111,12 @@ def _detectable(full: Scenario, r: Scenario) -> str:
 
 
 def two_input_tables(out: str) -> str:
-    """The supervisor's table with one input fixed at L, written out per configuration"""
-    t = TopLevelV2(__import__("modules.hfs.v2.hierarchy", fromlist=["Hierarchy"]).Hierarchy(V2), V2, "supervisor")
+    """The non-overestimating approach with one input fixed at L, written out per configuration"""
+    hierarchy = __import__("modules.hfs.v2.hierarchy", fromlist=["Hierarchy"]).Hierarchy(V2)
+    t = TopLevelV2(hierarchy, V2, "non_overestimating")
     lines = ["# Двовходові таблиці (політика two_input_table)", "",
-             "Зріз таблиці керівника при відсутньому вході = L. Значення збігаються з політикою absent_L; таблиці "
-             "виписано, щоб їх можна було показати на сторінці правил.", ""]
+             "Зріз підходу без завищення небезпеки при відсутньому вході = L. Значення збігаються з політикою "
+             "absent_L; таблиці виписано, щоб їх можна було показати на сторінці правил.", ""]
     names = {"r1": "R1 (повітря)", "r2": "R2 (відео)", "r3": "R3 (звук)"}
     for missing, (a, b) in (("r1", ("r2", "r3")), ("r2", ("r1", "r3")), ("r3", ("r1", "r2"))):
         lines += [f"## Без {names[missing]}: рядки {names[b]}, стовпці {names[a]}", "",
@@ -125,7 +126,7 @@ def two_input_tables(out: str) -> str:
             for ra in ORDER:
                 terms = {missing: "L", a: ra, b: rb}
                 cells.append(t.cell(terms["r1"], terms["r2"], terms["r3"]))
-                assert cells[-1] == supervisor_cell(terms["r1"], terms["r2"], terms["r3"])
+                assert cells[-1] == non_overestimating_cell(terms["r1"], terms["r2"], terms["r3"])
             lines.append(f"| **{rb}** | " + " | ".join(cells) + " |")
         lines.append("")
     lines.append("Без одного входу правило «усі три M → H» не може спрацювати: M + M дає M.")
@@ -251,7 +252,7 @@ def plots(out: str, conf: Dict[str, Any], fail: Dict[str, Any]) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    rows = [r for r in conf["rows"] if r["against"] == "full" and r["variant"] == "supervisor/absent_L"]
+    rows = [r for r in conf["rows"] if r["against"] == "full" and r["variant"] == "non_overestimating/absent_L"]
     fig, ax = plt.subplots(figsize=(8, 3.6))
     names = [r["configuration"] for r in rows]
     ax.bar(np.arange(len(rows)) - 0.2, [r["accuracy"] for r in rows], 0.4, label="точність", color="#3182bd")
@@ -260,13 +261,14 @@ def plots(out: str, conf: Dict[str, Any], fail: Dict[str, Any]) -> None:
     ax.set_xticks(range(len(rows)), [CONFIG_UK[n] for n in names], rotation=25, ha="right", fontsize=8)
     ax.set_ylim(0, 1)
     ax.legend(fontsize=8)
-    ax.set_title("Конфігурації сенсорів (таблиця керівника, absent_L), відносно повного очікуваного рівня", fontsize=10)
+    ax.set_title("Конфігурації сенсорів (підхід без завищення небезпеки, absent_L),\nвідносно повного очікуваного "
+                 "рівня", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "configurations.png"), dpi=140)
     plt.close(fig)
     summary = {}
     for r in fail["rows"]:
-        if r["variant"] == "supervisor/absent_L":
+        if r["variant"] == "non_overestimating/absent_L":
             summary[f"{r['sensor']}: {r['fault_uk']}"] = r
     fig, ax = plt.subplots(figsize=(9, 5))
     labels = list(summary)
@@ -319,7 +321,7 @@ def summary_md(r: Dict[str, Any]) -> str:
               "Пропущені загрози | з них видно в коридорі | Хибні HH |",
               "| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |"]
     for x in r["failures"]:
-        if x["variant"].startswith("supervisor/"):
+        if x["variant"].startswith("non_overestimating/"):
             lines.append(f"| {x['sensor']} | {x['fault_uk']} | {x['runs']} | {x['silent']} | {x['detect_median_s']} "
                          f"| {x['checks'] or '—'} | {x['variant']} | {x['missed_threats']} з {x['n_threats']} | "
                          f"{x['missed_but_flagged']} | {x['false_hh']} |")

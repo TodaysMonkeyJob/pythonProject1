@@ -1,6 +1,6 @@
 """
 T1 (TOD-73) clean data set: hand-made scenarios with the expected level written by the author before any run, from
-the meaning of the situation (the supervisor's level wording: L — нормально, M — увага, H — небезпека, HH — критично).
+the meaning of the situation (the level wording of the spec: L — нормально, M — увага, H — небезпека, HH — критично).
 ``python -m tests.campaign.sets.clean`` writes ``tests/campaign/scenarios/clean/<id>.yaml`` (the stored set).
 """
 from typing import Any, Dict, List, Optional

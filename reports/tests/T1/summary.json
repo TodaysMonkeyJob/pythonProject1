@@ -2,15 +2,15 @@
  "record": {
   "task": "T1",
   "seed": 42,
-  "git_commit": "2a8911acfb88+changes",
-  "config_hash": "c15eec2a8bf5",
-  "date": "2026-12-15 01:08"
+  "git_commit": "79ee6b0e47dc+changes",
+  "config_hash": "c38366fa887e",
+  "date": "2026-12-15 10:26"
  },
  "sets": {
   "clean": {
    "n": 68,
    "max": {
-    "supervisor": {
+    "non_overestimating": {
      "n": 68,
      "accuracy": 0.6912,
      "macro_f1": 0.616,
@@ -158,7 +158,7 @@
     }
    },
    "sustained": {
-    "supervisor": {
+    "non_overestimating": {
      "n": 68,
      "accuracy": 0.8529,
      "macro_f1": 0.8395,
@@ -293,17 +293,17 @@
     "HH": 25
    },
    "decision_ms": {
-    "air": 0.4601,
-    "video": 0.3221,
-    "acoustic": 0.2647,
-    "top_supervisor": 0.1801,
-    "top_additive": 0.1785
+    "air": 0.4646,
+    "video": 0.3246,
+    "acoustic": 0.2669,
+    "top_non_overestimating": 0.1822,
+    "top_additive": 0.1801
    }
   },
   "semi": {
    "n": 340,
    "max": {
-    "supervisor": {
+    "non_overestimating": {
      "n": 340,
      "accuracy": 0.6824,
      "macro_f1": 0.5855,
@@ -671,7 +671,7 @@
     }
    },
    "sustained": {
-    "supervisor": {
+    "non_overestimating": {
      "n": 340,
      "accuracy": 0.7176,
      "macro_f1": 0.6594,
@@ -1020,17 +1020,17 @@
     "HH": 160
    },
    "decision_ms": {
-    "air": 0.4503,
-    "video": 0.366,
-    "acoustic": 0.3075,
-    "top_supervisor": 0.2046,
-    "top_additive": 0.2125
+    "air": 0.5148,
+    "video": 0.4313,
+    "acoustic": 0.362,
+    "top_non_overestimating": 0.2427,
+    "top_additive": 0.2479
    }
   },
   "public": {
    "n": 314,
    "max": {
-    "supervisor": {
+    "non_overestimating": {
      "n": 314,
      "accuracy": 0.6561,
      "macro_f1": 0.687,
@@ -1344,7 +1344,7 @@
     }
    },
    "sustained": {
-    "supervisor": {
+    "non_overestimating": {
      "n": 314,
      "accuracy": 0.6561,
      "macro_f1": 0.687,
@@ -1664,11 +1664,11 @@
     "HH": 58
    },
    "decision_ms": {
-    "air": 0.3532,
-    "video": 0.3545,
-    "acoustic": 0.301,
-    "top_supervisor": 0.2287,
-    "top_additive": 0.2366
+    "air": 0.3898,
+    "video": 0.403,
+    "acoustic": 0.3381,
+    "top_non_overestimating": 0.2583,
+    "top_additive": 0.2657
    }
   }
  },
@@ -1684,7 +1684,7 @@
  "montecarlo": {
   "samples": 150000,
   "checked": 100000,
-  "uniform_supervisor": {
+  "uniform_non_overestimating": {
    "n": 100000,
    "L": 0.0,
    "M": 0.0003,
@@ -1706,7 +1706,7 @@
    "p05": 0.8717,
    "p95": 0.8893
   },
-  "realistic_supervisor": {
+  "realistic_non_overestimating": {
    "n": 50000,
    "L": 0.0106,
    "M": 0.8033,
@@ -1728,7 +1728,7 @@
    "p05": 0.2259,
    "p95": 0.8493
   },
-  "monotonic_supervisor": {
+  "monotonic_non_overestimating": {
    "violations": 3274,
    "worst": -0.0109,
    "by_input": {
@@ -1789,5 +1789,5 @@
    }
   }
  },
- "seconds": 410.3
+ "seconds": 486.7
 }

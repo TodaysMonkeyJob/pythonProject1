@@ -1,4 +1,4 @@
-# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
 id,kind,description_uk,allowed,result,r,passed,error
 e_bp_x_as_0,breakpoint,x_as = 0 (точка зламу терма концентрації),L,L,0.1438,True,
 e_bp_x_as_0.02,breakpoint,x_as = 0.02 (точка зламу терма концентрації),L,L,0.1438,True,

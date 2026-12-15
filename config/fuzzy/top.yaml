@@ -8,7 +8,7 @@
 #
 # Policy (modules/hfs/policy.py top(), every cell checked by tests/test_hfs.py): the highest subsystem sets the level;
 # a second active subsystem → one level above it; critical only with evidence — a subsystem at critical, two at high,
-# or all three active with one at high — otherwise capped at high. The supervisor's rules still hold (any critical →
+# or all three active with one at high — otherwise capped at high. The requirement rules still hold (any critical →
 # critical, two high → critical, one high → high, two medium → high); exceptions (benign combinations inside the
 # activity hours, channels of one device, offline subsystems) are applied before the inputs are formed.
 #
@@ -71,7 +71,7 @@ variables:
 rules:
   - id: T000
     rule: "IF max_risk IS low AND second_risk IS none AND third_risk IS none THEN risk IS low"
-    meta: &policy {source: "TOD-41 supervisor requirements + A9 (TOD-51), modules/hfs/policy.py top()", author: TodaysMonkeyJob,
+    meta: &policy {source: "TOD-41 requirements + A9 (TOD-51), modules/hfs/policy.py top()", author: TodaysMonkeyJob,
                    added: 2026-11-07, rationale: "The highest subsystem sets the level; a second active subsystem (independent confirmation in the same place and time) → one level above it; critical only with evidence — a subsystem at critical, two at high, or all three active with one at high — otherwise capped at high."}
   - id: T001
     rule: "IF max_risk IS low AND second_risk IS none AND third_risk IS active THEN risk IS low"

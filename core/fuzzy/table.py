@@ -1,5 +1,5 @@
 """
-Rule-table fuzzy systems (V2-1 / TOD-57): a fuzzy inference system declared exactly as the supervisor writes it in
+Rule-table fuzzy systems (V2-1 / TOD-57): a fuzzy inference system declared exactly as the spec writes it in
 the article — rows are the terms of one input, columns the terms of the other, every cell is the output term.
 
 A system (``config/fuzzy/v2/<name>.yaml``)::
@@ -15,7 +15,7 @@ A system (``config/fuzzy/v2/<name>.yaml``)::
     # or two tables chosen by a crisp condition (not fuzzified):
     switch: {var: activ, tables: {"true": {rows: …, cols: …, cells: …}, "false": {…}}}
     # or alternative tables of one system chosen by configuration (``alternatives: true``: the variable is a setting,
-    # not a rule condition; the rule base is the active table — the top level's supervisor | additive)
+    # not a rule condition; the rule base is the active table — the top level's non_overestimating | additive)
 
 Inference — Mamdani as in the spec: AND = min, implication = min (each output term clipped at its rule's strength),
 aggregation = max, centroid R = ∫ μ(y)·y dy / ∫ μ(y) dy on a fine grid. ``infer`` returns the crisp value, the
@@ -27,7 +27,7 @@ Common term sets (``config/fuzzy/v2/common.yaml``): every risk output shares L, 
 OR input ("IF (R_AS OR R_IR) is …"): the crisp maximum of the member variables, then its term degrees. The per-term
 reading μ_X = max(μ_X(R_AS), μ_X(R_IR)) was rejected: a clean second gas type (R_IR = 0 → μ_L = 1) then fires the
 L column at full strength and drags R1 down — R_AS fully critical with clean irritants gave R1 = 0.5 (M) instead of
-0.89 (HH). The supervisor's worked example is ≈ 0.43 either way (0.4344 crisp max, 0.4322 per term).
+0.89 (HH). The spec's worked example is ≈ 0.43 either way (0.4344 crisp max, 0.4322 per term).
 """
 import copy
 import os

@@ -47,8 +47,8 @@ def test_harness_replays_through_the_real_system():
     shout = scenario(audio={"loudness": {"kind": "step", "base": 3, "value": 30, "at": 20},
                             "speech": [{"t": 21, "text": "Пожежа!", "loudness_db": 30}]}, event_start_s=20)
     r = Harness().run(shout, 1)
-    assert r["predicted"]["supervisor"] == "HH" and r["delay_s"]["supervisor"] <= 2.0
-    assert set(r["predicted"]) == {"supervisor", "additive"}
+    assert r["predicted"]["non_overestimating"] == "HH" and r["delay_s"]["non_overestimating"] <= 2.0
+    assert set(r["predicted"]) == {"non_overestimating", "additive"}
     step = next(st for st in r["steps"] if st["t"] == 30.0)                           # the phrase within 30 s
     assert step["r3_term"] == "HH" and step["fired"]["r"] and "t_threat" in step["inputs"]
 
@@ -90,9 +90,9 @@ def test_monte_carlo_core_and_checks():
 
     result = mc.run(np.random.default_rng(1), 200, 100, 30)
     s = mc.summary(result)
-    assert s["samples"] == 300 and 0 <= s["uniform_supervisor"]["alarm_share"] <= 1
-    assert s["monotonic_supervisor"]["jumps"] == 0                                       # no jumps at 1 % steps
-    assert s["monotonic_supervisor"]["worst"] > -0.05                                    # only small centroid dips
+    assert s["samples"] == 300 and 0 <= s["uniform_non_overestimating"]["alarm_share"] <= 1
+    assert s["monotonic_non_overestimating"]["jumps"] == 0                       # no jumps at 1 % steps
+    assert s["monotonic_non_overestimating"]["worst"] > -0.05                    # only small centroid dips
 
 
 def test_edge_allowed_levels():

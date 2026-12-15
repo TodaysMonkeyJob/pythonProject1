@@ -2,8 +2,8 @@
 T1 (TOD-73) expected level of a generated scenario, from the requirements — no fuzzy inference.
 
 Every measured input is read as the term it belongs to most (the term sets of ``config/fuzzy/v2/common.yaml``), the
-subsystem level is the cell of its rule table (the supervisor's tables are the requirements), the overall level is
-the cell of the supervisor's top table, and a gas at or above its C_crit is HH (the safety rule). The inputs are taken
+subsystem level is the cell of its rule table (the spec's tables are the requirements), the overall level is the
+cell of the non-overestimating top table, and a gas at or above its C_crit is HH (the safety rule). The inputs are taken
 from the noise-free profiles of the scenario on its own time grid: x_g = Σ c / c_crit, d_g = x_g(t) − x_g(t − Δt), the
 share of unknown persons in view, the motion share, the loudness and the threat of the riskiest fragment of the last
 ``window_sec``. Expected level = the highest level over the decision steps from the event start on (from 10 s on
@@ -22,7 +22,7 @@ import yaml
 
 from core.fuzzy.table import TableFIS
 from modules.hfs.gas_normalize import GasTable
-from modules.hfs.v2.top import ORDER, additive_cell, supervisor_cell
+from modules.hfs.v2.top import ORDER, additive_cell, non_overestimating_cell
 from tests.campaign.common import GASES, V2
 from tests.campaign.scenario import Scenario, value
 from tests.campaign.streams import gas_sensors
@@ -81,9 +81,9 @@ def r3(threat: float, loudness: float) -> str:
     return cell(systems()["acoustic"], {"threat": threat, "loudness": loudness})
 
 
-def top(levels: Dict[str, Optional[str]], table: str = "supervisor") -> str:
+def top(levels: Dict[str, Optional[str]], table: str = "non_overestimating") -> str:
     lv = [levels.get(k) or "L" for k in ("r1", "r2", "r3")]
-    return (supervisor_cell if table == "supervisor" else additive_cell)(*lv)
+    return (non_overestimating_cell if table == "non_overestimating" else additive_cell)(*lv)
 
 
 def max_level(levels: List[str]) -> str:
@@ -105,7 +105,7 @@ def threat_of(text: str, loudness_db: Optional[float]) -> float:
     return float(_words().threat(text, mode, loudness_db)["threat"])
 
 
-def timeline(s: Scenario, table: str = "supervisor") -> List[Dict[str, Any]]:
+def timeline(s: Scenario, table: str = "non_overestimating") -> List[Dict[str, Any]]:
     """:return: per decision step {t, r1, r2, r3, r} as terms (None = subsystem not installed)"""
     gt = gas_table()
     window = float(hierarchy()["air"]["window_sec"])
@@ -156,6 +156,6 @@ def timeline(s: Scenario, table: str = "supervisor") -> List[Dict[str, Any]]:
     return out
 
 
-def expected(s: Scenario, table: str = "supervisor") -> str:
+def expected(s: Scenario, table: str = "non_overestimating") -> str:
     start = WARMUP if s.event_start_s is None else float(s.event_start_s)
     return max_level([step["r"] for step in timeline(s, table) if step["t"] >= start])

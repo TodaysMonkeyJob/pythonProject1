@@ -408,7 +408,7 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   calibration, latest article1 / article2 reports, worked examples through the real HFS); `FORMULAS` = formula index
   with sources. `--check` (and tests/test_logic_docs.py): no code / hand-typed tables in the parts, every placeholder,
   formula and citation resolves. Edit the templates, never docs/logic/*.md; rebuild after config changes.
-- V2 (TOD-56, supervisor's spec of 1 Dec 2026) is built step by step (TOD-57 … TOD-62) next to V1. V2-1 (TOD-57):
+- V2 (TOD-56, spec of 1 Dec 2026) is built step by step (TOD-57 … TOD-62) next to V1. V2-1 (TOD-57):
   `core/fuzzy/table.py` `TableFIS` = a fuzzy system declared as a rule table (rows × cols → output term) in
   `config/fuzzy/v2/<name>.yaml` (+ `common.yaml` term sets: risk L / M / H / HH on [0, 1], evenly spaced, read from the
   spec figure), OR input = crisp max of its variables (the per-term max diluted a critical gas with a clean one),
@@ -519,17 +519,17 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   running V2 systems (`tests/test_docs_figures.py` checks the document's numbers against it). Colours L / M / H / HH
   `#7fcdbb #ffeda0 #e6550d #8b0000` (colour-blind safe, L* ≥ 10 apart). PDF via `tools/logic_docs/render.py`
   (sections run on, figures 78 %).
-- V2-7 (TOD-69) supervisor's review of the Part 1 document: `common.yaml` concentration «dangerous» peak 0.5;
+- V2-7 (TOD-69) review of the Part 1 document: `common.yaml` concentration «dangerous» peak 0.5;
   acoustic `threat_mode: weighted` default (t = Σ d_i / N_total; `DangerWords.threat` default too; `count` kept for
   comparison); top level = ONE Mamdani system R(R1, R2, R3), 64 rules, firing = min of three memberships — no R12
   anywhere. `core/fuzzy/table.py` 3-D tables (`layers: r3`, `cells: {term: 2-D table}`, `Table.axes` / `cell` /
   `layer`) and `switch.alternatives: true` (the switch is a setting, not a rule condition; `rules()` = the active
-  table). `top.yaml` `top_table: supervisor` (default; `supervisor_cell`: the highest level, ≥ 2 inputs at H+ → HH,
-  all M → H, any HH → HH; symmetric, checked against the issue's slices) | `additive` (sum capped at HH); both
-  written out cell by cell. `python -m tools.top_compare` → `reports/v2/top_compare/` (R(R1, R2) at R3 = 0 … 1,
+  table). `top.yaml` `top_table: non_overestimating` (default, «підхід без завищення небезпеки»;
+  `non_overestimating_cell`: the highest level, ≥ 2 inputs at H+ → HH, all M → H, any HH → HH; symmetric, checked
+  against the issue's slices) | `additive` («адитивний підхід», sum capped at HH); both written out cell by cell. `python -m tools.top_compare` → `reports/v2/top_compare/` (R(R1, R2) at R3 = 0 … 1,
   51 × 51, difference maps, cubes + slices, symmetry, 3-D monotonicity grid, scenarios: 13 of 64 cells differ,
-  additive ≥ supervisor everywhere, mean +0.07, max +0.32; 50 scenarios disagree only on x08). Experiment variant
-  `v2_additive` (no `v2_conservative` / `v2_joint`). `docs/figures`: `threat_cube_slices_additive.png`,
+  additive ≥ non-overestimating everywhere, mean +0.07, max +0.32; 50 scenarios disagree only on x08). Experiment
+  variant `v2_additive` (no `v2_conservative` / `v2_joint`). `docs/figures`: `threat_cube_slices_additive.png`,
   `top_difference.png`; `example.json` carries `up` (passed-up values) and `r_additive`.
 - V2-8 (TOD-70) rules page: `python -m tools.make_rules_page` → `docs/rules.html` (self-contained, no external
   CSS / JS; also written by `tools/make_docs_figures.py`), generated only from `config/fuzzy/v2/*.yaml` +
@@ -546,8 +546,7 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   flat top on [c − δ, c + δ], LMF = min of the ±δ-shifted triangles, apex at c below 1) — only the hand-made Fig. 17
   of `make_docs_figures.type2` was wrong; it now plots `term_interval` itself (`tests/test_it2.py`: shape, UMF ≥
   type 1 ≥ LMF, KM corridor contains the type-1 value and collapses at δ = 0). No rule table changes at run time;
-  "adaptive" in the code is only the motion detector's background model. The Ukrainian name of the `additive` top
-  table is «таблиця суми рівнів» (the supervisor read «адитивна» as «адаптивна»; the docs test forbids both words).
+  "adaptive" in the code is only the motion detector's background model; the docs test forbids «адаптивн».
 - T0 (TOD-72 … TOD-79) test campaign of the autonomous system: `python -m tests.campaign [--only T1,T2] [--quick]`
   → `reports/tests/<task>/` (CSV + figures + summary.md, seed / git / config hash in every file) and
   `reports/tests/REPORT_uk.md` + PDF (`tests/campaign/t6.py`, Jinja2 template `report_uk.md.j2`, numbers only from
@@ -567,9 +566,18 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   `bench/run_all.py`. Runtime changes made for it: `top.yaml` `missing_policy` {not_installed: absent_L |
   two_input_table, failed: absent_L | unknown_corridor} (`TopLevelV2.combine(..., failed=)`, `HierarchicalFuzzySystemV2
   .failed_inputs`: a registered device without data = failed; `hfs_risk` `failed` / `sensor_fault`; defaults keep the
-  old behaviour until the supervisor confirms), `modules/trust/health.ReadingHealth` in `DriverPoller` (driver-mode
+  old behaviour until the choice is confirmed), `modules/trust/health.ReadingHealth` in `DriverPoller` (driver-mode
   gas: sensor_error after `error_polls`, flat non-zero readings, spikes, noisy → `device_health`), malformed gas
   readings (`"abc"`, NaN) skipped instead of crashing the HFS (`gas_normalize._value`).
+- T2-fix (TOD-80): one name for the top-level approaches everywhere — `non_overestimating` «підхід без завищення
+  небезпеки» (default) | `additive` «адитивний підхід»; describe them by what they do, never by who proposed them.
+  `modules/hfs/v2/top.py` `LEGACY_TABLES` reads the old config value silently (the only allowed occurrence; checked by
+  `tests/test_naming.py` over code, configs, templates, docs and reports). Surface figures (`tools/plotting.py`, used
+  by T2, `tools.top_compare`, `tools.plot_surfaces_v2`, the docs figures): output on a 401 × 401 grid (rows over
+  processes with `fork`), `imshow` bilinear (drawing only — values never smoothed), one viridis scale [0, 1] with a
+  continuous colour bar, level boundaries only as thin dashed contours, one shared scale for all gradient maps, 3-D
+  meshes up to 201² with no mesh lines; axis labels with units (`plotting.AXIS_UK`). Rule tables / cube slices stay
+  tables. `tools.top_compare --points` (statistics, 51) is separate from `--figure-points` (401).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —

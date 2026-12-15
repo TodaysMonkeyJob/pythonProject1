@@ -9,7 +9,7 @@ thresholds (``config/parameter_sources.yaml``: every key of the ``hfs`` section 
 thresholds) with its source. Exit code 1 and a list when anything has no source (``--check``: nothing is written).
 
 Source kinds: normative (a standard / regulation), datasheet, measured (our evaluation data), fitted (cost-based
-fitting), requirement (the supervisor / the task), design (structural, no effect on the level, or chosen for a
+fitting), requirement (the specification / the task), design (structural, no effect on the level, or chosen for a
 property such as monotonicity), expert (a judgement with its rationale, no measurement yet).
 """
 import argparse
@@ -151,7 +151,7 @@ def uncertainty_section(errors: List[str], kinds: Counter) -> List[str]:
     return lines
 
 
-QUESTIONS = """## Questions of the supervisor
+QUESTIONS = """## Questions about the system
 
 **Slide 25 — how are the x-axis values of a membership function defined (e.g. "degree of suspicion of a
 played-back recording")?** In Article 1 every x-axis is a measurable quantity in its own unit, with the source in
@@ -209,7 +209,7 @@ def main(argv=None) -> int:
              "config/gases.yaml, config/uncertainty.yaml, config/parameter_sources.yaml and config.yaml; the "
              "command fails when a parameter has no source.", "",
              "Source kinds: **normative** (a standard / regulation), **datasheet**, **measured** (our evaluation "
-             "data), **fitted** (cost-based fitting), **requirement** (the supervisor / the task), **design** "
+             "data), **fitted** (cost-based fitting), **requirement** (the specification / the task), **design** "
              "(structural, no effect on the level, or chosen for a property such as monotonicity), **expert** (a "
              "judgement with its rationale — no measurement yet; these are the values to measure next).", "",
              "Counts: " + ", ".join(f"{k} {v}" for k, v in kinds.most_common()) + ".", "",

@@ -119,15 +119,15 @@ def run_edge(record: Dict[str, Any], seed: int) -> List[Dict[str, Any]]:
 
 
 def _node_decision(core: mc.Core, x: Dict[str, Any]) -> Dict[str, Any]:
-    d = core.decide(x)["decisions"]["supervisor"]
+    d = core.decide(x)["decisions"]["non_overestimating"]
     return {"r": None if d is None else d["overall"], "term": None if d is None else d["term"]}
 
 
 def _pipe_decision(harness: Harness, s, seed: int) -> Dict[str, Any]:
     r = harness.run(s, seed, keep_steps=True)
-    values = [st["r_supervisor"] for st in r["steps"] if st["r_supervisor"] is not None]
+    values = [st["r_non_overestimating"] for st in r["steps"] if st["r_non_overestimating"] is not None]
     bad = [v for v in values if not (isinstance(v, float) and 0.0 <= v <= 1.0 and not math.isnan(v))]
-    return {"r": None if bad else (max(values) if values else None), "term": r["predicted"]["supervisor"],
+    return {"r": None if bad else (max(values) if values else None), "term": r["predicted"]["non_overestimating"],
             "bad_values": bad[:3]}
 
 

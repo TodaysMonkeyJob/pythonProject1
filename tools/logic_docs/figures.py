@@ -17,6 +17,7 @@ from core.fuzzy import FuzzyEngine  # noqa: E402
 from core.fuzzy.it2 import term_interval  # noqa: E402
 from core.fuzzy.membership import evaluate  # noqa: E402
 from modules.hfs import policy  # noqa: E402
+from tools import plotting  # noqa: E402
 from tools.logic_docs.data import LEVEL_UK, TERM_UK, VAR_UK, Facts  # noqa: E402
 
 COLORS = ["#2b8a3e", "#e8a317", "#d9480f", "#a61e4d", "#1c7ed6", "#7048e8", "#0b7285", "#5c940d"]
@@ -371,20 +372,14 @@ class Figures:
     ) -> str:
         engine = self.engines[base]
         vx, vy = engine.variables[xv], engine.variables[yv]
-        xs, ys = np.linspace(vx.low, vx.high, 70), np.linspace(vy.low, vy.high, 70)
-        z = np.array([[engine.infer({**fixed, xv: float(a), yv: float(b)})["crisp"] for a in xs] for b in ys])
+        xs, ys = np.linspace(vx.low, vx.high, plotting.POINTS), np.linspace(vy.low, vy.high, plotting.POINTS)
+        z = plotting.evaluate(lambda a, b: engine.infer({**fixed, xv: a, yv: b})["crisp"], xs, ys)
         fig, ax = plt.subplots(figsize=(6.2, 4.4))
-        from matplotlib.colors import ListedColormap, BoundaryNorm
-
-        cmap = ListedColormap([LEVEL_COLORS[lv] for lv in LEVELS])
         grid = np.linspace(0, 1, 1001)  # level boundaries of the rule base's output terms
         levels = [max(engine.fuzzify("risk", float(g)).items(), key=lambda kv: kv[1])[0] for g in grid]
-        bounds = [0.0] + [float(grid[i]) for i in range(1, len(grid)) if levels[i] != levels[i - 1]] + [1.0]
-        mesh = ax.pcolormesh(xs, ys, z, cmap=cmap, norm=BoundaryNorm(bounds, cmap.N), shading="auto", alpha=0.85)
-        contour = ax.contour(xs, ys, z, levels=[0.2, 0.35, 0.5, 0.65, 0.8], colors="#fff", linewidths=0.6)
-        ax.clabel(contour, fmt=lambda v: f"{v:.2f}".replace(".", ","), fontsize=7)
-        cbar = fig.colorbar(mesh, ax=ax, ticks=[0.12, 0.37, 0.63, 0.88])
-        cbar.ax.set_yticklabels([LEVEL_UK[lv] for lv in LEVELS])
+        bounds = [float(grid[i]) for i in range(1, len(grid)) if levels[i] != levels[i - 1]]
+        image = plotting.heatmap(ax, z, (vx.low, vx.high, vy.low, vy.high), contours=bounds)
+        plotting.colourbar(fig, image, ax, "ризик, 0–1 (пунктир — межі рівнів)")
         ax.set_xlabel(xlabel or VAR_UK.get(xv, xv))
         ax.set_ylabel(ylabel or VAR_UK.get(yv, yv))
         ax.set_title(title, loc="left")
@@ -559,17 +554,15 @@ class Figures:
                                  ("video", True, "R2 відео, ACTIV = true (людей очікують)"),
                                  ("video", False, "R2 відео, ACTIV = false (нікого не має бути)"),
                                  ("acoustic", None, "R3 звук: загроза слів × гучність"),
-                                 ("top", "supervisor", "Загальна загроза R(R1, R2) при R3 = 0,5")):
+                                 ("top", "non_overestimating", "Загальна загроза R(R1, R2) при R3 = 0,5")):
             fis = systems[name]
-            table, xs, ys, z = surface(fis, 41, key, {"r3": 0.5} if name == "top" else None)
-            gx, gy = np.meshgrid(xs, ys)
+            table, xs, ys, z = surface(fis, plotting.POINTS, key, {"r3": 0.5} if name == "top" else None)
             fig = plt.figure(figsize=(5.6, 4.2))
             ax = fig.add_subplot(projection="3d")
-            ax.plot_surface(gx, gy, z, cmap="viridis", vmin=0, vmax=1, linewidth=0, antialiased=True)
-            ax.set_xlabel(fis.inputs[table.cols].label or table.cols, fontsize=8)
-            ax.set_ylabel(fis.inputs[table.rows].label or table.rows, fontsize=8)
-            ax.set_zlabel("ризик")
-            ax.set_zlim(0, 1)
+            plotting.surface3d(ax, xs, ys, z)
+            ax.set_xlabel(plotting.AXIS_UK.get(table.cols, fis.inputs[table.cols].label or table.cols), fontsize=7)
+            ax.set_ylabel(plotting.AXIS_UK.get(table.rows, fis.inputs[table.rows].label or table.rows), fontsize=7)
+            ax.set_zlabel("ризик, 0–1")
             ax.set_title(title, fontsize=9)
             ax.view_init(elev=28, azim=-130)
             suffix = "" if key is None else f"_{str(key).lower()}"

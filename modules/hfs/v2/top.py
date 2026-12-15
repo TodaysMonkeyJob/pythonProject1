@@ -3,9 +3,9 @@ Top level of the V2 hierarchy: R1 (air), R2 (video), R3 (sound) → the overall 
 inputs and 64 rules (``config/fuzzy/v2/top.yaml``): IF R1 IS A AND R2 IS B AND R3 IS C THEN R IS D, firing strength =
 min of the three memberships, implication min, aggregation max, centroid.
 
-``top_table``: ``supervisor`` (default — the supervisor's slices: the highest level; two inputs at H or above → HH; all
-three M → H; any HH → HH) | ``additive`` (the sum of the levels capped at HH, kept for comparison:
-``python -m tools.top_compare``).
+``top_table``: ``non_overestimating`` (default, «підхід без завищення небезпеки» — the highest level; two inputs at
+H or above → HH; all three M → H; any HH → HH) | ``additive`` («адитивний підхід»: the sum of the levels capped at
+HH, kept for comparison: ``python -m tools.top_compare``).
 
 Every subsystem goes in through the hierarchy's ``pass_up`` (``activations``: a subsystem fully at a level is read as
 that level). Missing subsystem (no data): its input is 0 ("no evidence of risk") and R is ``partial``; none → None.
@@ -25,7 +25,8 @@ import yaml
 from core.fuzzy.table import V2_DIR, TableFIS, infer_interval
 from modules.hfs.v2.hierarchy import Hierarchy
 
-TABLES = ("supervisor", "additive")
+TABLES = ("non_overestimating", "additive")
+LEGACY_TABLES = {"supervisor": "non_overestimating"}           # old config value, read silently
 POLICIES = {"not_installed": ("absent_L", "two_input_table"), "failed": ("absent_L", "unknown_corridor")}
 UNKNOWN_GRID = (0.0, 1 / 6, 1 / 3, 0.5, 2 / 3, 5 / 6, 1.0)     # an unknown input's values: term peaks + midpoints
 INPUTS = ("r1", "r2", "r3")
@@ -39,8 +40,8 @@ def number_uk(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
-def supervisor_cell(a: str, b: str, c: str) -> str:
-    """The supervisor's rule on the levels: the highest; ≥ 2 inputs at H or above → HH; all three M → H; HH → HH"""
+def non_overestimating_cell(a: str, b: str, c: str) -> str:
+    """Non-overestimating: the highest level; ≥ 2 inputs at H or above → HH; all three M → H; HH → HH"""
     levels = [ORDER.index(t) for t in (a, b, c)]
     if 3 in levels or sum(v >= 2 for v in levels) >= 2:
         return "HH"
@@ -54,7 +55,7 @@ def additive_cell(a: str, b: str, c: str) -> str:
     return ORDER[min(3, sum(ORDER.index(t) for t in (a, b, c)))]
 
 
-CELL_RULES = {"supervisor": supervisor_cell, "additive": additive_cell}
+CELL_RULES = {"non_overestimating": non_overestimating_cell, "additive": additive_cell}
 
 
 class TopLevelV2:
@@ -63,7 +64,8 @@ class TopLevelV2:
         path = os.path.join(directory, "top.yaml")
         with open(path, encoding="utf-8") as f:
             spec = yaml.safe_load(f) or {}
-        self.table_name = str(top_table or spec.get("top_table", "supervisor"))
+        name = str(top_table or spec.get("top_table", "non_overestimating"))
+        self.table_name = LEGACY_TABLES.get(name, name)
         if self.table_name not in TABLES:
             raise ValueError(f"top_table must be one of {TABLES}, got {self.table_name!r}")
         self.missing_policy = {"not_installed": "absent_L", "failed": "absent_L",

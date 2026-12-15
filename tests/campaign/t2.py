@@ -1,7 +1,7 @@
 """
 T2 (TOD-74) input–output surfaces of every fuzzy system and their analysis → ``reports/tests/T2/``::
 
-    python -m tests.campaign.t2 [--points 101]
+    python -m tests.campaign.t2 [--points 401]
 
 Surfaces (``tools/plot_surfaces_v2.surface`` for the lower systems, ``tools/top_compare.grid`` for the top level):
 air lower level (concentration × dynamics; one table shared by AS, IR, PM2.5), R1 ((R_AS OR R_IR) × R_PM2.5), video
@@ -12,7 +12,8 @@ the PM2.5 lower system with the sensor error measured in T1a.
 Per surface on a points × points grid: monotonicity (falls of the output while an input grows, the largest fall,
 level drops), sensitivity (|∇R| per unit of the normalised inputs), plateaus (|∇R| < ``PLATEAU`` over the area),
 agreement with the rule table (at the centre of every rule cell the output's dominant term is the cell's term) and
-a short plain-language conclusion. Every heat map uses the same colour scale [0, 1].
+a short plain-language conclusion. Figures (``tools/plotting.py``): smooth images of the 401 × 401 grid, one colour
+scale [0, 1] for every output surface, one scale for every gradient map; smoothing is only the drawing.
 """
 import argparse
 import os
@@ -27,12 +28,12 @@ import numpy as np  # noqa: E402
 from core.fuzzy.table import TableFIS, infer_interval, load_all  # noqa: E402
 from modules.hfs.v2.top import TABLES  # noqa: E402
 from tests.campaign.common import REPORTS, V2, out_dir, read_csv, run_record, write_csv, write_json  # noqa: E402
+from tools import plotting  # noqa: E402
 from tools.plot_surfaces_v2 import monotonicity, values_for  # noqa: E402
-from tools.top_compare import FIXED, grid, tops  # noqa: E402
+from tools.top_compare import FIXED, tops  # noqa: E402
 
 PLATEAU = 0.05            # |∇R| below this (R per whole input range) = the output does not react
-NAME_UK = {"supervisor": "таблиця керівника", "additive": "таблиця суми рівнів"}
-LEVEL_BOUNDS = (1 / 6, 0.5, 5 / 6)
+NAME_UK = {"non_overestimating": "підхід без завищення небезпеки", "additive": "адитивний підхід"}
 
 
 def peak(parts) -> float:
@@ -43,8 +44,7 @@ def peak(parts) -> float:
 
 
 def analyse(z: np.ndarray, xs: np.ndarray, ys: np.ndarray) -> Dict[str, Any]:
-    gy, gx = np.gradient(z, ys / (ys[-1] - ys[0]), xs / (xs[-1] - xs[0]))
-    g = np.hypot(gx, gy)
+    g = plotting.gradient(z, xs, ys)
     mono = monotonicity(z)
     iy, ix = np.unravel_index(int(np.argmax(g)), g.shape)
     return {"min": round(float(z.min()), 4), "max": round(float(z.max()), 4),
@@ -79,46 +79,42 @@ def agreement(fis: TableFIS, switch: Any = None, fixed: Optional[Dict[str, float
 
 
 def surface_of(fn: Callable[[float, float], float], xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
-    return np.array([[fn(x, y) for x in xs] for y in ys])
+    return plotting.evaluate(fn, xs, ys)
 
 
-def heat_3d(path: str, z: np.ndarray, xs, ys, xlabel: str, ylabel: str, title: str, zlabel: str = "R",
-            limits=(0.0, 1.0), cmap: str = "viridis") -> str:
-    fig = plt.figure(figsize=(11, 4.2))
+def heat_3d(path: str, z: np.ndarray, xs, ys, xlabel: str, ylabel: str, title: str, zlabel: str = "R") -> str:
+    """The output surface: 3-D (left) and the smooth heat map with the level boundaries (right), scale [0, 1]"""
+    fig = plt.figure(figsize=(12, 4.6))
     ax = fig.add_subplot(1, 2, 1, projection="3d")
-    gx, gy = np.meshgrid(xs, ys)
-    ax.plot_surface(gx, gy, z, cmap=cmap, vmin=limits[0], vmax=limits[1], linewidth=0, antialiased=True)
-    ax.set_xlabel(xlabel, fontsize=8)
-    ax.set_ylabel(ylabel, fontsize=8)
-    ax.set_zlabel(zlabel, fontsize=8)
-    ax.set_zlim(*limits)
+    plotting.surface3d(ax, xs, ys, z)
+    ax.set_xlabel(xlabel, fontsize=7)
+    ax.set_ylabel(ylabel, fontsize=7)
+    ax.set_zlabel(f"{zlabel}, ризик 0–1", fontsize=7)
+    ax.tick_params(labelsize=7)
     ax.view_init(elev=28, azim=-130)
     ax2 = fig.add_subplot(1, 2, 2)
-    mesh = ax2.imshow(z, origin="lower", extent=(xs[0], xs[-1], ys[0], ys[-1]), aspect="auto", cmap=cmap,
-                      vmin=limits[0], vmax=limits[1])
-    if limits == (0.0, 1.0):
-        ax2.contour(xs, ys, z, levels=LEVEL_BOUNDS, colors="white", linewidths=0.8, linestyles="--")
+    image = plotting.heatmap(ax2, z, (xs[0], xs[-1], ys[0], ys[-1]))
     ax2.set_xlabel(xlabel, fontsize=8)
     ax2.set_ylabel(ylabel, fontsize=8)
-    fig.colorbar(mesh, ax=ax2, label=zlabel)
+    plotting.colourbar(fig, image, ax2, f"{zlabel}, ризик 0–1 (пунктир — межі L/M/H/HH)")
     fig.suptitle(title, fontsize=11)
     fig.tight_layout()
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
 
 
-def gradient_map(path: str, g: np.ndarray, xs, ys, xlabel: str, ylabel: str, title: str) -> str:
-    fig, ax = plt.subplots(figsize=(5.2, 4.2))
-    mesh = ax.imshow(g, origin="lower", extent=(xs[0], xs[-1], ys[0], ys[-1]), aspect="auto", cmap="magma",
-                     vmin=0, vmax=max(3.0, float(np.percentile(g, 99))))
-    ax.contour(xs, ys, g, levels=[PLATEAU], colors="cyan", linewidths=0.8)
+def gradient_map(path: str, g: np.ndarray, xs, ys, xlabel: str, ylabel: str, title: str, vmax: float) -> str:
+    """|∇R| drawn the same smooth way; ``vmax`` is shared by every gradient figure"""
+    fig, ax = plt.subplots(figsize=(6.2, 4.6))
+    image = plotting.heatmap(ax, g, (xs[0], xs[-1], ys[0], ys[-1]), plotting.GRADIENT_CMAP, (0.0, vmax),
+                             contours=None)
     ax.set_xlabel(xlabel, fontsize=8)
     ax.set_ylabel(ylabel, fontsize=8)
     ax.set_title(title, fontsize=10)
-    fig.colorbar(mesh, ax=ax, label="|∇R| (на весь діапазон входу)")
+    plotting.colourbar(fig, image, ax, "|∇R| на весь діапазон входу")
     fig.tight_layout()
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
 
@@ -143,7 +139,8 @@ def conclusion(name: str, a: Dict[str, Any], agree: Optional[Dict[str, Any]], xl
     return " ".join(parts)
 
 
-def lower_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str]) -> None:
+def lower_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str],
+                   gradients: List[tuple]) -> None:
     systems = load_all(V2)
     cases = [("air_lower", None, "air_lower", "Повітря, нижній рівень R_g (AS, IR, PM2.5 — одна таблиця)"),
              ("r1", None, "r1", "Забруднення повітря R1"),
@@ -156,51 +153,55 @@ def lower_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dic
         cols, rws = fis.inputs[table.cols], fis.inputs[table.rows]
         xs, ys = np.linspace(*cols.terms.universe, points), np.linspace(*rws.terms.universe, points)
         extra = {} if fis.switch_var is None else {fis.switch_var: switch}
+
         def output(x, y, fis=fis, table=table, extra=extra):
             return fis.infer({**values_for(fis, table.cols, x), **values_for(fis, table.rows, y), **extra})["value"]
 
         z = surface_of(output, xs, ys)
         a, g = analyse(z, xs, ys)
         agree = agreement(fis, switch)
-        xl, yl = cols.label or table.cols, rws.label or table.rows
-        heat_3d(os.path.join(out, f"surface_{key}.png"), z, xs, ys, xl, yl, title, fis.output_name)
-        gradient_map(os.path.join(out, f"gradient_{key}.png"), g, xs, ys, xl, yl, f"Чутливість: {title}")
+        xl = plotting.AXIS_UK.get(table.cols, cols.label or table.cols)
+        yl = plotting.AXIS_UK.get(table.rows, rws.label or table.rows)
+        heat_3d(os.path.join(out, f"surface_{key}.png"), z, xs, ys, xl, yl, title, plotting.OUTPUT_UK[fis.output_name])
+        gradients.append((os.path.join(out, f"gradient_{key}.png"), g, xs, ys, xl, yl, f"Чутливість: {title}"))
         rows.append({"surface": key, "title_uk": title, **{k: v for k, v in a.items() if k != "grad_max_at"},
                      "grad_max_at": a["grad_max_at"], "cells": agree["cells"], "agree": agree["agree"],
                      "mismatches": agree["mismatches"]})
-        texts[key] = conclusion(key, a, agree, xl, yl)
+        texts[key] = conclusion(key, a, agree, cols.label or table.cols, rws.label or table.rows)
 
 
-def top_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str]) -> None:
+def top_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str],
+                 gradients: List[tuple]) -> None:
     t = tops(V2)
     xs = np.linspace(0, 1, points)
+    xl, yl = plotting.AXIS_UK["r1"], plotting.AXIS_UK["r2"]
     z_all: Dict[str, Dict[float, np.ndarray]] = {}
     for name in TABLES:
-        z_all[name] = {v: grid(t[name], "r1", "r2", v, points) for v in FIXED}
-        fig, axes = plt.subplots(1, len(FIXED), figsize=(3.4 * len(FIXED) + 1, 3.3), squeeze=False)
-        mesh = None
+        z_all[name] = {v: plotting.evaluate(lambda a, b, v=v, top=t[name]: top.infer({"r1": a, "r2": b, "r3": v})[
+            "value"], xs, xs) for v in FIXED}
+        fig, axes = plt.subplots(1, len(FIXED), figsize=(3.6 * len(FIXED) + 1.2, 3.6), squeeze=False, sharey=True)
+        image = None
         for ax, v in zip(axes[0], FIXED, strict=True):
-            mesh = ax.imshow(z_all[name][v], origin="lower", extent=(0, 1, 0, 1), cmap="viridis", vmin=0, vmax=1)
-            ax.contour(xs, xs, z_all[name][v], levels=LEVEL_BOUNDS, colors="white", linewidths=0.7, linestyles="--")
+            image = plotting.heatmap(ax, z_all[name][v], (0, 1, 0, 1))
             ax.set_title(f"R3 = {v:g}", fontsize=10)
-            ax.set_xlabel("R1 — повітря", fontsize=8)
-            ax.set_ylabel("R2 — відео", fontsize=8)
-        fig.colorbar(mesh, ax=axes[0].tolist(), label="R", shrink=0.85)
-        fig.suptitle(f"Верхній рівень R(R1, R2), {NAME_UK[name]}", fontsize=11)
-        fig.savefig(os.path.join(out, f"surface_top_{name}.png"), dpi=130, bbox_inches="tight")
+            ax.set_xlabel(xl, fontsize=7)
+        axes[0][0].set_ylabel(yl, fontsize=8)
+        plotting.colourbar(fig, image, axes[0].tolist(), "R, ризик 0–1 (пунктир — межі L/M/H/HH)", shrink=0.85)
+        fig.suptitle(f"Верхній рівень R(R1, R2) — {NAME_UK[name]}", fontsize=11)
+        fig.savefig(os.path.join(out, f"surface_top_{name}.png"), dpi=150, bbox_inches="tight")
         plt.close(fig)
-        fig = plt.figure(figsize=(20, 4.2))
-        gx, gy = np.meshgrid(xs, xs)
+        fig = plt.figure(figsize=(21, 4.6))
         for n, v in enumerate(FIXED, start=1):
             ax = fig.add_subplot(1, len(FIXED), n, projection="3d")
-            ax.plot_surface(gx, gy, z_all[name][v], cmap="viridis", vmin=0, vmax=1, linewidth=0)
-            ax.set_zlim(0, 1)
-            ax.set_xlabel("R1", fontsize=8)
-            ax.set_ylabel("R2", fontsize=8)
+            plotting.surface3d(ax, xs, xs, z_all[name][v])
+            ax.set_xlabel("R1 — повітря, 0–1", fontsize=7)
+            ax.set_ylabel("R2 — відео, 0–1", fontsize=7)
+            ax.set_zlabel("R, 0–1", fontsize=7)
+            ax.tick_params(labelsize=7)
             ax.set_title(f"R3 = {v:g}", fontsize=10)
             ax.view_init(elev=28, azim=-130)
-        fig.suptitle(f"Верхній рівень R(R1, R2), {NAME_UK[name]}", fontsize=11)
-        fig.savefig(os.path.join(out, f"surface_top_{name}_3d.png"), dpi=110, bbox_inches="tight")
+        fig.suptitle(f"Верхній рівень R(R1, R2) — {NAME_UK[name]}", fontsize=11)
+        fig.savefig(os.path.join(out, f"surface_top_{name}_3d.png"), dpi=120, bbox_inches="tight")
         plt.close(fig)
         fis = t[name].fis
         for v in FIXED:
@@ -212,29 +213,30 @@ def top_surfaces(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[
                          "cells": agree["cells"], "agree": agree["agree"], "mismatches": agree["mismatches"]})
             texts[key] = conclusion(key, a, agree, "R1", "R2")
             if v in (0.0, 0.5, 1.0):
-                gradient_map(os.path.join(out, f"gradient_{key}.png"), g, xs, xs, "R1", "R2",
-                             f"Чутливість R, R3 = {v:g}, {NAME_UK[name]}")
-    diff = {v: z_all["additive"][v] - z_all["supervisor"][v] for v in FIXED}
-    fig, axes = plt.subplots(1, len(FIXED), figsize=(3.4 * len(FIXED) + 1, 3.3), squeeze=False)
+                gradients.append((os.path.join(out, f"gradient_{key}.png"), g, xs, xs, xl, yl,
+                                  f"Чутливість R, R3 = {v:g}, {NAME_UK[name]}"))
+    diff = {v: z_all["additive"][v] - z_all["non_overestimating"][v] for v in FIXED}
+    fig, axes = plt.subplots(1, len(FIXED), figsize=(3.6 * len(FIXED) + 1.2, 3.6), squeeze=False, sharey=True)
     limit = max(0.05, max(float(np.abs(d).max()) for d in diff.values()))
-    mesh = None
+    image = None
     for ax, v in zip(axes[0], FIXED, strict=True):
-        mesh = ax.imshow(diff[v], origin="lower", extent=(0, 1, 0, 1), cmap="RdBu_r", vmin=-limit, vmax=limit)
+        image = plotting.heatmap(ax, diff[v], (0, 1, 0, 1), plotting.DIFFERENCE_CMAP, (-limit, limit), contours=None)
         ax.set_title(f"R3 = {v:g}", fontsize=10)
-        ax.set_xlabel("R1 — повітря", fontsize=8)
-        ax.set_ylabel("R2 — відео", fontsize=8)
-    fig.colorbar(mesh, ax=axes[0].tolist(), label="R(сума рівнів) − R(керівника)", shrink=0.85)
-    fig.savefig(os.path.join(out, "top_difference.png"), dpi=130, bbox_inches="tight")
+        ax.set_xlabel(xl, fontsize=7)
+    axes[0][0].set_ylabel(yl, fontsize=8)
+    plotting.colourbar(fig, image, axes[0].tolist(), "R(адитивний) − R(без завищення)", shrink=0.85)
+    fig.suptitle("Різниця адитивного підходу і підходу без завищення небезпеки", fontsize=11)
+    fig.savefig(os.path.join(out, "top_difference.png"), dpi=150, bbox_inches="tight")
     plt.close(fig)
     for v, d in diff.items():
-        rows.append({"surface": f"top_difference_r3_{v:g}", "title_uk": f"R(сума рівнів) − R(керівника), R3 = {v:g}",
+        rows.append({"surface": f"top_difference_r3_{v:g}", "title_uk": f"R(адитивний) − R(без завищення), R3 = {v:g}",
                      "min": round(float(d.min()), 4), "max": round(float(d.max()), 4),
                      "mean": round(float(d.mean()), 4), "share_higher": round(float((d > 0.01).mean()), 4)})
     texts["top_difference"] = (
-        "Таблиця суми рівнів ніде не дає нижчого R, ніж таблиця керівника: різниця від "
+        "Адитивний підхід ніде не дає нижчого R, ніж підхід без завищення небезпеки: різниця від "
         f"{min(float(d.min()) for d in diff.values()):.2f} до {max(float(d.max()) for d in diff.values()):.2f}. "
-        "Вона вища там, де кілька входів одночасно помірні або один високий, а інший помірний — сума рівнів "
-        "піднімає рівень, а таблиця керівника бере найвищий.")
+        "Він дає вищий R там, де кілька входів одночасно помірні або один високий, а інший помірний: сума рівнів "
+        "піднімає рівень, а підхід без завищення небезпеки бере найвищий.")
 
 
 def corridor_width(points: int, out: str, rows: List[Dict[str, Any]], texts: Dict[str, str]) -> None:
@@ -249,19 +251,21 @@ def corridor_width(points: int, out: str, rows: List[Dict[str, Any]], texts: Dic
             if r["gas"] == "pm2_5" and r["dataset"] == "epa_smoke" and "скориговані" in r["sensor"]:
                 deltas["PMS5003 (корекція EPA)"] = float(r["delta_x"])
     xs, ys = np.linspace(0, 1.2, points), np.linspace(-1, 1, points)
-    fig, axes = plt.subplots(1, len(deltas), figsize=(5.2 * len(deltas), 4.0), squeeze=False)
-    for ax, (label, delta) in zip(axes[0], deltas.items(), strict=True):
+    widths = {}
+    for label, delta in deltas.items():
         def width(x, y, delta=delta):
             return (infer_interval(fis, {"concentration": x, "dynamics": y}, {"concentration": delta}) or {}).get(
                 "width", 0.0)
 
-        w = surface_of(width, xs, ys)
-        mesh = ax.imshow(w, origin="lower", extent=(0, 1.2, -1, 1), aspect="auto", cmap="viridis", vmin=0,
-                         vmax=0.3)
+        widths[label] = surface_of(width, xs, ys)
+    top = max(0.05, float(np.ceil(max(float(w.max()) for w in widths.values()) * 20) / 20))
+    fig, axes = plt.subplots(1, len(deltas), figsize=(6.0 * len(deltas), 4.6), squeeze=False, sharey=True)
+    image = None
+    for ax, (label, delta) in zip(axes[0], deltas.items(), strict=True):
+        w = widths[label]
+        image = plotting.heatmap(ax, w, (0, 1.2, -1, 1), limits=(0.0, top), contours=None)
         ax.set_title(f"{label}: δ_x = {delta:.3f}", fontsize=10)
-        ax.set_xlabel("C / C_cr (PM2.5)", fontsize=8)
-        ax.set_ylabel("ΔC / C_cr за хвилину", fontsize=8)
-        fig.colorbar(mesh, ax=ax, label="y_r − y_l")
+        ax.set_xlabel("C / C_cr (PM2.5), частка критичної концентрації", fontsize=8)
         key = f"it2_width_{'raw' if 'сирі' in label else 'epa'}"
         rows.append({"surface": key, "title_uk": f"Ширина коридору типу 2, PM2.5, {label}", "delta_x": delta,
                      "min": round(float(w.min()), 4), "max": round(float(w.max()), 4),
@@ -270,25 +274,37 @@ def corridor_width(points: int, out: str, rows: List[Dict[str, Any]], texts: Dic
         texts[key] = (f"З похибкою сенсора δ_x = {delta:.3f} (частка C_cr) коридор має ширину до {w.max():.2f} "
                       f"(середня {w.mean():.3f}); найширший він біля C/C_cr = {xs[imax[1]]:.2f}, де вхід переходить "
                       "між термами, і нульовий там, де вхід усередині плато одного терма.")
+    axes[0][0].set_ylabel("ΔC / C_cr за Δt, частка C_cr", fontsize=8)
+    plotting.colourbar(fig, image, axes[0].tolist(), "y_r − y_l, ширина коридору (шкала R)", shrink=0.9)
     fig.suptitle("Ширина коридору інтервального типу 2 для PM2.5 з виміряною похибкою сенсорів", fontsize=11)
-    fig.tight_layout()
-    fig.savefig(os.path.join(out, "it2_width_pm25.png"), dpi=130)
+    fig.savefig(os.path.join(out, "it2_width_pm25.png"), dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
-def run(points: int = 101, seed: int = 42) -> Dict[str, Any]:
+def run(points: int = plotting.POINTS, seed: int = 42) -> Dict[str, Any]:
     out = out_dir("T2")
+    for name in os.listdir(out):                       # no leftovers of an earlier run
+        if name.endswith((".png", ".csv", ".json", ".md")):
+            os.remove(os.path.join(out, name))
     record = run_record("T2", seed, points=points)
     rows: List[Dict[str, Any]] = []
     texts: Dict[str, str] = {}
-    lower_surfaces(points, out, rows, texts)
-    top_surfaces(points, out, rows, texts)
+    gradients: List[tuple] = []
+    lower_surfaces(points, out, rows, texts, gradients)
+    top_surfaces(points, out, rows, texts, gradients)
     corridor_width(points, out, rows, texts)
+    vmax = float(np.ceil(max(np.percentile(g[1], 99.5) for g in gradients)))      # one scale for every gradient map
+    for path, g, xs, ys, xl, yl, title in gradients:
+        gradient_map(path, g, xs, ys, xl, yl, title, vmax)
     write_csv(os.path.join(out, "surfaces.csv"), rows, record)
-    write_json(os.path.join(out, "analysis.json"), {"record": record, "surfaces": rows, "conclusions": texts})
+    write_json(os.path.join(out, "analysis.json"), {"record": record, "gradient_scale": vmax, "surfaces": rows,
+                                                    "conclusions": texts})
     lines = ["# T2 — поверхні «вхід → вихід»", "", f"Сітка {points} × {points}; seed {seed}, git "
              f"{record['git_commit']}, конфіг {record['config_hash']}. Плато: |∇R| < {PLATEAU} на весь діапазон "
-             "входу. Кольорова шкала всіх теплових карт — [0, 1]; пунктир — межі рівнів L/M/H/HH.", ""]
+             "входу. Усі поверхні виходу намальовано однією кольоровою шкалою viridis на [0, 1] з неперервною "
+             "легендою; пунктир — межі рівнів L/M/H/HH. Карти чутливості — одна шкала |∇R| від 0 до "
+             f"{vmax:g} (чорне — плато). Згладжування — лише при малюванні (білінійна інтерполяція зображення), "
+             "обчислені значення не змінено.", ""]
     for key, text in texts.items():
         lines += [f"**{key}.** {text}", ""]
     with open(os.path.join(out, "summary.md"), "w", encoding="utf-8") as f:
@@ -298,7 +314,7 @@ def run(points: int = 101, seed: int = 42) -> Dict[str, Any]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--points", type=int, default=101)
+    ap.add_argument("--points", type=int, default=plotting.POINTS)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args(argv)
     run(args.points, args.seed)

@@ -5,7 +5,7 @@ rollback. Nothing changes ``config/fuzzy.yaml`` without an approval record.
     python -m tools.rules status
     python -m tools.rules propose candidate.yaml               # validation + gate report, nothing applied
     python -m tools.rules approve <proposal_id> --by "Name" --role security_owner --comment "…"
-    python -m tools.rules rollback <version> --by "Name" --role supervisor --comment "…"
+    python -m tools.rules rollback <version> --by "Name" --role reviewer --comment "…"
 
 Storage (``rules.dir``, default ``data/rules``): ``proposals/<id>/`` (candidate.yaml, gate.json, gate.md),
 ``versions/<sha256>.yaml`` (every deployed rule base, for rollback), ``changelog.jsonl`` (append-only: baseline /
@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional
 if __package__ in (None, ""):  # allow `python tools/rules.py`
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-ROLES = ("security_owner", "supervisor", "author")
+ROLES = ("security_owner", "reviewer", "author")
 RULES_DIR = "data/rules"
 CONFIG = "config/fuzzy.yaml"
 

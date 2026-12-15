@@ -35,11 +35,11 @@ def test_document_builds_and_follows_the_writing_rules(built):
         "Верхній рівень",
         "Невизначеність і нечіткий коридор",
         "Калібрування",
-        "Відповіді на запитання керівника",
+        "Відповіді на запитання щодо системи",
     ):
         assert section in part1, section
     for slide in ("Слайд 8, п. 1", "Слайди 9–11", "Слайд 14", "Слайд 22", "Слайд 25", "Слайд 26"):
-        assert slide in part1, slide  # every supervisor question answered
+        assert slide in part1, slide  # every question answered
     assert "заплановано" in result["texts"]["part2_multiagent.md"].lower()
 
 

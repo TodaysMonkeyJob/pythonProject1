@@ -2,13 +2,13 @@
  "record": {
   "task": "T1",
   "seed": 42,
-  "git_commit": "2a8911acfb88+changes",
-  "config_hash": "c15eec2a8bf5",
-  "date": "2026-12-15 01:08"
+  "git_commit": "79ee6b0e47dc+changes",
+  "config_hash": "c38366fa887e",
+  "date": "2026-12-15 10:26"
  },
  "samples": 150000,
  "checked": 100000,
- "uniform_supervisor": {
+ "uniform_non_overestimating": {
   "n": 100000,
   "L": 0.0,
   "M": 0.0003,
@@ -30,7 +30,7 @@
   "p05": 0.8717,
   "p95": 0.8893
  },
- "realistic_supervisor": {
+ "realistic_non_overestimating": {
   "n": 50000,
   "L": 0.0106,
   "M": 0.8033,
@@ -52,7 +52,7 @@
   "p05": 0.2259,
   "p95": 0.8493
  },
- "monotonic_supervisor": {
+ "monotonic_non_overestimating": {
   "violations": 3274,
   "worst": -0.0109,
   "by_input": {

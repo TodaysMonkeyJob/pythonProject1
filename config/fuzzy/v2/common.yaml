@@ -1,9 +1,9 @@
-# V2 (TOD-56 / TOD-57) term sets shared by every rule-table system of the supervisor's spec (1 Dec 2026).
+# V2 (TOD-56 / TOD-57) term sets shared by every rule-table system of the spec (1 Dec 2026).
 # Every risk output — R_AS, R_IR, R_PM2.5, R1, R2, R3, R_total — uses the same four terms L, M, H, HH on [0, 1];
 # a lower system's crisp output is the upper system's input on the same terms.
 #
 # source: the spec's output figure (approximate reading, the exact figure file is not in the repository): four
-# evenly spaced triangles with shoulders at 0 and 1 (a Ruspini partition). Check: the supervisor's worked example
+# evenly spaced triangles with shoulders at 0 and 1 (a Ruspini partition). Check: the spec's worked example
 # R_AS 0.1, R_IR 0.05, R_PM2.5 0.25 → R1 ≈ 0.4 by hand; this definition gives 0.4344 (tests/test_fuzzy_table.py).
 risk:
   universe: [0, 1]
@@ -14,14 +14,14 @@ risk:
     HH: [trap, 0.667, 1, 1, 1]
 
 # TOD-58 inputs of the air-pollution lower-level systems (R_AS, R_IR, R_PM2.5). source: the spec's input figures
-# (approximate reading, "from figure" — replace with the exact breakpoints once the supervisor's source file is in
+# (approximate reading, "from figure" — replace with the exact breakpoints once the spec's source file is in
 # the repository).
 concentration:    # x = C_g / C_g^cr: the group's mixture index Σ c / c_crit (1.0 = the critical level), clipped to 1.2
   universe: [0, 1.2]
   terms:
     safe: [trap, 0, 0, 0, 0.25]           # безпечна
     moderate: [tri, 0.02, 0.25, 0.5]      # помірна
-    dangerous: [tri, 0.25, 0.5, 1.0]      # небезпечна (peak 0.5: the supervisor's review)
+    dangerous: [tri, 0.25, 0.5, 1.0]      # небезпечна (peak 0.5: the Part 1 review)
     critical: [trap, 0.5, 1.0, 1.2, 1.2]  # критична: 1 from the critical level up
 dynamics:         # d = x(t) − x(t − Δt): change of the mixture index over Δt, in units of the critical level
   universe: [-1, 1]
@@ -46,7 +46,7 @@ motion:           # m = share of the frame moving after background removal (moti
     H: [tri, 0.1, 0.2, 0.5]
     HH: [trap, 0.3, 0.5, 1, 1]
 
-# TOD-60 inputs of the acoustic system R3 — a proposal, to confirm with the supervisor (the spec names the inputs, not
+# TOD-60 inputs of the acoustic system R3 — a proposal, to be confirmed by a domain expert (the spec names the inputs, not
 # their terms).
 loudness:         # dB above this microphone's background (audio_level; background seeded from the TOD-54 calibration)
   universe: [0, 40]

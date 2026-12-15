@@ -1,12 +1,12 @@
 """
-V2-6 (TOD-62) verification pack of the V2 system (supervisor's spec of 2026-12-01) → ``reports/v2/``::
+V2-6 (TOD-62) verification pack of the V2 system (the spec of 2026-12-01) → ``reports/v2/``::
 
     python -m tools.v2_report [--out reports/v2] [--seed 42] [--no-scenarios]
 
 * ``rules.md`` — every rule-table system in the spec's form (air lower ×3, R1, video 24, acoustic 9, top 64);
 * ``surfaces/`` + ``monotonicity.md`` — a surface per system and table; the table check (output terms never fall
   along a row / column of a table) and the numeric check (falls of the crisp output on a grid);
-* ``golden.md`` — the supervisor's R1 example and one worked example per subsystem and the top level (inputs → fired
+* ``golden.md`` — the spec's R1 example and one worked example per subsystem and the top level (inputs → fired
   rules → output);
 * ``it2_example.md`` — the type-2 corridor on the V2 hierarchy (extension);
 * ``metrics.md`` / ``metrics.json`` / ``scenarios.csv`` / ``relabel.md`` — the 50 Article 1 scenarios through V1
@@ -53,7 +53,7 @@ def golden(directory: str = V2_DIR, gases: str = os.path.join("config", "gases.y
     systems = load_all(directory)
     out: Dict[str, Dict[str, Any]] = {}
     r1 = systems["r1"].infer(SPEC_R1)
-    out["spec_r1"] = {"title": "Приклад керівника: R1 з R_AS, R_IR, R_PM2.5", "inputs": SPEC_R1, "result": r1}
+    out["spec_r1"] = {"title": "Приклад зі специфікації: R1 з R_AS, R_IR, R_PM2.5", "inputs": SPEC_R1, "result": r1}
 
     air = AirPollution(Hierarchy(directory), GasTable.load(gases))
     readings = {"ec-1": [("ammonia", 165, "ppm"), ("chlorine", 5, "ppm")], "co2": [("carbon_dioxide", 4000, "ppm")],
@@ -74,7 +74,7 @@ def golden(directory: str = V2_DIR, gases: str = os.path.join("config", "gases.y
                        "inputs": {"threat": threat["threat"], "loudness": 28.0, "words": threat["words"],
                                   "dangerous": threat["dangerous"]}, "result": acoustic}
 
-    # the top level on three moderate subsystems (supervisor: all three M → H)
+    # the top level on three moderate subsystems (non-overestimating approach: all three M → H)
     hierarchy = Hierarchy(directory)
     top = TopLevelV2(hierarchy, directory)
     calm_air = AirPollution(Hierarchy(directory), GasTable.load(gases))
@@ -250,7 +250,7 @@ def scenarios(out_dir: str, seed: int) -> Dict[str, Any]:
 
 
 NAMES = {"v1_tri_it2": "V1 (deployed: triangular, IT2)", "v1_tri_type1": "V1 type-1",
-         "v2": "V2 shipped (supervisor top table, pass_up activations)",
+         "v2": "V2 shipped (non-overestimating top table, pass_up activations)",
          "v2_additive": "V2 additive top table", "v2_centroid": "V2 pass_up centroid (the spec literally)",
          "v2_peaks": "V2 pass_up peaks (TOD-61)", "v2 (original labels)": "V2 shipped on the original labels"}
 

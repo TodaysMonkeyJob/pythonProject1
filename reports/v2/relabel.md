@@ -1,6 +1,6 @@
 # Relabelled scenarios for V2 (V2-6 / TOD-62)
 
-Status: draft — author's relabelling, to be confirmed by the supervisor.
+Status: draft — author's relabelling, to be confirmed by a domain expert.
 
 V2 has no background-noise type and no speaker identity (TOD-60). A scenario whose label rested on them gets the level an expert gives from what V2 still observes (loudness, words). Source: `experiments/hfs/relabel_v2.yaml`.
 

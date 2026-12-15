@@ -3,8 +3,8 @@
 # whose expected level rested on one of them gets the level an expert gives from what V2 can still observe —
 # loudness above the background and the words. L1 (TOD-63): the danger-word lexicon holds only threats to life or
 # health, so a scenario resting on an interjection («ой») is relabelled too. Every other scenario keeps its label. Draft by the author, to be
-# confirmed by the supervisor together with the other labels.
-status: draft — author's relabelling, to be confirmed by the supervisor
+# confirmed by a domain expert together with the other labels.
+status: draft — author's relabelling, to be confirmed by a domain expert
 labels:
   a03: {from: medium, to: low, removed: speaker identity,
         why: "an unknown voice talking normally — without speaker identity only calm words at normal loudness remain"}

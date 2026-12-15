@@ -1,5 +1,5 @@
-# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
-id,set,group,expected,event_start_s,description_uk,supervisor_max,supervisor_sustained,supervisor_final,supervisor_peak_r,supervisor_delay_s,supervisor_changes,additive_max,additive_sustained,additive_final,additive_peak_r,additive_delay_s,additive_changes
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
+id,set,group,expected,event_start_s,description_uk,non_overestimating_max,non_overestimating_sustained,non_overestimating_final,non_overestimating_peak_r,non_overestimating_delay_s,non_overestimating_changes,additive_max,additive_sustained,additive_final,additive_peak_r,additive_delay_s,additive_changes
 s_bg_000,semi,background,HH,115.314257,Записаний фон (uci_occupancy) + spike ammonia до 0.71 C_cr,HH,HH,M,0.8893,0.7,71,HH,HH,M,0.8893,0.7,71
 s_bg_001,semi,background,M,154.916059,Записаний фон (uci_occupancy) + spike pm2_5 до 0.25 C_cr,H,H,L,0.528,1.1,1,H,H,L,0.528,1.1,1
 s_bg_002,semi,background,HH,161.057087,Записаний фон (senseurcity) + slow_rise ammonia до 1.28 C_cr,HH,HH,HH,0.8893,24.9,8,HH,HH,HH,0.8893,24.9,8

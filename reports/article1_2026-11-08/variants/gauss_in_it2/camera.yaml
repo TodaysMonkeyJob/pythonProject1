@@ -17,7 +17,7 @@ variables:
     source:
       universe:
         kind: requirement
-        text: N_unknown / (N_unknown + N_known) in view — a share, not a head count (supervisor, slides 9–11)
+        text: N_unknown / (N_unknown + N_known) in view — a share, not a head count (requirements, slides 9–11)
       terms:
         kind: design
         text: A6 Gaussian variant of the triangular terms (same centre, same width at μ = 0.5)

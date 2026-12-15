@@ -1,4 +1,4 @@
-# V2 (TOD-56 / TOD-59) video subsystem R2. Supervisor's spec (1 Dec 2026): share of unidentified persons × motion
+# V2 (TOD-56 / TOD-59) video subsystem R2. Spec (1 Dec 2026): share of unidentified persons × motion
 # intensity, two tables chosen by the crisp switch ACTIV (not fuzzified). 24 rules = 8 common (equal in both tables,
 # bold in the printout) + 8 for ACTIV = true + 8 for ACTIV = false.
 #

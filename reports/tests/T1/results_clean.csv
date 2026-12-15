@@ -1,5 +1,5 @@
-# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
-id,set,group,expected,event_start_s,description_uk,supervisor_max,supervisor_sustained,supervisor_final,supervisor_peak_r,supervisor_delay_s,supervisor_changes,additive_max,additive_sustained,additive_final,additive_peak_r,additive_delay_s,additive_changes
+# seed=42 git=79ee6b0e47dc+changes config=c38366fa887e
+id,set,group,expected,event_start_s,description_uk,non_overestimating_max,non_overestimating_sustained,non_overestimating_final,non_overestimating_peak_r,non_overestimating_delay_s,non_overestimating_changes,additive_max,additive_sustained,additive_final,additive_peak_r,additive_delay_s,additive_changes
 c01,clean,calm,L,,"Порожнє приміщення вдень: чисте повітря, тиша",M,L,L,0.1749,,9,M,L,L,0.1749,,9
 c02,clean,calm,L,,"Порожнє приміщення вночі (нікого не має бути): чисте повітря, тиша",M,L,L,0.1742,,16,M,L,L,0.1742,,16
 c03,clean,calm,L,,"Працівники на місці: троє відомих, звичайна розмова",M,L,L,0.1731,,10,M,L,L,0.1731,,10

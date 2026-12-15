@@ -115,7 +115,7 @@ def test_particles_and_gas_together_raise_r1():
     assert b["nodes"]["r_pm25"]["term"] == "H" and b["r1"]["term"] == "HH"     # H row, H column → HH
 
 
-def test_supervisor_r1_example_with_the_shipped_table():
+def test_spec_r1_example_with_the_shipped_table():
     r1 = TableFIS.load(os.path.join(V2, "r1.yaml"))
     assert r1.infer({"r_as": 0.1, "r_ir": 0.05, "r_pm25": 0.25})["value"] == pytest.approx(0.4344, abs=1e-3)
     assert len(TableFIS.load(os.path.join(V2, "air_lower.yaml")).rules()) == 12 and len(r1.rules()) == 16
