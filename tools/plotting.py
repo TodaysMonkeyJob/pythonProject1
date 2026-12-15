@@ -6,7 +6,7 @@ image, never as blocks.
   are spread over processes (``fork``) when there are many points. The values are never smoothed or filtered.
 * ``heatmap(ax, z, extent)`` — ``imshow`` with bilinear interpolation (drawing only), one perceptually uniform colour
   map and the same scale [0, 1] for every output surface, optional thin contour lines at the level boundaries.
-* ``gradient(z, xs, ys)`` — |∇R| per whole input range on the same grid; ``gradient_heatmap`` draws it the same way.
+* ``gradient(z, xs, ys)`` — |∇R| per whole input range on the same grid (for the numbers; not drawn, TOD-81).
 * ``surface3d(ax, xs, ys, z)`` — a fine mesh (every grid point up to ``MESH``), smooth shading, no mesh lines.
 """
 import multiprocessing
@@ -20,18 +20,17 @@ MESH = 201                       # largest mesh of a 3-D surface (points per inp
 CMAP = "viridis"                 # every output surface on [0, 1]
 LIMITS = (0.0, 1.0)
 LEVEL_BOUNDS = (1 / 6, 0.5, 5 / 6)   # L/M, M/H, H/HH: midpoints between the peaks of the risk terms
-AXIS_UK = {"concentration": "C_g / C_g^cr, частка критичної концентрації",
-           "dynamics": "ΔC_g / C_g^cr за Δt, частка C_cr",
-           "r_as_or_ir": "R_AS АБО R_IR, ризик 0–1", "r_pm25": "R_PM2.5, ризик 0–1",
-           "share": "Частка неідентифікованих N_unk / N, 0–1", "intensity": "Інтенсивність руху, 0–1",
+AXIS_UK = {"concentration": r"$C_g\,/\,C_g^{cr}$, частка критичної концентрації",
+           "dynamics": r"$\Delta C_g\,/\,C_g^{cr}$ за $\Delta t$, частка критичної",
+           "r_as_or_ir": r"$R_{AS}$ АБО $R_{IR}$, ризик 0–1", "r_pm25": r"$R_{PM2.5}$, ризик 0–1",
+           "share": r"Частка неідентифікованих $N_{unk}\,/\,N$, 0–1", "intensity": "Інтенсивність руху, 0–1",
            "threat": "Рівень загрози фрагмента, 0–1", "loudness": "Гучність над фоном, дБ",
            "r1": "R1 — повітря, ризик 0–1", "r2": "R2 — відео, ризик 0–1", "r3": "R3 — звук, ризик 0–1"}
-OUTPUT_UK = {"r_g": "R_g", "r1": "R1", "r2": "R2", "r3": "R3", "r": "R"}
-TITLE_UK = {"air_lower": "Повітря, нижній рівень R_g", "r1": "Забруднення повітря R1", "video": "Відео R2",
+OUTPUT_UK = {"r_g": "$R_g$", "r1": "R1", "r2": "R2", "r3": "R3", "r": "R"}
+TITLE_UK = {"air_lower": "Повітря, нижній рівень $R_g$", "r1": "Забруднення повітря R1", "video": "Відео R2",
             "acoustic": "Звук R3", "top": "Загальна загроза R"}
 SWITCH_UK = {"true": "ACTIV = так (людей очікують)", "false": "ACTIV = ні (нікого не має бути)",
              "non_overestimating": "підхід без завищення небезпеки", "additive": "адитивний підхід"}
-GRADIENT_CMAP = "magma"
 DIFFERENCE_CMAP = "RdBu_r"
 
 _FN: Optional[Callable[[float, float], float]] = None

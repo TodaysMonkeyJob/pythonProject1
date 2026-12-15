@@ -398,8 +398,10 @@ def plots(out: str, stages: List[Dict[str, Any]], cams: List[Dict[str, Any]], lo
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    from tests.campaign.t6 import stage_uk       # TOD-81: Ukrainian stage names in the figures
+
     fig, ax = plt.subplots(figsize=(9, 0.32 * len(stages) + 1.5))
-    names = [s["stage"] for s in stages]
+    names = [stage_uk(s["stage"]) for s in stages]
     y = np.arange(len(stages))
     ax.barh(y, [s["p50_ms"] for s in stages], color="#3182bd", label="p50")
     ax.scatter([s["p95_ms"] for s in stages], y, color="#e6550d", marker="|", s=120, label="p95")
@@ -439,7 +441,7 @@ def plots(out: str, stages: List[Dict[str, Any]], cams: List[Dict[str, Any]], lo
     if lat:
         fig, ax = plt.subplots(figsize=(7, 3.4))
         for k, v in lat.items():
-            ax.hist(v, bins=60, histtype="step", linewidth=1.5, label=k.replace("end to end: ", ""))
+            ax.hist(v, bins=60, histtype="step", linewidth=1.5, label=stage_uk(k).replace("наскрізно: ", ""))
         ax.set_xlabel("мс")
         ax.set_ylabel("кількість рішень")
         ax.legend(fontsize=7)

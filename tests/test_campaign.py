@@ -126,19 +126,32 @@ def test_wer_and_report_numbers():
     assert num(0.4344, 2) == "0,43" and num(None) == "—" and pct(0.25) == "25 %"
 
 
-def test_report_includes_every_result_file():
-    """TOD-78: every result file of T1a–T5 is linked in the report, every figure is shown"""
+def test_report_reads_without_the_code():
+    """TOD-81: no file / stage / code names in the report, every citation resolves, no sensitivity maps"""
+    import re
+
     from tests.campaign.common import REPORTS
-    from tests.campaign.t6 import inventory
+    from tests.campaign.t6 import REFERENCES, check_text
 
     with open(os.path.join(REPORTS, "REPORT_uk.md"), encoding="utf-8") as f:
         text = f.read()
-    files = inventory()
-    assert files and all(f["text"] for f in files)                                       # every file described
-    for f in files:
-        assert f"]({f['path']})" in text, f["path"]
-        if f["figure"]:
-            assert f"]({f['path']})\n\n*Рисунок" in text, f["path"]
+    assert check_text(text) == []
+    body, _, refs = text.partition("## Список джерел")
+    groups = [g for g in re.findall(r"\[(\d+(?:, \d+)*)\]", body) if not g.startswith("0")]   # not «[0, 1]»
+    cited = {int(n) for group in groups for n in group.split(", ")}
+    assert cited == set(range(1, len(REFERENCES) + 1))                                 # every entry cited, none missing
+    assert all(f"[{n}] " in refs for n in cited) and "DOI:" in refs
+    assert "gradient_" not in text and "|∇R|" not in text.replace("$|\\nabla R|$", "")
+    numbers = [int(n) for n in re.findall(r"\*Рисунок (\d+)\.", text)]
+    assert numbers == list(range(1, len(numbers) + 1))
+
+
+def test_report_check_finds_internal_names():
+    from tests.campaign.t6 import check_text
+
+    assert check_text("Джерело: T1/scores.csv")
+    assert check_text("політика absent_L") and check_text("на Apple M2") and check_text("через Azure")
+    assert check_text("![x](T2/surface.png)\n\n$x_g = c_i^{cr}$ — частка") == []         # links and formulas are fine
 
 
 def test_report_constants_come_from_the_configs():
