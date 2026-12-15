@@ -124,3 +124,26 @@ def test_wer_and_report_numbers():
     assert wer("Він з ножем!", "він з ножем") == {"errors": 0, "words": 3}
     assert wer("Допоможіть, будь ласка", "Допомолжеть будь злазка") == {"errors": 2, "words": 3}
     assert num(0.4344, 2) == "0,43" and num(None) == "—" and pct(0.25) == "25 %"
+
+
+def test_report_includes_every_result_file():
+    """TOD-78: every result file of T1a–T5 is linked in the report, every figure is shown"""
+    from tests.campaign.common import REPORTS
+    from tests.campaign.t6 import inventory
+
+    with open(os.path.join(REPORTS, "REPORT_uk.md"), encoding="utf-8") as f:
+        text = f.read()
+    files = inventory()
+    assert files and all(f["text"] for f in files)                                       # every file described
+    for f in files:
+        assert f"]({f['path']})" in text, f["path"]
+        if f["figure"]:
+            assert f"]({f['path']})\n\n*Рисунок" in text, f["path"]
+
+
+def test_report_constants_come_from_the_configs():
+    from tests.campaign.t6 import constants
+
+    c = constants()
+    assert c["lm_boundary"] == pytest.approx(1 / 6, abs=1e-3) and c["l_centroid"] == pytest.approx(1 / 9, abs=1e-3)
+    assert c["sustain_s"] == c["sustain"] * c["step_s"] and 0 < c["pm25_background_x"] < c["moderate_start"] * 2

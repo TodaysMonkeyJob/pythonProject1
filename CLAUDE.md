@@ -569,6 +569,13 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   old behaviour until the choice is confirmed), `modules/trust/health.ReadingHealth` in `DriverPoller` (driver-mode
   gas: sensor_error after `error_polls`, flat non-zero readings, spikes, noisy → `device_health`), malformed gas
   readings (`"abc"`, NaN) skipped instead of crashing the HFS (`gas_normalize._value`).
+- T6 report (TOD-78): `REPORT_uk.md` sections 1–7 follow the issue (set-up with platform + package versions and
+  data sizes, surfaces, data results + both approaches, configurations / failures + chosen policy, speech, performance,
+  conclusions with data / hardware limits) + appendix A (every result file of T1a–T5, `t6.inventory()` / `DESCRIBE`)
+  and B (every other figure). Every number names its source file; setting numbers (terms, windows, steps) come from
+  `t6.constants()` (configs + `runner.SUSTAIN` / `WARMUP`, `t3.FAULT_LEAD_S`), never typed. Ukrainian labels:
+  `STAGE_UK`, `GROUP_UK`, `SENSOR_UK`, `T4_UK`. The PDF turns `##` sections into numbered chapters. A new result file
+  needs a `DESCRIBE` entry (`tests/test_campaign.py` checks every file is linked and described).
 - T2-fix (TOD-80): one name for the top-level approaches everywhere — `non_overestimating` «підхід без завищення
   небезпеки» (default) | `additive` «адитивний підхід»; describe them by what they do, never by who proposed them.
   `modules/hfs/v2/top.py` `LEGACY_TABLES` reads the old config value silently (the only allowed occurrence; checked by
