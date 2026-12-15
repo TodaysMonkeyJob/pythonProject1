@@ -51,6 +51,12 @@ class DriverPoller:
         self.result: Dict[str, Any] = {"sensors": [], "unknown": [], "errors": []}
         self.discovered_at = float("-inf")
         self.discovery = None
+        self.health: Dict[str, Any] = {}                # device_id → (ReadingHealth, HealthPublisher), TOD-72
+        from modules.trust.health import registry_config
+
+        registry = registry_config(self.config)
+        self.health_cfg = (registry or {}).get("gas") if registry is not None else None
+        self.health_refresh = float(((registry or {}).get("health") or {}).get("refresh_sec", 300))
 
     def _discovery(self):
         from drivers.gas.discovery import Discovery, load_config
@@ -153,6 +159,7 @@ class DriverPoller:
             logger.warning(f"gas sensor {desc.model} ({desc.device_id}): {e}")
             self.emit("alert", {"reason": "sensor_error", "sensor_id": desc.device_id, "driver": desc.driver,
                                 "error": str(e)}, severity="warning", device_id=desc.device_id)
+            self._health(desc.device_id, None)
             return False
         calibrator = self.calibrators.get(desc.device_id)
         if calibrator is not None:
@@ -175,11 +182,38 @@ class DriverPoller:
         base = {"driver": desc.driver, "sensor_model": desc.model, "sensor_id": desc.device_id}
         if readings:
             self.emit("gas_reading", {"readings": readings, **base}, device_id=desc.device_id)
+            self._health(desc.device_id, readings)
         if indices:
             self.emit("air_quality_index", {"indices": indices, **base,
                                             **({"validity": values["validity"]} if "validity" in values else {})},
                       device_id=desc.device_id)
         return bool(readings or indices)
+
+    def _health(self, device_id: str, readings: Optional[List[Dict[str, Any]]]) -> None:
+        """TOD-72: read errors in a row, frozen / spiky / noisy readings → ``device_health`` of the sensor"""
+        if self.health_cfg is None:
+            return
+        from modules.hfs.gas_normalize import UnitError, default_table
+        from modules.trust.health import HealthPublisher, ReadingHealth
+
+        if device_id not in self.health:
+            emit = lambda type_, payload, **kw: self.emit(type_, payload, device_id=device_id, **kw)  # noqa: E731
+            self.health[device_id] = (ReadingHealth(self.health_cfg), HealthPublisher(emit, "gas",
+                                                                                      self.health_refresh))
+        monitor, publisher = self.health[device_id]
+        if readings is None:
+            failing = monitor.error()
+        else:
+            ratios = {}
+            for item in readings:
+                substance = default_table().get(item["gas"])
+                try:
+                    if substance is not None:
+                        ratios[substance.name] = substance.ratio(float(item["concentration"]), item["unit"])
+                except (UnitError, TypeError, ValueError):
+                    continue
+            failing = monitor.observe(ratios)
+        publisher.publish(failing, self.clock())
 
     @staticmethod
     def _item(q, gas: str, value: float) -> Dict[str, Any]:

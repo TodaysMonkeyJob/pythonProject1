@@ -1,0 +1,17 @@
+id: c64
+set: clean
+description_uk: 'Лише мікрофон: звичайна розмова'
+location: {camera: false, gas: false, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: null
+expected_level: L
+source: generated
+tags: [config, calm]
+camera:
+  persons: []
+  motion: {kind: const, value: 0.0}
+audio:
+  loudness: {kind: const, value: 8}
+  speech:
+  - {t: 40, text: 'Сьогодні гарна погода, підемо на обід о першій', loudness_db: 8}

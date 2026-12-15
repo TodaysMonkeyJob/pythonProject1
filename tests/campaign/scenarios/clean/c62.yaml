@@ -1,0 +1,19 @@
+id: c62
+set: clean
+description_uk: 'Лише камера: працівники на місці'
+location: {camera: true, gas: false, mic: false}
+activ: true
+duration_s: 120.0
+event_start_s: null
+expected_level: L
+source: generated
+tags: [config, calm]
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.06}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

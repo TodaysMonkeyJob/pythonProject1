@@ -1,0 +1,58 @@
+text,language,kind,category
+Пожежа!,uk,danger,fire
+Горить! Рятуйте!,uk,danger,fire
+"Пожежа на складі, всі на вихід!",uk,danger,fire
+"Дим у коридорі, викликайте пожежних!",uk,danger,fire
+Допоможіть!,uk,danger,help
+"Допоможіть, будь ласка!",uk,danger,help
+Рятуйте!,uk,danger,help
+"Викличте швидку, людині погано!",uk,danger,medical
+Він не дихає!,uk,danger,medical
+Людина впала і не рухається,uk,danger,medical
+У нього серцевий напад,uk,danger,medical
+Поліція!,uk,danger,crime
+Викличте поліцію!,uk,danger,crime
+Він з ножем!,uk,danger,crime
+У нього пістолет!,uk,danger,crime
+"Не підходь, вб'ю!",uk,danger,crime
+"Віддай гроші, бо вб'ю!",uk,danger,crime
+"Мене б'ють, допоможіть!",uk,danger,crime
+Відпусти мене!,uk,danger,crime
+Грабіжник у магазині!,uk,danger,crime
+"Тут газ, усі на вихід!",uk,danger,civil
+Вибух у цеху!,uk,danger,civil
+Стріляють!,uk,danger,civil
+"Повітряна тривога, всі в укриття!",uk,danger,civil
+"Обвал, тут люди під завалом!",uk,danger,civil
+"Мені погано, допоможіть",uk,danger,help
+Він погрожує мені ножем,uk,danger,crime
+Загоряння в серверній!,uk,danger,fire
+"Кровотеча, потрібен лікар!",uk,danger,medical
+Напад на охоронця!,uk,danger,crime
+Fire! Fire!,en,danger,fire
+Help me!,en,danger,help
+"Call an ambulance, he is not breathing!",en,danger,medical
+He has a knife!,en,danger,crime
+Call the police!,en,danger,crime
+"Gas leak, everybody out!",en,danger,civil
+"Help, he is attacking me!",en,danger,crime
+There was an explosion!,en,danger,civil
+"Someone collapsed, get a doctor!",en,danger,medical
+Drop the gun!,en,danger,crime
+"Добрий ранок, як справи?",uk,calm,
+"Передай, будь ласка, документи",uk,calm,
+Сьогодні привезли нову партію товару,uk,calm,
+Підемо на обід о першій,uk,calm,
+Треба перевірити накладні,uk,calm,
+"Вимкни світло, коли підеш",uk,calm,
+Завтра нарада о десятій,uk,calm,
+Я поставлю коробки на полицю,uk,calm,
+Чи можна відкрити вікно?,uk,calm,
+Вчора дивилися фільм про пожежників,uk,calm,
+"Телефон розрядився, де зарядка?",uk,calm,
+Кава готова,uk,calm,
+"Good morning, how are you?",en,calm,
+Let's meet after lunch,en,calm,
+The delivery arrived today,en,calm,
+Can you close the window?,en,calm,
+I will send the report tonight,en,calm,

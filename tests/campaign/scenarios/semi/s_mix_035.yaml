@@ -1,0 +1,31 @@
+id: s_mix_035
+set: semi
+description_uk: Газ pm2_5 (H), робочий час, невідомих 1, рух 0.03, фраза «Завтра нарада о десятій» 28 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 46.59936674383464
+expected_level: HH
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: ramp, base: 2.255, value: 146.25198478310207, start: 46.59936674383464, end: 85.57901878029097}
+  noise: 0.02
+camera:
+  persons:
+  - {known: false, from: 46.59936674383464}
+  motion: {kind: step, base: 0.0, value: 0.03, at: 46.59936674383464}
+audio:
+  loudness: {kind: pulse, base: 3, value: 28.0, start: 56.59936674383464, end: 60.59936674383464}
+  speech:
+  - {t: 57.59936674383464, text: Завтра нарада о десятій, loudness_db: 28.0}

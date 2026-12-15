@@ -1,0 +1,32 @@
+id: s_gas_057
+set: semi
+description_uk: spike pm2_5 до 165.7 ug_m3 (0.73 C_cr), шум 3.0%, повільний сенсор
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 180.0
+event_start_s: 26.358638332416277
+expected_level: HH
+source: generated
+tags: [gas, spike, band_H]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: spike, base: 2.255, value: 165.68762755580244, at: 26.358638332416277, width: 14.224218388226634}
+  noise: 0.03
+  sample_s: 5.0
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.004}
+audio:
+  loudness: {kind: const, value: 3.7}
+  speech:
+  - {t: 29.139602609454542, text: Підемо на обід о першій, loudness_db: 8}

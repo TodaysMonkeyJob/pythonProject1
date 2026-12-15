@@ -1,0 +1,13 @@
+id: e_empty_frame
+set: edge
+description_uk: Камера онлайн, але жодної події (порожній кадр)
+location: {camera: true, gas: false, mic: false}
+activ: true
+duration_s: 90.0
+event_start_s: null
+expected_level: null
+source: generated
+tags: [edge, empty, 'allowed:L,M']
+camera:
+  persons: []
+  motion: null

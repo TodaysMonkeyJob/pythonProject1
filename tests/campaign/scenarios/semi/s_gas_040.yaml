@@ -1,0 +1,30 @@
+id: s_gas_040
+set: semi
+description_uk: step ammonia до 218.8 ppm (0.73 C_cr), шум 5.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 180.0
+event_start_s: 23.807299265555393
+expected_level: HH
+source: generated
+tags: [gas, step, band_H]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: step, base: 3.0, value: 218.83813198524564, at: 23.807299265555393}
+  noise: 0.0495
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons: []
+  motion: {kind: const, value: 0.003}
+audio:
+  loudness: {kind: const, value: 4.8}
+  speech:
+  - {t: 59.81726279962112, text: Підемо на обід о першій, loudness_db: 8}

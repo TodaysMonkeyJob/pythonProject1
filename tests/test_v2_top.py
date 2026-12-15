@@ -103,6 +103,36 @@ def test_missing_partial_and_decision_record():
     assert full["fired"]["r"] and "без даних: відео R2" in out["chain_text"]
 
 
+def test_missing_policies():
+    """TOD-72 (T3): a sensor the location does not have vs one that failed"""
+    assert top().missing_policy == {"not_installed": "absent_L", "failed": "absent_L"}        # top.yaml default
+    absent = top().combine(nodes("M", None, "M"), failed=["r2"])
+    assert absent["failed"] == ["r2"] and absent["sensor_fault"] and "unknown_corridor" not in absent
+    assert "збій сенсора: відео R2" in absent["chain_text"] and "без даних" not in absent["chain_text"]
+    two = top(missing_policy={"not_installed": "two_input_table"}).combine(nodes("M", None, "M"))
+    assert two["overall"] == top().combine(nodes("M", None, "M"))["overall"] and two["term"] == "M"   # = slice at L
+    unknown = top(missing_policy={"failed": "unknown_corridor"}).combine(nodes("M", None, "M"), failed=["r2"])
+    lo, hi = unknown["unknown_corridor"]
+    assert lo == pytest.approx(absent["overall"], abs=0.02) and hi >= 0.85      # R2 unknown in [L, HH] → up to HH
+    assert unknown["overall"] == lo and unknown["sensor_fault"] and "рішення за нижньою межею" in unknown["chain_text"]
+    with pytest.raises(ValueError):
+        top(missing_policy={"failed": "guess"})
+
+
+def test_failed_sensor_is_told_from_a_missing_one():
+    from modules.hfs.v2.system import HierarchicalFuzzySystemV2
+
+    clock = Clock()
+    devices = [{"device_id": "cam", "kind": "camera", "location_id": "lab", "status": "offline"},
+               {"device_id": "nh3", "kind": "gas", "location_id": "lab", "status": "online"}]
+    system = HierarchicalFuzzySystemV2({"hfs": {"version": "v2", "it2": False}}, clock=clock,
+                                       devices=lambda: devices, local_now=lambda: datetime(2026, 12, 2, 2, 0))
+    system.observe(ev("gas", "gas_reading", {"gas": "ammonia", "concentration": 100, "unit": "ppm"}, "nh3"))
+    [payload] = system.tick()
+    assert payload["failed"] == ["r2"] and payload["sensor_fault"]             # the camera exists but sends nothing
+    assert set(payload["missing"]) == {"camera", "audio"}                        # no microphone: not installed
+
+
 def test_safety_invariant_on_top():
     t = top()
     safety = {"critical": True, "explosive": True, "text": "Ацетон 3 об.% — 120 % від критичного рівня"}

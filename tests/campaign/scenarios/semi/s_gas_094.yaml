@@ -1,0 +1,37 @@
+id: s_gas_094
+set: semi
+description_uk: step carbon_monoxide до 1472 ppm (1.23 C_cr), шум 5.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 180.0
+event_start_s: 46.019091215035445
+expected_level: HH
+source: generated
+tags: [gas, step, band_HH]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: step, base: 12.0, value: 1472.3531683204344, at: 46.019091215035445}
+  noise: 0.05
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.051}
+audio:
+  loudness: {kind: const, value: 7.5}
+  speech:
+  - {t: 67.7473139100182, text: Підемо на обід о першій, loudness_db: 8}

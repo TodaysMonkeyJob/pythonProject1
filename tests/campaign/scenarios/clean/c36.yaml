@@ -1,0 +1,33 @@
+id: c36
+set: clean
+description_uk: Ацетон 3 об.% — вище критичного рівня і НМВ (вибухонебезпечно)
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 30
+expected_level: HH
+source: generated
+tags: [gas_leak, critical, explosive]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: acetone
+  unit: vol_pct
+  noise: 0.02
+  profile: {kind: step, base: 0, value: 3, at: 30}
+camera:
+  persons: []
+  motion: {kind: const, value: 0.0}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

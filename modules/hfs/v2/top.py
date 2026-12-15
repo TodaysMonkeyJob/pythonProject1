@@ -9,13 +9,16 @@ three M → H; any HH → HH) | ``additive`` (the sum of the levels capped at HH
 
 Every subsystem goes in through the hierarchy's ``pass_up`` (``activations``: a subsystem fully at a level is read as
 that level). Missing subsystem (no data): its input is 0 ("no evidence of risk") and R is ``partial``; none → None.
+``missing_policy`` (TOD-72, T3) separates a sensor the location does not have (``not_installed``: absent_L |
+two_input_table — the same values) from one that failed (``failed``: absent_L | unknown_corridor — the input is unknown
+in [L, HH], R is the corridor [R_min, R_max] over it, the decision uses R_min and ``sensor_fault`` is raised).
 Kept on top (TOD-53): a gas at / above its C_crit (lower bound) makes R HH, ≥ LEL adds the explosion flag.
 
 The decision record: R1, R2, R3 → R with values, terms, the fired rules and a Ukrainian explanation (``chain_text``),
 carried by ``hfs_risk`` (logged in events.jsonl).
 """
 import os
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 import yaml
 
@@ -23,6 +26,8 @@ from core.fuzzy.table import V2_DIR, TableFIS, infer_interval
 from modules.hfs.v2.hierarchy import Hierarchy
 
 TABLES = ("supervisor", "additive")
+POLICIES = {"not_installed": ("absent_L", "two_input_table"), "failed": ("absent_L", "unknown_corridor")}
+UNKNOWN_GRID = (0.0, 1 / 6, 1 / 3, 0.5, 2 / 3, 5 / 6, 1.0)     # an unknown input's values: term peaks + midpoints
 INPUTS = ("r1", "r2", "r3")
 NAMES_UK = {"r1": "повітря R1", "r2": "відео R2", "r3": "звук R3"}
 TERM_UK = {"L": "низький", "M": "помірний", "H": "високий", "HH": "критичний"}
@@ -53,13 +58,19 @@ CELL_RULES = {"supervisor": supervisor_cell, "additive": additive_cell}
 
 
 class TopLevelV2:
-    def __init__(self, hierarchy: Hierarchy, directory: str = V2_DIR, top_table: Optional[str] = None):
+    def __init__(self, hierarchy: Hierarchy, directory: str = V2_DIR, top_table: Optional[str] = None,
+                 missing_policy: Optional[Dict[str, str]] = None):
         path = os.path.join(directory, "top.yaml")
         with open(path, encoding="utf-8") as f:
             spec = yaml.safe_load(f) or {}
         self.table_name = str(top_table or spec.get("top_table", "supervisor"))
         if self.table_name not in TABLES:
             raise ValueError(f"top_table must be one of {TABLES}, got {self.table_name!r}")
+        self.missing_policy = {"not_installed": "absent_L", "failed": "absent_L",
+                               **(spec.get("missing_policy") or {}), **(missing_policy or {})}
+        for kind, allowed in POLICIES.items():
+            if self.missing_policy[kind] not in allowed:
+                raise ValueError(f"missing_policy.{kind} must be one of {allowed}, got {self.missing_policy[kind]!r}")
         self.hierarchy, self.path = hierarchy, path
         self.fis = TableFIS.load(path, os.path.join(directory, "common.yaml"))
         self.terms: List[str] = list(self.fis.output.terms)
@@ -88,28 +99,42 @@ class TopLevelV2:
 
     # --- the decision -----------------------------------------------------------------------------------------------
 
-    def combine(self, nodes: Dict[str, Optional[Dict[str, Any]]], safety: Optional[Dict[str, Any]] = None
-                ) -> Optional[Dict[str, Any]]:
+    def combine(self, nodes: Dict[str, Optional[Dict[str, Any]]], safety: Optional[Dict[str, Any]] = None,
+                failed: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
         """
         :param nodes: {r1, r2, r3: hierarchy node result (value, term, value_up, partial …) or None}
         :param safety: the TOD-53 safety block of the location's gas (critical / explosive), or None
-        :return: {r1, r2, r3, r, term, level, partial, missing, fired, chain_text, safety_applied …} or None
+        :param failed: inputs whose sensor exists but gives no data (``missing_policy.failed``); other missing inputs
+                       are "not installed"
+        :return: {r1, r2, r3, r, term, level, partial, missing, failed, fired, chain_text, safety_applied …} or None
         """
         up = {k: (None if nodes.get(k) is None else nodes[k]["value_up"]) for k in INPUTS}
         if all(v is None for v in up.values()):
             return None
+        missing = [k for k in INPUTS if up[k] is None]
+        failed = [k for k in missing if k in failed]
+        if self.missing_policy["not_installed"] == "two_input_table":
+            up.update({k: 0.0 for k in missing if k not in failed})     # the slice at L, written out
+        corridor = None
+        if failed and self.missing_policy["failed"] == "unknown_corridor":
+            corridor = self._unknown(up, failed)
+            up.update({k: 0.0 for k in failed})                        # R_min: R does not fall as an input grows
         r = self.infer(up)
         if self.hierarchy.corridor == "it2":
             r.update(infer_interval(self.fis, {**up, "top_table": self.table_name},
                                     {k: self._half(nodes.get(k), k) for k in INPUTS}, r) or {})
         value, term = r["value"], r["term"]
-        missing = [k for k in INPUTS if nodes.get(k) is None]
+        if corridor is not None:
+            value = corridor[0]
+            term = self.fis.output.dominant(value)
         out = {k: (None if nodes.get(k) is None else {"value": nodes[k]["value"], "term": nodes[k]["term"],
                                                       "value_up": nodes[k]["value_up"]}) for k in INPUTS}
         out.update(r={"value": value, "term": term, **({"interval": r["interval"]} if "interval" in r else {})},
                    overall=value, term=term, interval=r.get("interval"),
                    partial=bool(missing) or any(bool((nodes.get(k) or {}).get("partial")) for k in INPUTS),
-                   missing=missing, fired={"r": r["fired"]}, top_table=self.table_name,
+                   missing=missing, failed=failed, sensor_fault=bool(failed), fired={"r": r["fired"]},
+                   top_table=self.table_name, missing_policy=dict(self.missing_policy),
+                   **({"unknown_corridor": corridor} if corridor is not None else {}),
                    safety=safety, explosive=bool(safety and safety.get("explosive")), safety_applied=False)
         if safety and safety.get("critical") and term != "HH":       # TOD-53: whatever the table says
             out["safety_overruled"] = {"by": "top table", "before": {"value": value, "term": term}}
@@ -118,6 +143,16 @@ class TopLevelV2:
         out["level"] = LEVEL[out["term"]]
         out["chain_text"] = self.explain(out)
         return out
+
+    def _unknown(self, up: Dict[str, Optional[float]], failed: List[str]) -> List[float]:
+        """:return: [R_min, R_max] over every value the failed inputs may take (the other inputs as they are)"""
+        import itertools
+
+        values = []
+        for combo in itertools.product(UNKNOWN_GRID, repeat=len(failed)):
+            r = self.infer({**up, **dict(zip(failed, combo, strict=True))})
+            values.append(r["value"])
+        return [round(min(values), 4), round(max(values), 4)]
 
     def explain(self, out: Dict[str, Any]) -> str:
         parts = []
@@ -130,6 +165,12 @@ class TopLevelV2:
             text += f"; рівень піднято до критичного: {out['safety']['text']}"
         elif out.get("safety"):
             text += f"; {out['safety']['text']}"
-        if out["missing"]:
-            text += "; без даних: " + ", ".join(NAMES_UK[k] for k in out["missing"])
+        absent = [k for k in out["missing"] if k not in out.get("failed", [])]
+        if absent:
+            text += "; без даних: " + ", ".join(NAMES_UK[k] for k in absent)
+        if out.get("failed"):
+            text += "; збій сенсора: " + ", ".join(NAMES_UK[k] for k in out["failed"])
+            if out.get("unknown_corridor"):
+                lo, hi = out["unknown_corridor"]
+                text += f" — R може бути від {number_uk(lo)} до {number_uk(hi)}, рішення за нижньою межею"
         return text

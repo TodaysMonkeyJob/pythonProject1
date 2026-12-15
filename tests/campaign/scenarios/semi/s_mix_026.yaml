@@ -1,0 +1,33 @@
+id: s_mix_026
+set: semi
+description_uk: Газ pm2_5 (M), нікого не має бути, невідомих 1, рух 0.03, фраза «Поліція!» 6 дБ
+location: {camera: true, gas: true, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 39.17637979809505
+expected_level: M
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: step, base: 2.255, value: 45.471673623443344, at: 39.17637979809505}
+  noise: 0.02
+camera:
+  persons:
+  - &id001 {known: true, from: 0}
+  - *id001
+  - {known: false, from: 39.17637979809505}
+  motion: {kind: step, base: 0.0, value: 0.03, at: 39.17637979809505}
+audio:
+  loudness: {kind: pulse, base: 3, value: 6.0, start: 49.17637979809505, end: 53.17637979809505}
+  speech:
+  - {t: 50.17637979809505, text: Поліція!, loudness_db: 6.0}

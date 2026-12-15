@@ -1,0 +1,16 @@
+id: p_drift_ammonia_350_0
+set: public
+description_uk: 'Лабораторна подача: ammonia 350 ppm (крок з чистого повітря на 30 с)'
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 120.0
+event_start_s: 30.0
+expected_level: HH
+source: uci_drift
+tags: [step, lab]
+gas:
+- gas: ammonia
+  unit: ppm
+  profile: {kind: step, base: 0.0, value: 350.0, at: 30}
+  sample_s: 2.0
+  noise: 0.0

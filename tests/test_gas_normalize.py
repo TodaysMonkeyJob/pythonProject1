@@ -42,6 +42,15 @@ def test_reading_formats():
         [("pm2_5", 12.0, "ug_m3")]
 
 
+def test_malformed_readings_are_skipped():
+    """TOD-72 edge cases: a non-numeric / NaN / infinite concentration is no reading (it used to crash the HFS)"""
+    for bad in ("abc", float("nan"), float("inf"), [1, 2]):
+        assert readings_of({"gas": "ammonia", "concentration": bad, "unit": "ppm"}) == []
+    assert readings_of({"readings": [{"gas": "ammonia", "concentration": "abc"},
+                                     {"gas": "pm2_5", "concentration": 12, "unit": "ug_m3"}]}) == \
+        [("pm2_5", 12.0, "ug_m3")]
+
+
 def test_slope_per_minute():
     assert slope_per_minute([(0, 0.0), (30, 0.25), (60, 0.5)]) == pytest.approx(0.5)
     assert slope_per_minute([(0, 0.0), (1, 1.0)]) == 0                    # too few samples

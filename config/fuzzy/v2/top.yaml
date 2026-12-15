@@ -10,6 +10,14 @@
 name: top
 description: "Загальна загроза R: одна система з трьома входами R1, R2, R3, 64 правила"
 top_table: supervisor       # supervisor | additive
+missing_policy:             # TOD-72 (T3): how R reads a subsystem without data (modules/hfs/v2/top.py)
+  not_installed: absent_L   # the location has no such sensor: absent_L (input = L; with the supervisor's table R = the
+                            # higher of the other two, ≥ 2 at H+ → HH) | two_input_table (the same values, the slice at
+                            # L written out per configuration — reports/tests/T3/two_input_tables.md)
+  failed: absent_L          # the sensor exists but gives no usable data: absent_L | unknown_corridor (the input is
+                            # unknown in [L, HH]: corridor [R_min, R_max], the decision uses R_min, a sensor fault is
+                            # flagged). The T3 comparison recommends unknown_corridor; kept absent_L until the
+                            # supervisor confirms the choice for the article
 inputs:
   - {name: r1, terms: risk, label: "R1 — повітря"}
   - {name: r2, terms: risk, label: "R2 — відео"}

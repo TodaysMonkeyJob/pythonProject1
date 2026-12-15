@@ -1,0 +1,21 @@
+id: p_smoke_danger_24
+set: public
+description_uk: 'Дим лісових пожеж, станція Keeler 2020-08-27 19:00: PM2.5 34–109 мкг/м³ (еталонний монітор)'
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 21600.0
+event_start_s: null
+expected_level: H
+step_s: 60.0
+source: epa_smoke
+tags: [smoke, danger]
+gas:
+- gas: pm2_5
+  unit: ug_m3
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 3600.0, 7200.0, 10800.0, 14400.0, 18000.0, 21600.0]
+    v: [108.7, 74.0, 60.0, 56.0, 49.5, 35.9, 33.8]
+  sample_s: 20.0
+  noise: 0.0

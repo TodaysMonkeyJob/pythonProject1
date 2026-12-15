@@ -1,0 +1,17 @@
+id: c59
+set: clean
+description_uk: 'Без газового сенсора: порушник уночі'
+location: {camera: true, gas: false, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 30
+expected_level: HH
+source: generated
+tags: [config, intruder]
+camera:
+  persons:
+  - {known: false, from: 30}
+  motion: {kind: step, base: 0, value: 0.25, at: 30}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

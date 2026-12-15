@@ -1,0 +1,129 @@
+# T1a (TOD-79) public gas-sensor data sets of the test campaign: where each comes from, its licence and the papers to
+# cite. ``python -m tests.campaign.public_data.download`` fetches every file into data/campaign/raw/<id>/ (git-ignored)
+# and checks its sha256 (``--record`` writes the hashes of a first download here). ``members`` = files taken out of a
+# remote zip by HTTP range requests (only those bytes are downloaded). A data set whose licence does not allow this
+# use is not listed (``dropped`` explains why).
+datasets:
+  graphene:
+    name: "Graphene FET gas sensor data set (this project)"
+    sensor: graphene field-effect transistor (resistance at 16 gate voltages)
+    sensor_class: graphene
+    gases: ethanol, acetone, toluene, ammonia
+    range: "vol % (training range starts at or above C_crit, modules/gas/MODEL_CARD.md)"
+    licence: own data
+    papers: ["Own measurements of the project's graphene sensor (data/gas/data.xls)"]
+    local: data/gas/data.xls
+  uci_drift:
+    name: "Gas Sensor Array Drift Dataset at Different Concentrations (UCI 270)"
+    sensor: 16 metal-oxide sensors (Figaro TGS2600 / 2602 / 2610 / 2620, four of each)
+    sensor_class: mos
+    gases: ammonia, acetaldehyde, acetone, ethylene, ethanol, toluene
+    range: "5–1000 ppmv, 36 months"
+    licence: CC BY 4.0
+    papers:
+      - "Vergara A., Vembu S., Ayhan T., Ryan M. A., Homer M. L., Huerta R. Chemical gas sensor drift compensation using classifier ensembles. Sensors and Actuators B: Chemical 166–167 (2012) 320–329. doi:10.1016/j.snb.2012.01.074"
+      - "Rodríguez-Luján I., Fonollosa J., Vergara A., Homer M., Huerta R. On the calibration of sensor arrays for pattern recognition using the minimal number of experiments. Chemometrics and Intelligent Laboratory Systems 130 (2014) 123–134. doi:10.1016/j.chemolab.2013.10.012"
+    url: "https://archive.ics.uci.edu/static/public/270/gas+sensor+array+drift+dataset+at+different+concentrations.zip"
+    file: uci_270.zip
+    sha256: 98fe3a30981a222dd4518fbcc3dddd45d5c0ce9b03ef6dc6fe5cf7a04cfbff5e
+  uci_dynamic:
+    name: "Gas sensor array under dynamic gas mixtures (UCI 322)"
+    sensor: 16 metal-oxide sensors (Figaro TGS2600 / 2602 / 2610 / 2620)
+    sensor_class: mos
+    gases: "ethylene 0–20 ppm with CO 0–600 ppm or methane 0–300 ppm"
+    range: "set points change every 80–120 s, 12 h continuous"
+    licence: CC BY 4.0
+    papers:
+      - "Fonollosa J., Sheik S., Huerta R., Marco S. Reservoir computing compensates slow response of chemosensor arrays exposed to fast varying gas concentrations in continuous monitoring. Sensors and Actuators B: Chemical 215 (2015) 618–629. doi:10.1016/j.snb.2015.03.028"
+    url: "https://archive.ics.uci.edu/static/public/322/gas+sensor+array+under+dynamic+gas+mixtures.zip"
+    file: uci_322.zip
+    sha256: 8b6323b801363e11343ba1a5a7718e76666b715e753b3a40dbdfd1838d953fe7
+  uci_turbulent:
+    name: "Gas sensor array exposed to turbulent gas mixtures (UCI 309)"
+    sensor: 8 metal-oxide sensors (Figaro TGS) + temperature, humidity
+    sensor_class: mos
+    gases: "ethylene with CO or methane released in a wind tunnel"
+    range: "low / medium / high set concentrations, 180 trials"
+    licence: CC BY 4.0
+    papers:
+      - "Fonollosa J., Rodríguez-Luján I., Trincavelli M., Vergara A., Huerta R. Chemical discrimination in turbulent gas mixtures with MOX sensors validated by gas chromatography-mass spectrometry. Sensors 14(10) (2014) 19336–19353. doi:10.3390/s141019336"
+    url: "https://archive.ics.uci.edu/static/public/309/gas+sensor+array+exposed+to+turbulent+gas+mixtures.zip"
+    file: uci_309.zip
+    sha256: 5e9b707e7a44b3dcaf39b62bb46597403fcdd98ec89814b15e4876694db5f41e
+  uci_air_quality:
+    name: "Air Quality (UCI 360)"
+    sensor: 5 metal-oxide sensors in a field device + certified reference analyser
+    sensor_class: mos
+    gases: "CO (mg/m³), NO₂ (µg/m³), benzene (µg/m³), NOx (ppb)"
+    range: "hourly averages, March 2004 – February 2005, an Italian city street"
+    licence: CC BY 4.0
+    papers:
+      - "De Vito S., Massera E., Piga M., Martinotto L., Di Francia G. On field calibration of an electronic nose for benzene estimation in an urban pollution monitoring scenario. Sensors and Actuators B: Chemical 129(2) (2008) 750–757. doi:10.1016/j.snb.2007.09.060"
+    url: "https://archive.ics.uci.edu/static/public/360/air+quality.zip"
+    file: uci_360.zip
+    sha256: d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a
+  uci_occupancy:
+    name: "Occupancy Detection (UCI 357)"
+    sensor: NDIR CO₂ sensor in an office (+ temperature, humidity, light)
+    sensor_class: ndir
+    gases: "CO₂ (ppm)"
+    range: "one-minute samples, office with people present / absent"
+    licence: CC BY 4.0
+    papers:
+      - "Candanedo L. M., Feldheim V. Accurate occupancy detection of an office room from light, temperature, humidity and CO2 measurements using statistical learning models. Energy and Buildings 112 (2016) 28–39. doi:10.1016/j.enbuild.2015.11.071"
+    url: "https://archive.ics.uci.edu/static/public/357/occupancy+detection.zip"
+    file: uci_357.zip
+    sha256: 4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a
+  senseurcity:
+    name: "SensEURCity v3.0.0 (Zenodo 17858205), Antwerp device 402723"
+    sensor: "Alphasense electrochemical (CO-A4, NO-B4, NO2-B43F, OX-A431), ELT D-300 NDIR CO₂, Plantower PMS5003 + reference station"
+    sensor_class: electrochemical / ndir / optical
+    gases: "CO, CO₂, NO, NO₂, O₃, PM2.5, PM10 (reference columns Ref.*)"
+    range: "one-minute data, Antwerp 2020–2021"
+    licence: CC BY 4.0
+    papers:
+      - "Gerboles M., Spinelle L., Borowiak A. et al. SensEURCity: A multi-city air quality dataset collected for 2020/2021 using open low-cost sensor systems. Scientific Data 11 (2024). doi:10.1038/s41597-024-03767-y"
+      - "Zenodo record 10.5281/zenodo.17858205 (version 3.0.0)"
+    url: "https://zenodo.org/api/records/17858205/files/senseurcity_data_v03.zip/content"
+    members: ["dataset/Antwerp_402723.csv", "metadata/metadata_sensors.csv"]
+    file: senseurcity
+    sha256: f08257d744253f99c4d8e02a8aeb5b4fb7dcdd7c6b0a7edf69aaa12b3fd43d2c
+  iscape:
+    name: "iSCAPE Outdoor Sensor Deployment Data (Zenodo 3570700), UCD urban background test, Dublin"
+    sensor: "Smart Citizen station 5262 with Alphasense CO electrochemical sensor + Dublin City Council reference"
+    sensor_class: electrochemical
+    gases: "CO (ppm)"
+    range: "November 2018 – February 2019, one minute (station) / 15 min (reference)"
+    licence: CC0 1.0
+    papers:
+      - "iSCAPE project, Outdoor Sensor Deployment Data, Zenodo (2019). doi:10.5281/zenodo.3570700"
+    url: "https://zenodo.org/api/records/3570700/files/{name}/content"
+    files: ["2019-03_EXT_UCD_URBAN_BACKGROUND_API_CITY_COUNCIL_REF.csv", "5262_PROCESSED.csv"]
+    file: iscape
+    sha256: e8dbdaf36144017467988e95a27a035685474604326d820300c216f3fd4fd6ac
+  epa_smoke:
+    name: "Correction and accuracy of PurpleAir PM2.5 measurements for extreme wildfire smoke (US EPA)"
+    sensor: Plantower PMS5003 (PurpleAir) collocated with regulatory monitors
+    sensor_class: optical
+    gases: "PM2.5 (µg/m³)"
+    range: "smoke episodes up to hazardous levels"
+    licence: "US EPA ScienceHub: public domain (17 U.S.C. § 105), no warranty"
+    papers:
+      - "Barkjohn K. K., Holder A. L., Frederick S. G., Clements A. L. Correction and accuracy of PurpleAir PM2.5 measurements for extreme wildfire smoke. Sensors 22(24) (2022) 9669. doi:10.3390/s22249669"
+      - "Data: doi:10.23719/1528138"
+    url: "https://pasteur.epa.gov/uploads/10.23719/1528138/Dataset_PurpleAirSmoke_Barkjohn_3_15_23.zip"
+    file: epa_smoke.zip
+    sha256: f235f42a2d2d8c3e9730c14daffd6c0387977b082b0c0fc948d232d66933b421
+  epa_collocation:
+    name: "Development and application of a United States-wide correction for PM2.5 data collected with the PurpleAir sensor (US EPA)"
+    sensor: Plantower PMS5003 (PurpleAir) collocated with regulatory monitors
+    sensor_class: optical
+    gases: "PM2.5 (µg/m³)"
+    range: "50 sites in 16 US states, 24-hour averages"
+    licence: "US EPA ScienceHub: public domain (17 U.S.C. § 105), no warranty"
+    papers:
+      - "Barkjohn K. K., Gantt B., Clements A. L. Development and application of a United States-wide correction for PM2.5 data collected with the PurpleAir sensor. Atmospheric Measurement Techniques 14 (2021) 4617–4637. doi:10.5194/amt-14-4617-2021"
+      - "Data: doi:10.23719/1522388"
+    url: "https://pasteur.epa.gov/uploads/10.23719/1522388/Data_DevelopmentUSPAcorrection_210408.zip"
+    file: epa_collocation.zip
+    sha256: 121b6978ac8a926aca710c9d7b5626245f8176cfd04e3b78c4f061b22734d63e

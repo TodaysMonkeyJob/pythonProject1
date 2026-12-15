@@ -1,0 +1,33 @@
+id: s_mix_038
+set: semi
+description_uk: Газ pm2_5 (L), нікого не має бути, невідомих 1, рух 0.03, фраза «Вибух у цеху!» 28 дБ
+location: {camera: true, gas: true, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 26.278320427158526
+expected_level: H
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: spike, base: 2.255, value: 9.001767910999229, at: 26.278320427158526, width: 16.15976018393844}
+  noise: 0.02
+camera:
+  persons:
+  - &id001 {known: true, from: 0}
+  - *id001
+  - {known: false, from: 26.278320427158526}
+  motion: {kind: step, base: 0.0, value: 0.03, at: 26.278320427158526}
+audio:
+  loudness: {kind: pulse, base: 3, value: 28.0, start: 36.278320427158526, end: 40.278320427158526}
+  speech:
+  - {t: 37.278320427158526, text: Вибух у цеху!, loudness_db: 28.0}

@@ -1,0 +1,36 @@
+id: s_mix_030
+set: semi
+description_uk: Газ carbon_monoxide (M), робочий час, невідомих 1, рух 0.08, фраза «Вимкни світло, коли підеш» 28 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 31.88195753835462
+expected_level: M
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: ramp, base: 12.0, value: 251.99422269294158, start: 31.88195753835462, end: 121.57082850935896}
+  noise: 0.02
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: false, from: 31.88195753835462}
+  motion: {kind: step, base: 0.0, value: 0.08, at: 31.88195753835462}
+audio:
+  loudness: {kind: pulse, base: 3, value: 28.0, start: 41.88195753835462, end: 45.88195753835462}
+  speech:
+  - {t: 42.88195753835462, text: 'Вимкни світло, коли підеш', loudness_db: 28.0}

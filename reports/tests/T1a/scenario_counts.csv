@@ -1,0 +1,12 @@
+# seed=42 git=2a8911acfb88 config=4eb852e8f0a1
+dataset,scenarios,danger,calm,samples,note
+uci_drift,158,44,114,,
+uci_dynamic,30,12,18,,
+uci_air_quality,30,0,30,3672,
+uci_occupancy,20,0,20,,
+senseurcity,20,0,20,544984,
+iscape,10,0,10,7826,
+epa_smoke,46,35,11,252296,
+epa_collocation,,,,24843,
+uci_turbulent,,,,,модель шуму з 180 подач
+graphene,,,,,напівсинтетичний набір T1 (відтворення кривих через модель)

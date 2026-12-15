@@ -1,0 +1,21 @@
+id: e_jump_person_flicker
+set: edge
+description_uk: Невідома людина з'являється і зникає щосекунди вночі
+location: {camera: true, gas: true, mic: true}
+activ: false
+duration_s: 90.0
+event_start_s: 30
+expected_level: null
+source: generated
+tags: [edge, jump, 'allowed:L,M,H,HH']
+camera:
+  persons:
+  - {known: false, from: 30, to: 31}
+  - {known: false, from: 34, to: 35}
+  - {known: false, from: 38, to: 39}
+  - {known: false, from: 42, to: 43}
+  - {known: false, from: 46, to: 47}
+  - {known: false, from: 50, to: 51}
+  - {known: false, from: 54, to: 55}
+  - {known: false, from: 58, to: 59}
+  motion: {kind: const, value: 0.1}

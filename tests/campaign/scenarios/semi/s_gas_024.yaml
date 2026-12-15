@@ -1,0 +1,35 @@
+id: s_gas_024
+set: semi
+description_uk: ramp carbon_monoxide до 42.56 ppm (0.04 C_cr), шум 5.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 21.460954169415537
+expected_level: L
+source: generated
+tags: [gas, ramp, band_L]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: ramp, base: 12.0, value: 42.55693746687348, start: 21.460954169415537, end: 88.73234817613942}
+  noise: 0.0495
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.052}
+audio:
+  loudness: {kind: const, value: 5.9}
+  speech: []

@@ -1,0 +1,32 @@
+id: s_mix_016
+set: semi
+description_uk: Газ ammonia (H), нікого не має бути, невідомих 0, рух 0.08, фраза «Сьогодні привезли нову партію товару» 15
+  дБ
+location: {camera: true, gas: true, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 34.441261917849744
+expected_level: HH
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: ramp, base: 3.0, value: 167.9444428634564, start: 34.441261917849744, end: 95.24974026243899}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: step, base: 0.0, value: 0.08, at: 34.441261917849744}
+audio:
+  loudness: {kind: pulse, base: 3, value: 15.0, start: 44.441261917849744, end: 48.441261917849744}
+  speech:
+  - {t: 45.441261917849744, text: Сьогодні привезли нову партію товару, loudness_db: 15.0}

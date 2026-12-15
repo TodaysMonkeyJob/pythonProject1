@@ -1,0 +1,17 @@
+id: c67
+set: clean
+description_uk: 'Без газового сенсора: незнайомець у робочий час'
+location: {camera: true, gas: false, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: null
+expected_level: M
+source: generated
+tags: [config, video]
+camera:
+  persons:
+  - {known: false, from: 0}
+  motion: {kind: const, value: 0.04}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

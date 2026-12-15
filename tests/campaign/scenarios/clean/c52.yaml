@@ -1,0 +1,31 @@
+id: c52
+set: clean
+description_uk: 'Працівнику погано: «Допоможіть, мені погано!»'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 40
+expected_level: HH
+source: generated
+tags: [sound, medical]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.02}
+audio:
+  loudness: {kind: step, base: 3, value: 26, at: 40}
+  speech:
+  - {t: 41, text: 'Допоможіть, мені погано!', loudness_db: 26}

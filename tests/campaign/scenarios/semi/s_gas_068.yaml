@@ -1,0 +1,29 @@
+id: s_gas_068
+set: semi
+description_uk: spike pm2_5 до 47.62 ug_m3 (0.21 C_cr), шум 5.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 180.0
+event_start_s: 39.9035977168726
+expected_level: M
+source: generated
+tags: [gas, spike, band_M]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: spike, base: 2.255, value: 47.62210029368428, at: 39.9035977168726, width: 6.821702080129214}
+  noise: 0.0495
+camera:
+  persons: []
+  motion: {kind: const, value: 0.041}
+audio:
+  loudness: {kind: const, value: 5.2}
+  speech: []

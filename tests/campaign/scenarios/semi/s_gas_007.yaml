@@ -1,0 +1,31 @@
+id: s_gas_007
+set: semi
+description_uk: ramp pm2_5 до 8.717 ug_m3 (0.04 C_cr), шум 1.0%
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 41.28734855301862
+expected_level: L
+source: generated
+tags: [gas, ramp, band_L]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: ramp, base: 2.255, value: 8.717016468413723, start: 41.28734855301862, end: 74.13467457464094}
+  noise: 0.01
+camera:
+  persons:
+  - {known: true, from: 0}
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.047}
+audio:
+  loudness: {kind: const, value: 5.1}
+  speech: []

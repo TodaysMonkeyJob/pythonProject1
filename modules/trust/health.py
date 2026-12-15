@@ -12,7 +12,10 @@ the factors. Thresholds come from the ``camera`` / ``mic`` / ``gas`` sections of
 * microphone — clipping ratio, noise floor (10th-percentile frame loudness), digital silence (the router turns it
   into ``stuck_silence`` when the location's cameras see people), wrong sample rate;
 * gas — sensor errors, flat / stuck curves, values outside the training range, clean-air baseline drift
-  (R_peak and the Dirac point = the gate voltage of R_peak, vs the training clean-air mean).
+  (R_peak and the Dirac point = the gate voltage of R_peak, vs the training clean-air mean);
+* gas, driver mode (TOD-72, ``ReadingHealth``) — read errors in a row, the same non-zero reading poll after poll
+  (frozen), one-poll spikes and a noisy signal, all in units of C_crit. A sensor stuck at zero or drifting slowly
+  reads like clean air / a real trend: only the calibration check (TOD-54) finds those.
 
 numpy (+ cv2 for the Laplacian when available) only; one camera check ≈ 1 ms on a 160 px sample.
 """
@@ -245,3 +248,52 @@ class GasHealth:
         return {"ok": ok, "drift": round(drift, 3), "dirac_v": self.voltages[dirac] if dirac < len(self.voltages)
                 else dirac, "detail": f"R_peak {drift:.0%} від еталону, точка Дірака "
                                       f"{self.voltages[dirac] if dirac < len(self.voltages) else dirac} В"}
+
+
+class ReadingHealth:
+    """TOD-72: self-diagnostics of a driver-mode gas sensor from its readings (in C / C_crit of each gas)."""
+
+    def __init__(self, cfg: Dict[str, Any]):
+        self.cfg = cfg
+        self.flat_polls = int(cfg.get("flat_polls", 30))
+        self.error_polls = int(cfg.get("error_polls", 3))
+        self.spike_norm = float(cfg.get("spike_norm", 0.5))
+        self.noise_norm = float(cfg.get("noise_norm", 0.1))
+        self.window = int(cfg.get("noise_window", 20))
+        self.errors = 0
+        self.last: Optional[tuple] = None
+        self.same = 0
+        self.history: list = []                      # recent readings: {gas: C / C_crit}
+
+    def error(self) -> Failing:
+        self.errors += 1
+        if self.errors < self.error_polls:
+            return {}
+        return {"sensor_error": {"value": self.errors, "detail": f"{self.errors} помилок читання поспіль"}}
+
+    def observe(self, ratios: Dict[str, float]) -> Failing:
+        """:param ratios: {gas: C / C_crit} of one poll :return: failing checks"""
+        self.errors = 0
+        failing: Failing = {}
+        key = tuple(sorted(ratios.items()))
+        self.same = self.same + 1 if key == self.last else 0
+        self.last = key
+        if self.same >= self.flat_polls and any(v > 0 for v in ratios.values()):
+            failing["flat_readings"] = {"value": self.same, "detail": f"{self.same} однакових показів"}
+        self.history = (self.history + [ratios])[-self.window:]
+        if len(self.history) >= 3:
+            a, b, c = self.history[-3:]
+            for gas, mid in b.items():
+                lo, hi = a.get(gas), c.get(gas)
+                if lo is not None and hi is not None and mid - max(lo, hi) >= self.spike_norm:
+                    failing["spikes"] = {"value": round(mid - max(lo, hi), 3),
+                                         "detail": f"стрибок на {mid - max(lo, hi):.2f} C_cr за один показ"}
+        if len(self.history) >= self.window:
+            for gas in ratios:
+                series = np.array([h[gas] for h in self.history if gas in h])
+                if len(series) >= self.window // 2:
+                    jitter = float(np.std(np.diff(series)))
+                    if jitter >= self.noise_norm:
+                        failing["noisy"] = {"value": round(jitter, 3),
+                                            "detail": f"розкид між показами {jitter:.2f} C_cr"}
+        return failing

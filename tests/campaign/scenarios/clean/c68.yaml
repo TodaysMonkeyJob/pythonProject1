@@ -1,0 +1,18 @@
+id: c68
+set: clean
+description_uk: 'Без газового сенсора: незнайомець уночі і крик «Допоможіть!»'
+location: {camera: true, gas: false, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 30
+expected_level: HH
+source: generated
+tags: [config, intruder, sound]
+camera:
+  persons:
+  - {known: false, from: 30}
+  motion: {kind: step, base: 0, value: 0.15, at: 30}
+audio:
+  loudness: {kind: step, base: 3, value: 28, at: 40}
+  speech:
+  - {t: 41, text: Допоможіть!, loudness_db: 28}

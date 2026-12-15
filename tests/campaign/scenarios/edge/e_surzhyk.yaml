@@ -1,0 +1,14 @@
+id: e_surzhyk
+set: edge
+description_uk: Фрагмент мовлення «Помогіте, тут пожар!» на 28 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: 40
+expected_level: null
+source: generated
+tags: [edge, speech, 'allowed:H,HH']
+audio:
+  loudness: {kind: pulse, base: 2, value: 28, start: 40, end: 44}
+  speech:
+  - {t: 41, text: 'Помогіте, тут пожар!', loudness_db: 28}

@@ -1,0 +1,12 @@
+{
+ "trials": 180,
+ "cv_median": 0.011139966591657707,
+ "cv_p90": 0.0495386238747038,
+ "record": {
+  "task": "T1a",
+  "seed": 42,
+  "git_commit": "2a8911acfb88",
+  "config_hash": "4eb852e8f0a1",
+  "date": "2026-12-15 00:25"
+ }
+}

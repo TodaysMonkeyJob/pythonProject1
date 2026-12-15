@@ -1,0 +1,5 @@
+# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
+source,kind,n,wer,recall,precision,danger_words,false_find_rate,r3_asr_eq_ref,r3_asr_eq_expected,rtf_median
+fleurs,calm,225,0.2851,0.7419,0.9583,31,0.0051,0.9911,0.9911,0.138
+fleurs+tts,mixed,30,0.4434,0.3143,1.0,35,0.0,0.9667,1.0,0.13
+tts,danger,110,0.6556,0.2971,0.9286,175,0.0,0.3273,0.2455,0.766

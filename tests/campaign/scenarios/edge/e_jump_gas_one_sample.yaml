@@ -1,0 +1,23 @@
+id: e_jump_gas_one_sample
+set: edge
+description_uk: Аміак 0 → 2 × C_cr → 0 за один показ (2 с)
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 90.0
+event_start_s: 40
+expected_level: HH
+source: generated
+tags: [edge, jump, 'allowed:HH']
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: spike, base: 0.5, value: 600, at: 40, width: 2}
+  noise: 0.0
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03

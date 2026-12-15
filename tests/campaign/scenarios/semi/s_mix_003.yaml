@@ -1,0 +1,33 @@
+id: s_mix_003
+set: semi
+description_uk: Газ ammonia (H), робочий час, невідомих 1, рух 0.03, фраза «Вчора дивилися фільм про пожежників» 15 дБ
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: 34.9399487237947
+expected_level: HH
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: ramp, base: 3.0, value: 187.6041166925128, start: 34.9399487237947, end: 64.6405873247671}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+camera:
+  persons:
+  - &id001 {known: true, from: 0}
+  - *id001
+  - {known: false, from: 34.9399487237947}
+  motion: {kind: step, base: 0.0, value: 0.03, at: 34.9399487237947}
+audio:
+  loudness: {kind: pulse, base: 3, value: 15.0, start: 44.9399487237947, end: 48.9399487237947}
+  speech:
+  - {t: 45.9399487237947, text: Вчора дивилися фільм про пожежників, loudness_db: 15.0}

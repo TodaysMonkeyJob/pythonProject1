@@ -1,0 +1,36 @@
+id: s_mix_029
+set: semi
+description_uk: Газ carbon_monoxide (L), нікого не має бути, невідомих 0, рух 0.03, фраза «Чи можна відкрити вікно?» 15 дБ
+location: {camera: true, gas: true, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 20.75120609015551
+expected_level: M
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: slow_rise, base: 12.0, value: 63.82318367979557, start: 20.75120609015551, tau: 85.5902514498275}
+  noise: 0.02
+camera:
+  persons:
+  - &id001 {known: true, from: 0}
+  - *id001
+  motion: {kind: step, base: 0.0, value: 0.03, at: 20.75120609015551}
+audio:
+  loudness: {kind: pulse, base: 3, value: 15.0, start: 30.75120609015551, end: 34.751206090155506}
+  speech:
+  - {t: 31.75120609015551, text: 'Чи можна відкрити вікно?', loudness_db: 15.0}

@@ -1,0 +1,21 @@
+id: p_smoke_danger_05
+set: public
+description_uk: 'Дим лісових пожеж, станція Atascadero 2018-06-20 19:00: PM2.5 28–108 мкг/м³ (еталонний монітор)'
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 21600.0
+event_start_s: null
+expected_level: H
+step_s: 60.0
+source: epa_smoke
+tags: [smoke, danger]
+gas:
+- gas: pm2_5
+  unit: ug_m3
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 3600.0, 7200.0, 10800.0, 14400.0, 18000.0, 21600.0]
+    v: [108.0, 104.0, 40.0, 32.0, 28.0, 34.0, 40.0]
+  sample_s: 20.0
+  noise: 0.0

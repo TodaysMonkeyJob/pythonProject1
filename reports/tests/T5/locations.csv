@@ -1,0 +1,7 @@
+# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
+locations,devices,tick_ms_p50,tick_ms_p95,per_location_ms
+1,5,1.23,1.28,1.233
+10,50,12.27,12.34,1.227
+50,250,61.73,62.03,1.235
+100,500,125.38,125.97,1.254
+200,1000,256.84,258.31,1.284

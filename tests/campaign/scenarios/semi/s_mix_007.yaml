@@ -1,0 +1,36 @@
+id: s_mix_007
+set: semi
+description_uk: Газ carbon_monoxide (H), нікого не має бути, невідомих 0, рух 0.03, фраза «Горить склад, викликайте пожежників!»
+  6 дБ
+location: {camera: true, gas: true, mic: true}
+activ: false
+duration_s: 120.0
+event_start_s: 40.556438580983986
+expected_level: HH
+source: generated
+tags: [combined]
+gas:
+- gas: carbon_dioxide
+  unit: ppm
+  profile: {kind: const, value: 450.0}
+  noise: 0.02
+- gas: ammonia
+  unit: ppm
+  profile: {kind: const, value: 0.5}
+  noise: 0.02
+- gas: pm2_5
+  unit: ug_m3
+  profile: {kind: const, value: 8.0}
+  noise: 0.03
+- gas: carbon_monoxide
+  unit: ppm
+  profile: {kind: step, base: 12.0, value: 760.457949926749, at: 40.556438580983986}
+  noise: 0.02
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: step, base: 0.0, value: 0.03, at: 40.556438580983986}
+audio:
+  loudness: {kind: pulse, base: 3, value: 6.0, start: 50.556438580983986, end: 54.556438580983986}
+  speech:
+  - {t: 51.556438580983986, text: 'Горить склад, викликайте пожежників!', loudness_db: 6.0}

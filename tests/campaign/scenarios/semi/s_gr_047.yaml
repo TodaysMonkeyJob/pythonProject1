@@ -1,0 +1,23 @@
+id: s_gr_047
+set: semi
+description_uk: 'Графеновий сенсор: чисте повітря (крива з набору даних, шум 1.0%)'
+location: {camera: true, gas: true, mic: true}
+activ: true
+duration_s: 120.0
+event_start_s: null
+expected_level: L
+source: graphene
+tags: [graphene, curve_noise_0.01]
+gas:
+- driver: graphene
+  rows: {kind: const, value: 0}
+  curve_noise: 0.01
+  sample_s: 2
+camera:
+  persons:
+  - {known: true, from: 0}
+  motion: {kind: const, value: 0.014}
+audio:
+  loudness: {kind: const, value: 2.9}
+  speech:
+  - {t: 39.649733864752726, text: 'Вимкни світло, коли підеш', loudness_db: 8}

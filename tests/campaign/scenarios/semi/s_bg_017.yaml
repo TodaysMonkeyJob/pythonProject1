@@ -1,0 +1,48 @@
+id: s_bg_017
+set: semi
+description_uk: Записаний фон (senseurcity) + slow_rise ammonia до 0.28 C_cr
+location: {camera: false, gas: true, mic: false}
+activ: true
+duration_s: 600.0
+event_start_s: 141.23363034401206
+expected_level: M
+source: senseurcity
+tags: [background, band_M]
+gas:
+- gas: carbon_monoxide
+  unit: ppm
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0, 420.0, 480.0, 540.0, 600.0, 660.0]
+    v: [0.2015, 0.2015, 0.2052, 0.197, 0.1985, 0.2, 0.2, 0.1985, 0.1978, 0.2022, 0.2037, 0.2007]
+  sample_s: 2.0
+  noise: 0.0
+- gas: carbon_dioxide
+  unit: ppm
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0, 420.0, 480.0, 540.0, 600.0, 660.0]
+    v: [432.2067, 431.9887, 431.3325, 433.6277, 432.2067, 431.9887, 431.0049, 432.5354, 433.6277, 434.8295, 433.6277, 432.7534]
+  sample_s: 2.0
+  noise: 0.0
+- gas: pm2_5
+  unit: ug_m3
+  profile:
+    kind: series
+    interp: linear
+    t: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0, 420.0, 480.0, 540.0, 600.0, 660.0]
+    v: [9.6, 9.8, 9.9, 10.0, 10.0, 10.0, 9.9, 9.7, 9.7, 9.7, 9.8, 9.8]
+  sample_s: 2.0
+  noise: 0.0
+- gas: ammonia
+  unit: ppm
+  profile: {kind: slow_rise, base: 3.0, value: 83.23251613707997, start: 141.23363034401206, tau: 86.78208069953895}
+  noise: 0.02
+camera:
+  persons: []
+  motion: {kind: const, value: 0.0}
+audio:
+  loudness: {kind: const, value: 0.0}
+  speech: []

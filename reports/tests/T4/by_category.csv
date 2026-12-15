@@ -1,0 +1,7 @@
+# seed=42 git=2a8911acfb88+changes config=c15eec2a8bf5
+category,n,wer,recall,precision,danger_words,false_find_rate,r3_asr_eq_ref,r3_asr_eq_expected,rtf_median
+civil,24,0.5089,0.2727,0.9231,44,,0.4167,0.375,0.625
+crime,53,0.5459,0.1948,1.0,77,0.0,0.4528,0.434,0.735
+fire,22,0.4722,0.3667,1.0,30,,0.4545,0.4545,0.54
+help,20,0.5468,0.3333,0.7692,30,,0.55,0.4,0.63
+medical,21,0.488,0.5172,1.0,29,,0.4762,0.3333,0.623

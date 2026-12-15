@@ -1,0 +1,115 @@
+{
+ "record": {
+  "task": "T1",
+  "seed": 42,
+  "git_commit": "2a8911acfb88+changes",
+  "config_hash": "c15eec2a8bf5",
+  "date": "2026-12-15 01:08"
+ },
+ "samples": 150000,
+ "checked": 100000,
+ "uniform_supervisor": {
+  "n": 100000,
+  "L": 0.0,
+  "M": 0.0003,
+  "H": 0.0283,
+  "HH": 0.9714,
+  "alarm_share": 0.9997,
+  "mean": 0.8774,
+  "p05": 0.8711,
+  "p95": 0.8893
+ },
+ "uniform_additive": {
+  "n": 100000,
+  "L": 0.0,
+  "M": 0.0,
+  "H": 0.0062,
+  "HH": 0.9938,
+  "alarm_share": 1.0,
+  "mean": 0.8807,
+  "p05": 0.8717,
+  "p95": 0.8893
+ },
+ "realistic_supervisor": {
+  "n": 50000,
+  "L": 0.0106,
+  "M": 0.8033,
+  "H": 0.152,
+  "HH": 0.0341,
+  "alarm_share": 0.1861,
+  "mean": 0.3851,
+  "p05": 0.2241,
+  "p95": 0.7437
+ },
+ "realistic_additive": {
+  "n": 50000,
+  "L": 0.0105,
+  "M": 0.7282,
+  "H": 0.2085,
+  "HH": 0.0528,
+  "alarm_share": 0.2612,
+  "mean": 0.4183,
+  "p05": 0.2259,
+  "p95": 0.8493
+ },
+ "monotonic_supervisor": {
+  "violations": 3274,
+  "worst": -0.0109,
+  "by_input": {
+   "x_as": 73,
+   "d_as": 44,
+   "x_ir": 77,
+   "d_ir": 75,
+   "x_pm25": 149,
+   "d_pm25": 89,
+   "p_unknown": 1042,
+   "m_motion": 406,
+   "t_threat": 855,
+   "l_loudness": 464
+  },
+  "jumps": 0,
+  "largest_jump": 0.0,
+  "jumps_by_input": {
+   "x_as": 0,
+   "d_as": 0,
+   "x_ir": 0,
+   "d_ir": 0,
+   "x_pm25": 0,
+   "d_pm25": 0,
+   "p_unknown": 0,
+   "m_motion": 0,
+   "t_threat": 0,
+   "l_loudness": 0
+  }
+ },
+ "monotonic_additive": {
+  "violations": 3131,
+  "worst": -0.0155,
+  "by_input": {
+   "x_as": 43,
+   "d_as": 23,
+   "x_ir": 53,
+   "d_ir": 47,
+   "x_pm25": 83,
+   "d_pm25": 46,
+   "p_unknown": 1059,
+   "m_motion": 432,
+   "t_threat": 869,
+   "l_loudness": 476
+  },
+  "jumps": 0,
+  "largest_jump": 0.0,
+  "jumps_by_input": {
+   "x_as": 0,
+   "d_as": 0,
+   "x_ir": 0,
+   "d_ir": 0,
+   "x_pm25": 0,
+   "d_pm25": 0,
+   "p_unknown": 0,
+   "m_motion": 0,
+   "t_threat": 0,
+   "l_loudness": 0
+  }
+ }
+}

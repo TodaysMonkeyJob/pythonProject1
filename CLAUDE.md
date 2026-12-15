@@ -548,6 +548,28 @@ speech-to-text recorder; that recorder and the first scaffold scripts were remov
   type 1 ≥ LMF, KM corridor contains the type-1 value and collapses at δ = 0). No rule table changes at run time;
   "adaptive" in the code is only the motion detector's background model. The Ukrainian name of the `additive` top
   table is «таблиця суми рівнів» (the supervisor read «адитивна» as «адаптивна»; the docs test forbids both words).
+- T0 (TOD-72 … TOD-79) test campaign of the autonomous system: `python -m tests.campaign [--only T1,T2] [--quick]`
+  → `reports/tests/<task>/` (CSV + figures + summary.md, seed / git / config hash in every file) and
+  `reports/tests/REPORT_uk.md` + PDF (`tests/campaign/t6.py`, Jinja2 template `report_uk.md.j2`, numbers only from
+  the result files). T1a (`public_data/`): `download.py` (registry `datasets.yaml`: UCI 270 / 322 / 309 / 360 / 357
+  CC BY 4.0, SensEURCity CC BY 4.0 — two files by HTTP range from the 5.7 GB zip, iSCAPE CC0, EPA PurpleAir public
+  domain; sha256 recorded; raw files in git-ignored `data/campaign/raw/`) and `convert.py` (reference concentration as
+  the reading, slow data in real time, sensor error → δ_x, `reports/tests/T1a/datasets.md`). T1: `scenario.py` (one
+  YAML per scenario in `tests/campaign/scenarios/{clean,semi,public,edge}/`, gas `preroll_s` 60 s of history),
+  `streams.py` (worker-shaped events, faults), `emulators.py` (graphene curves through the real `GasWorker`),
+  `runner.Harness` (one `HierarchicalFuzzySystemV2`, a location per scenario, both tables or `variants`),
+  `oracle.py` (expected level from the requirements: dominant terms + tables, no inference), `metrics.py`
+  (highest and sustained ≥ 3 steps), `montecarlo.py`, `sets/{clean,semi,edge}.py`. T2 `t2.py` (101 × 101, reuses
+  `tools/plot_surfaces_v2` / `tools/top_compare`). T3 `t3.py` + `detectors.py` (CameraHealth / MicHealth /
+  ReadingHealth on the faulty raw signal). T4 `speech/build.py` (FLEURS CC BY 4.0 instead of Common Voice — account
+  only since 10/2025; synthetic danger phrases via macOS `say`; own recordings from git-ignored
+  `data/campaign/audio/own/` per `speech/RECORDING.md`) + `t4.py` (local Whisper with the deployed options). T5
+  `bench/run_all.py`. Runtime changes made for it: `top.yaml` `missing_policy` {not_installed: absent_L |
+  two_input_table, failed: absent_L | unknown_corridor} (`TopLevelV2.combine(..., failed=)`, `HierarchicalFuzzySystemV2
+  .failed_inputs`: a registered device without data = failed; `hfs_risk` `failed` / `sensor_fault`; defaults keep the
+  old behaviour until the supervisor confirms), `modules/trust/health.ReadingHealth` in `DriverPoller` (driver-mode
+  gas: sensor_error after `error_polls`, flat non-zero readings, spikes, noisy → `device_health`), malformed gas
+  readings (`"abc"`, NaN) skipped instead of crashing the HFS (`gas_normalize._value`).
 - `modules/locations/` — F12: `state.LocationStateEngine` (safe / attention / danger / offline per location from its
   events + the latest `llm_decision` of that location; danger cools down after `cooldown_min`, Acknowledge clears it;
   per-location rules) and `module.LocationsModule` (emits `location_state_changed`, pushes `location_summary` —
